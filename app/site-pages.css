@@ -7,6 +7,14 @@
   max-width: 760px;
   margin: 44px auto 0;
 }
+.doc-updated {
+  margin: 14px 0 0;
+  color: var(--text-muted, #45586a);
+  font-size: 14px;
+}
+.doc-updated time {
+  font-weight: 600;
+}
 .doc-head h1 {
   font-size: clamp(30px, 4.5vw, 44px);
   line-height: 1.15;
@@ -14,8 +22,15 @@
 }
 .doc-head .intro {
   color: var(--text-muted, #45586a);
-  max-width: 68ch;
+  max-width: var(--ss-measure, 50ch);
   margin: 0;
+}
+/* The prose measure: the layout kit's 80ch default sets about 100 characters
+   a line in this typeface, and 62ch still set 84 (measured on /pricing/), so
+   the inner pages re-scope the kit's own token to 50ch — 68 characters a line
+   at 17px, inside the 45–75 target — for every paragraph it constrains. */
+main.page {
+  --ss-measure: 50ch;
 }
 main.page > section {
   margin-top: 48px;
@@ -27,7 +42,7 @@ main.page h2 {
 }
 .section-body {
   color: var(--text-muted, #45586a);
-  max-width: 68ch;
+  max-width: var(--ss-measure, 50ch);
   margin: 0;
 }
 .doc-items {
@@ -128,7 +143,7 @@ main.page .actions .btn.pri {
 .plan-soon {
   color: var(--text-muted, #45586a);
   font-size: 15px;
-  max-width: 68ch;
+  max-width: var(--ss-measure, 50ch);
   margin: 10px 0 0;
 }
 .toggle-row {
@@ -227,6 +242,7 @@ main.page .actions .btn.pri {
 }
 .plan-pack .plan-body {
   margin-top: 0;
+  max-inline-size: 62ch;
 }
 .plan-pack .plan-price {
   grid-column: 2;

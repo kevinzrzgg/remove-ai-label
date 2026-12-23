@@ -338,7 +338,7 @@ img {
 }
 
 .intro {
-  max-width: 800px;
+  max-width: var(--ss-measure, 800px);
   font-size: 17px;
   margin: 22px 0 0;
 }
@@ -488,13 +488,19 @@ a.link:hover {
   outline: 3px solid var(--secondary, #c8321c);
   outline-offset: 3px;
 }
+/* A not-ready primary stays solid accent — it is the page's one primary
+   action and its label names what is missing; only the cursor marks that it
+   does nothing yet. The gray fill read as an unstyled label (2.47:1). */
 .pri[aria-disabled="true"] {
-  background: #8ea9b8;
-  color: var(--text, #10212b);
   cursor: not-allowed;
 }
-.pri[aria-disabled="true"]:hover {
-  background: #8ea9b8;
+
+/* Not ready: the primary is a normal-sized button, not a banner spanning the
+   tool's full width. */
+.tool[data-state="idle"] .btn.pri,
+.tool[data-state="error"] .btn.pri {
+  width: auto;
+  justify-self: start;
 }
 .sec {
   display: inline-flex;
@@ -746,7 +752,7 @@ a.link:hover {
   letter-spacing: -0.01em;
 }
 .page .section-body {
-  max-width: 800px;
+  max-width: var(--ss-measure, 800px);
   margin: 0 0 22px;
 }
 

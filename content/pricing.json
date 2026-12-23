@@ -20,11 +20,11 @@
           "title": "Free"
         },
         {
-          "body": "Coming soon: $7 a month — the first month $1 for new customers — or $70 a year, billed yearly, which works out at $5.83 a month (save 17%). Made for a wedding album or a client's folder: drop the whole set at once, clean it in one pass, download the batch when it finishes. Cancel whenever the job is done.",
+          "body": "Made for a wedding album or a client's folder: drop the whole set at once, clean it in one pass, and download the batch when it finishes.",
           "title": "Pro"
         },
         {
-          "body": "Coming soon: $14 a month, or $140 a year billed yearly, which works out at $11.67 a month (save 17%). Made for a studio's daily output: every file from a full shoot or a long video, cleaned in one pass while you start the next job.",
+          "body": "Made for a studio's daily output: every file from a full shoot or a long video, cleaned in one pass while you start the next job.",
           "title": "Studio"
         },
         {
@@ -114,8 +114,8 @@
   ],
   "faq": [
     {
-      "answer": "New customers only. It applies to the Pro monthly plan and renews at $7 a month afterwards. It is not offered again after a cancellation, so a returning customer pays $7 from their first month.",
-      "question": "Who gets the $1 first month?"
+      "answer": "New customers only. It applies to the Pro monthly plan and is not offered again after a cancellation, so a returning customer pays the regular monthly price from their first month.",
+      "question": "Who gets the first-month offer?"
     },
     {
       "answer": "Not yet. The site launches free first, and the paid plans open for purchase later at exactly the prices shown above. Until then nothing can be bought here: the tool runs with no sign-up and no card.",
@@ -162,6 +162,7 @@
         "@type": "SoftwareApplication",
         "name": "Remove AI Label",
         "applicationCategory": "UtilityApplication",
+        "dateModified": "2026-12-23",
         "offers": [
           {
             "@type": "Offer",

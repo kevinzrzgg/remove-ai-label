@@ -8,6 +8,28 @@ import { mdInline } from "@/lib/md-inline";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** "2026-12-23" → "23 December 2026", with no Date API so the server and the
+ * client render the same string. */
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
 /** Pricing. Sales are paused this launch (publicSalesAllowed false in the
  * site's config), so the page shows the plans and prices as information and
  * renders no checkout control at all; the one action is the free tool. */
@@ -19,6 +41,9 @@ export function PricingPage({
   config: SiteConfig;
 }) {
   const t = uiStringsFor(config.language);
+  // The strategy commits show_last_updated: state when the prices were last
+  // reviewed, the same date the sitemap carries for this route.
+  const updated = config.routes.find((route) => route.path === "/pricing/")?.lastModified;
   const [yearly, setYearly] = useState(false);
   const plans = content.sections.find((s) => s.id === "plans");
   const compare = content.sections.find((s) => s.id === "comparison");
@@ -36,6 +61,11 @@ export function PricingPage({
         <header className="doc-head">
           <h1>{content.h1}</h1>
           <p className="intro">{mdInline(content.heroText)}</p>
+          {updated ? (
+            <p className="doc-updated">
+              Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+            </p>
+          ) : null}
         </header>
 
         <section id="plans" aria-labelledby="plans-h">
@@ -94,7 +124,8 @@ export function PricingPage({
                 </div>
               ) : (
                 <div className="plan-price">
-                  <span className="price-big">$1</span>
+                  <span className="price-big">$7</span>
+                  <span className="price-unit">{t.planPerMonth}</span>
                 </div>
               )}
               <div className="plan-terms">
