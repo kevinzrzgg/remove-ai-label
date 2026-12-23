@@ -1,45 +1,1026 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
+  --color-content: var(--text);
+  --color-content-muted: var(--text-muted);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
   --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+  --color-line: var(--line);
+  --radius-card: var(--radius);
+  --font-sans: var(--font-text, "Wix Madefor Text"), system-ui, sans-serif;
+  --font-display: var(--font-display, "Wix Madefor Display"), var(--font-text, "Wix Madefor Text"), sans-serif;
+}
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+/* ==========================================================================
+   Base — the page field is the cyan the design approved; ink text on it.
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--background, #2a9df4);
+  color: var(--text, #10212b);
+  font-family: var(--font-text, "Wix Madefor Text"), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+body h1,
+body h2,
+body h3 {
+  font-family: var(--font-display, "Wix Madefor Display"), var(--font-text, "Wix Madefor Text"), sans-serif;
+  font-weight: 700;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Shell — one content edge (wrap), skip link, header, footer.
+   ========================================================================== */
+
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (max-width: 480px) {
+  .wrap {
+    padding-inline: 16px;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 60;
+  background: var(--surface, #fff);
+  color: var(--accent, #0f1417);
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 0 0 10px 0;
+  text-decoration: none;
+}
+.skip:focus-visible {
+  left: 0;
+}
+
+.site-header {
+  padding: 14px 0;
+}
+.site-header .row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent, #0f1417);
+  text-decoration: none;
+  font-family: var(--font-display, "Wix Madefor Display"), sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-left: auto;
+}
+.nav-links a {
+  color: var(--accent, #0f1417);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px 2px;
+}
+.nav-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.nav-links a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.nav-links a:focus-visible,
+.brand:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid var(--surface, #fff);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (max-width: 720px) {
+  .site-header {
+    padding: 10px 0;
+  }
+  .site-header .row {
+    gap: 14px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+  .nav-links {
+    gap: 16px;
+  }
+  .nav-links a {
+    font-size: 15px;
+    padding: 10px 0;
+  }
+}
+@media (max-width: 430px) {
+  .nav-links .nav-home {
+    display: none;
+  }
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line, #d8dee2);
+  border-radius: var(--radius-control, 10px);
+  background: var(--surface, #fff);
+  color: var(--accent, #0f1417);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.menu-btn:hover {
+  border-color: var(--accent, #0f1417);
+}
+.menu-btn:focus-visible {
+  outline: 3px solid var(--accent, #0f1417);
+  outline-offset: 2px;
+}
+.menu-glyph {
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  display: inline-block;
+  position: relative;
+}
+.menu-glyph::before,
+.menu-glyph::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+}
+.menu-glyph::before {
+  top: -5px;
+}
+.menu-glyph::after {
+  top: 5px;
+}
+
+.mobile-menu {
+  border-top: 1px solid var(--line, #d8dee2);
+  background: var(--surface, #fff);
+  padding: 6px 24px 16px;
+}
+@media (max-width: 480px) {
+  .mobile-menu {
+    padding-inline: 16px;
+  }
+}
+.mobile-menu nav {
+  display: grid;
+}
+.mobile-menu nav a {
+  padding: 13px 0;
+  color: var(--accent, #0f1417);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  border-bottom: 1px solid var(--line, #d8dee2);
+}
+.mobile-menu nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.mobile-menu nav a:focus-visible {
+  outline: 3px solid var(--accent, #0f1417);
+  outline-offset: 2px;
+}
+.mobile-menu .account-list {
+  margin-top: 10px;
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+  .header-end {
+    margin-left: auto;
+  }
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+
+.site-footer {
+  padding: 48px 0 32px;
+  color: var(--accent, #0f1417);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.footer-group h2 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+.footer-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.footer-group a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 15.5px;
+  padding: 5px 0;
+  display: inline-block;
+}
+.footer-group a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-note {
+  margin: 40px 0 0;
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.footer-mail {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+}
+.footer-mail a {
+  color: inherit;
+  font-weight: 600;
+}
+.footer-mail a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-rights {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+}
+
+/* ==========================================================================
+   Home first screen — one compact title line, then the tool card.
+   ========================================================================== */
+
+.tool-title {
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.2;
+  margin: 26px 0 14px;
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  max-width: 800px;
+  font-size: 17px;
+  margin: 22px 0 0;
+}
+.intro a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.intro a:hover {
+  text-underline-offset: 5px;
+}
+
+/* ==========================================================================
+   The tool (clean-metadata) — ported from the approved first-screen comp.
+   Root section carries data-state: idle | ready | working | success | error.
+   ========================================================================== */
+
+.tool {
+  background: var(--surface, #fff);
+  border: 1px solid rgb(216 232 243);
+  border-radius: 16px;
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+  scroll-margin-top: 16px;
+}
+@media (max-width: 480px) {
+  .tool {
+    padding: 16px;
+    border-radius: 14px;
+  }
+}
+
+.tool .drop {
+  border: 2px dashed #8ea9b8;
+  border-radius: 12px;
+  background: rgb(244 251 255);
+  padding: 30px 20px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.tool .drop:hover {
+  border-color: var(--accent, #0f1417);
+}
+.tool .drop:focus-within {
+  border-color: var(--accent, #0f1417);
+}
+.tool .drop.is-over {
+  border-style: solid;
+  border-color: var(--accent, #0f1417);
+  background: var(--surface-alt, #dff1fb);
+}
+.tool .drop p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 17px;
+}
+.tool .drop .small {
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  font-size: 14px;
+}
+.tool .drop input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tool .file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: rgb(244 251 255);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.tool .file b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fmeta {
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  font-size: 14px;
+}
+
+/* Text-link actions: samples, remove file, the batch hint link. */
+.rm,
+.slink,
+a.link {
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  color: var(--accent, #0f1417);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+}
+.rm:hover,
+.slink:hover,
+a.link:hover {
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.rm:focus-visible,
+.slink:focus-visible,
+.tool :focus-visible {
+  outline: 3px solid var(--secondary, #c8321c);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Buttons — one family, flat fills, the comp's geometry. */
+.btn {
+  font: inherit;
+  cursor: pointer;
+}
+.pri {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent, #0f1417);
+  color: var(--on-accent, #fff);
+  font-weight: 600;
+  font-size: 18px;
+  padding: 12px 20px;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+.pri:hover {
+  background: #263039;
+}
+.pri:active {
+  background: #263039;
+  transform: scale(0.98);
+}
+.pri:focus-visible {
+  outline: 3px solid var(--secondary, #c8321c);
+  outline-offset: 3px;
+}
+.pri[aria-disabled="true"] {
+  background: #8ea9b8;
+  color: var(--text, #10212b);
+  cursor: not-allowed;
+}
+.pri[aria-disabled="true"]:hover {
+  background: #8ea9b8;
+}
+.sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: var(--surface, #fff);
+  color: var(--text, #10212b);
+  border: 2px solid var(--accent, #0f1417);
+  border-radius: 10px;
+  font-weight: 400;
+  font-size: 15px;
+  transition: background-color 150ms ease;
+}
+.sec:hover {
+  background: var(--surface-alt, #dff1fb);
+}
+.sec:active {
+  background: var(--surface-alt, #dff1fb);
+}
+.sec:focus-visible {
+  outline: 3px solid var(--secondary, #c8321c);
+  outline-offset: 3px;
+}
+.dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  background: var(--accent, #0f1417);
+  color: var(--on-accent, #fff);
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+.dl:hover {
+  background: #263039;
+  color: var(--on-accent, #fff);
+}
+.dl:active {
+  background: #263039;
+  transform: scale(0.98);
+}
+.dl:focus-visible {
+  outline: 3px solid var(--secondary, #c8321c);
+  outline-offset: 3px;
+}
+
+/* Working state: stage chips + one progress bar for the whole job. */
+.tool .bar {
+  display: none;
+  gap: 12px;
+}
+.tool[data-state="working"] .bar {
+  display: grid;
+  gap: 10px;
+}
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stages li {
+  font-size: 14.5px;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.stages li .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b8ccd8;
+  flex: none;
+}
+.stages li.on {
+  color: var(--text, #10212b);
+  font-weight: 600;
+}
+.stages li.on .dot {
+  background: var(--accent, #0f1417);
+}
+.stages li.ok {
+  color: var(--text, #10212b);
+}
+.stages li.ok .dot {
+  background: var(--secondary, #c8321c);
+}
+.track {
+  height: 8px;
+  background: var(--surface-alt, #dff1fb);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent, #0f1417);
+  border-radius: 4px;
+  transition: width 220ms ease;
+}
+
+/* Result — hidden until there is one; no placeholder before it. */
+.tool .res {
+  display: none;
+  gap: 12px;
+}
+.tool[data-state="success"] .res {
+  display: grid;
+}
+.res h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
+.col {
+  background: rgb(244 251 255);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.col h3 {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  font-family: var(--font-text, "Wix Madefor Text"), system-ui, sans-serif;
+}
+.col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.col li {
+  overflow-wrap: anywhere;
+}
+.col li.none {
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+}
+.col li .fdetail {
+  display: block;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  font-size: 13.5px;
+}
+.col .kept {
+  margin: 10px 0 0;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  font-size: 13.5px;
+}
+.col .after-big {
+  margin: 0;
+  font-weight: 700;
+  font-size: 16px;
+}
+.col .after-sub {
+  margin: 6px 0 0;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  font-size: 14.5px;
+}
+.lines {
+  display: grid;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+}
+.lines .warn {
+  color: var(--secondary, #c8321c);
+  font-weight: 600;
+}
+.take {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tool .hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+}
+.tool .hint a {
+  color: var(--accent, #0f1417);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.tool .hint a:hover {
+  text-underline-offset: 5px;
+}
+.tool .foot {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+}
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+}
+.samples .slinks {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.err {
+  margin: 0;
+  background: #fdf0ec;
+  color: #8a2410;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Sections below the tool — one rhythm, tone steps, no divider lines.
+   ========================================================================== */
+
+.page section {
+  margin-top: 64px;
+  scroll-margin-top: 16px;
+}
+.page h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.25;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.page .section-body {
+  max-width: 800px;
+  margin: 0 0 22px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+@media (max-width: 980px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+.steps > li {
+  min-width: 0;
+}
+.steps b.stepnum {
+  display: block;
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 4px;
+  font-family: var(--font-text, "Wix Madefor Text"), system-ui, sans-serif;
+}
+.steps h3 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+.steps p {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+figure.photo {
+  margin: 36px 0 0;
+  max-width: 720px;
+}
+figure.photo img {
+  border-radius: 14px;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figure.photo figcaption {
+  font-size: 13.5px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.table-card {
+  background: var(--surface, #fff);
+  border-radius: 14px;
+  padding: 8px;
+  overflow-x: auto;
+}
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.table-card caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 12px 12px 4px;
+  font-size: 15px;
+}
+.table-card caption time {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  padding-top: 2px;
+}
+.table-card th {
+  text-align: left;
+  background: var(--accent, #0f1417);
+  color: var(--on-accent, #fff);
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.table-card td {
+  padding: 10px 12px;
+  border-top: 1px solid rgb(216 232 243);
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.table-card tr.hl td {
+  background: rgb(244 251 255);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .table-card thead {
+    display: none;
+  }
+  .table-card tr {
+    display: block;
+    padding: 6px 0;
+  }
+  .table-card td {
+    display: block;
+    border-top: 0;
+    padding: 3px 12px;
+  }
+  .table-card td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+  .table-card tr.hl td:first-child {
+    background: rgb(244 251 255);
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+}
+@media (max-width: 980px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+.cards h3 {
+  font-size: 16.5px;
+  margin: 0 0 6px;
+}
+.cards p {
+  margin: 0;
+  font-size: 15.5px;
+}
+.cards p a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+.row .cards {
+  margin-top: 0;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 560px) {
+  .row .cards {
+    grid-template-columns: 1fr;
+  }
+}
+.panel {
+  background: var(--surface, #fff);
+  border-radius: 14px;
+  padding: 22px;
+}
+.panel h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.panel p {
+  margin: 0;
+  font-size: 15.5px;
+}
+.panel p + p {
+  margin-top: 10px;
+}
+
+.faq-block details {
+  margin-top: 6px;
+}
+.faq-block summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 700;
+  font-size: 16.5px;
+  list-style: none;
+  position: relative;
+  padding-right: 32px;
+}
+.faq-block summary::-webkit-details-marker {
+  display: none;
+}
+.faq-block summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  transition: transform 150ms ease;
+}
+.faq-block details[open] summary::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+.faq-block summary:focus-visible {
+  outline: 3px solid var(--surface, #fff);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.faq-block details p {
+  margin: 0 0 12px;
+  max-width: 800px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.actions .cta-end {
+  width: auto;
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   Prose pages (legal, contact) — reading column on the cyan field.
+   ========================================================================== */
+
+.legal {
+  max-width: 780px;
+}
+.legal section {
+  margin-top: 48px;
+}
+.legal h2 {
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+.legal h3 {
+  font-size: 17px;
+  margin: 24px 0 8px;
+}
+.legal p,
+.legal li {
+  font-size: 16px;
+}
+.legal ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.legal li + li {
+  margin-top: 6px;
+}
+.legal a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.legal a:hover {
+  text-underline-offset: 5px;
+}
+.updated {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+.panel.wide {
+  max-width: 780px;
 }

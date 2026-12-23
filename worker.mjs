@@ -196,12 +196,39 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleAuthRoute } from "./backend/auth.mjs";
+import { handlePayRoute } from "./backend/pay.mjs";
+import { handleContactRoute } from "./backend/contact.mjs";
+import { handleEventsRoute } from "./backend/events.mjs";
+import { jsonReply } from "./backend/session.mjs";
+
+// --- The site's own API -----------------------------------------------------
+// Sign-in, contact storage, first-party events, and the payment surface the
+// backend contract declares. API answers are data, never pages: a visitor
+// never sees one of these addresses unless a control they can see sends them
+// there, and the auth routes answer browser navigations with redirects.
+async function handleApiRequest(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  try {
+    if (path.startsWith("/api/auth/")) return await handleAuthRoute(request, env, url);
+    if (path.startsWith("/api/pay/")) return await handlePayRoute(request, env, url);
+    if (path === "/api/_site/contact") return await handleContactRoute(request, env, url);
+    if (path === "/api/_site/events") return await handleEventsRoute(request, env, url);
+    return jsonReply({ error: "not_found" }, 404);
+  } catch (error) {
+    console.error("api_error", path, error?.message ?? error);
+    return jsonReply({ error: "internal_error" }, 500);
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (new URL(request.url).pathname.startsWith("/api/")) return handleApiRequest(request, env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

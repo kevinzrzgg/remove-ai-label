@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Inner pages — legal documents, contact, pricing. Composed on the same
+   tokens as the home tool: the cyan field, white surfaces, ink accent.
+   ========================================================================== */
+
+.doc-head {
+  max-width: 760px;
+  margin: 44px auto 0;
+}
+.doc-head h1 {
+  font-size: clamp(30px, 4.5vw, 44px);
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+.doc-head .intro {
+  color: var(--text-muted, #45586a);
+  max-width: 68ch;
+  margin: 0;
+}
+main.page > section {
+  margin-top: 48px;
+}
+main.page h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+.section-body {
+  color: var(--text-muted, #45586a);
+  max-width: 68ch;
+  margin: 0;
+}
+.doc-items {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.doc-items h3 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+.doc-items p {
+  margin: 0;
+  color: var(--text-muted, #45586a);
+}
+.actions {
+  margin-top: 44px;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ---- contact ------------------------------------------------------------ */
+
+.contact-block {
+  max-width: 640px;
+}
+.contact-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.contact-form label {
+  font-weight: 600;
+  font-size: 15px;
+  display: grid;
+  gap: 6px;
+}
+.contact-form .opt {
+  font-weight: 400;
+  color: var(--text-muted, #45586a);
+}
+.contact-form input,
+.contact-form textarea {
+  font: inherit;
+  color: var(--text, #10212b);
+  background: var(--surface, #fff);
+  border: 1.5px solid rgb(142 169 184);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.contact-form textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--accent, #0f1417);
+  outline-offset: 1px;
+}
+.form-status {
+  margin: 0;
+  font-weight: 600;
+}
+.form-status:empty {
+  display: none;
+}
+.form-status[data-kind="error"] {
+  color: #8a2d2d;
+}
+.form-status[data-kind="stored"] {
+  color: #14602e;
+}
+.contact-email {
+  margin-top: 16px;
+  color: var(--text-muted, #45586a);
+}
+.contact-email a {
+  color: var(--accent, #0f1417);
+  font-weight: 600;
+}
+
+/* ---- pricing ------------------------------------------------------------ */
+
+.plan-soon {
+  color: var(--text-muted, #45586a);
+  font-size: 15px;
+  max-width: 68ch;
+  margin: 10px 0 0;
+}
+.toggle-row {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 4px;
+  background: var(--surface, #fff);
+  border-radius: 999px;
+}
+.toggle-btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--accent, #0f1417);
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  padding: 9px 20px;
+  cursor: pointer;
+}
+.toggle-btn:hover {
+  border-color: rgb(142 169 184);
+}
+.toggle-btn[aria-pressed="true"] {
+  background: var(--accent, #0f1417);
+  color: #fff;
+  border-color: var(--accent, #0f1417);
+}
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+  align-items: stretch;
+}
+.plan {
+  background: var(--surface, #fff);
+  border-radius: 14px;
+  padding: 22px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.plan h3 {
+  font-size: 18px;
+  margin: 0;
+}
+.plan.recommended {
+  outline: 2px solid var(--accent, #0f1417);
+  outline-offset: -2px;
+}
+.plan-badge {
+  justify-self: start;
+  background: var(--accent, #0f1417);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.price-big {
+  font-family: var(--font-display, "Wix Madefor Display"), sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.price-unit {
+  color: var(--text-muted, #45586a);
+  font-size: 15px;
+}
+.plan-terms {
+  color: var(--text-muted, #45586a);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.plan-body {
+  color: var(--text-muted, #45586a);
+  font-size: 15px;
+}
+.plan-pack {
+  margin-top: 16px;
+  grid-template-columns: auto 1fr;
+  column-gap: 24px;
+  align-items: baseline;
+}
+.plan-pack h3 {
+  grid-row: 1 / 3;
+  align-self: center;
+}
+.plan-pack .plan-body {
+  margin-top: 0;
+}
+.plan-pack .plan-price {
+  grid-column: 2;
+}
+.plan-pack .plan-body {
+  grid-column: 2;
+}
+.plan .plan-cta .btn {
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+  .plan-pack {
+    grid-template-columns: 1fr;
+  }
+  .plan-pack h3 {
+    grid-row: auto;
+  }
+  .plan-pack .plan-price,
+  .plan-pack .plan-body {
+    grid-column: auto;
+  }
+}
+@media (max-width: 480px) {
+  .price-big {
+    font-size: 34px;
+  }
+  main.page h2 {
+    font-size: 22px;
+  }
+}

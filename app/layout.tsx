@@ -5,8 +5,15 @@
 // the site's recipe sheet. app/frame.css (the platform's layout kit: the page's
 // lines, spacing and type scale) comes first, so the site's own sheet wins on
 // every look.
+//
+// The root layout must return children untouched: PageRenderer renders the
+// document itself (<html>, <head>, <body>), so any element here would wrap
+// <html> inside it and break hydration. The design's typefaces (Wix Madefor
+// Text/Display) come through config.fontLinks, which PageRenderer preloads
+// and links; recipe-styles and globals.css name the families in their stacks.
 import "./frame.css";
 import "./globals.css";
+import "./site-pages.css";
 
 export const metadata = {
   title: "Shipsite Generated Site",
