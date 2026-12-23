@@ -148,7 +148,7 @@ export function CleanMetadataTool({ strings: t }: { strings: UiStrings }) {
         });
         setPhase("success");
       } catch (err) {
-        setError(err instanceof CleanError ? t.errCorrupt : t.errGeneric);
+        setError(err instanceof CleanError ? formatMessage(t.errCorrupt, { label: fmtLabel(f.ext) }) : t.errGeneric);
         setErrCode(err instanceof CleanError ? "corrupt" : "generic");
         setPhase("error");
       } finally {
