@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23T15:57:43.411Z",
+  "assets": {
+    "/images/phone-photo-hands.jpg": {
+      "path": "/images/phone-photo-hands.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1f1e1e",
+        "#282726",
+        "#393836",
+        "#8a8988",
+        "#382f2a"
+      ],
+      "contentDescription": "Two hands hold a smartphone with the camera app open inside a car, photographing white houses and mountains seen through the window.",
+      "subjectTags": [
+        "smartphone",
+        "hands",
+        "camera app",
+        "car interior",
+        "mountains",
+        "photography"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-23T15:57:43.411Z",
+      "sourceEtag": "ceb8cd04c49962200932a0003291f93a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-23T15:57:43.411Z"
+  }
+}

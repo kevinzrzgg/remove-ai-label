@@ -1,0 +1,226 @@
+{
+  "title": "Remove AI Label Pricing: Batch AI Label Remover Plans",
+  "description": "Pricing for the batch AI label remover. Start free, clean a whole set at once with Pro or Studio, or pay once for 100 files. Cancel anytime.",
+  "h1": "Pricing for the batch AI label remover",
+  "heroText": "These plans are for people who clean real photos and videos before posting and want to do a whole set at once. One file at a time stays free on the [home page](/); the plans below add batches, large videos and reports.",
+  "ctas": [
+    {
+      "label": "Start Pro for $1",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual"
+    },
+    {
+      "label": "Buy 100 files",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-100"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick monthly or yearly. Yearly is shown as its monthly price.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. One file at a time, up to 10 files a month, HEIC included, no sign-in."
+        },
+        {
+          "title": "Pro (recommended)",
+          "body": "$1 for your first month, new customers only, then $7 a month. Cancel anytime. Yearly: $5.83 a month, save 17%, billed $70 yearly. Drop a whole set at once and take it away as one ZIP."
+        },
+        {
+          "title": "Studio",
+          "body": "$14 a month. Yearly: $11.67 a month, save 17%, billed $140 yearly. A full shoot or a long video in one pass, with a report you can keep."
+        },
+        {
+          "title": "100 Files",
+          "body": "$5 once. Clean one album once, no subscription. Credits never expire."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "These rows are what changes from one plan to the next.",
+      "table": {
+        "caption": "What each plan includes",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "100 Files"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "10 files a month",
+              "300 files a month",
+              "1,000 files a month",
+              "100 files in total"
+            ]
+          },
+          {
+            "cells": [
+              "1 file at a time",
+              "50 files at a time",
+              "200 files at a time",
+              "50 files at a time"
+            ]
+          },
+          {
+            "cells": [
+              "50 MB",
+              "1 GB video, 100 MB photo",
+              "2 GB video",
+              "1 GB video"
+            ]
+          },
+          {
+            "cells": [
+              "Single download",
+              "One ZIP",
+              "One ZIP",
+              "One ZIP"
+            ]
+          },
+          {
+            "cells": [
+              "None",
+              "3 cleaning presets",
+              "20 cleaning presets",
+              "None"
+            ]
+          },
+          {
+            "cells": [
+              "None",
+              "Cleaning report",
+              "Report as CSV",
+              "None"
+            ]
+          },
+          {
+            "cells": [
+              "None",
+              "None",
+              "Support answered first",
+              "None"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The answers below apply to Pro, Studio and 100 Files."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who gets the $1 first month?",
+      "answer": "New customers only. It applies to the Pro monthly plan and renews at $7 a month afterwards. It is not offered again after a cancellation."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "From your account's billing page, in a few clicks. The plan keeps working until the end of the period you paid for and then drops to Free. You can also switch to 100 Files instead of cancelling. If a step fails, write to us on the [contact page](/contact/)."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes, within 7 days of your first purchase, if the tool did not clean your file. Yearly plans follow the same rule. The steps are on the [refund page](/refund/)."
+    },
+    {
+      "question": "Does 100 Files renew?",
+      "answer": "No. It is charged once and never renews, so you can use the files whenever you need them."
+    },
+    {
+      "question": "Is tax included in the price?",
+      "answer": "The checkout shows any tax that applies to your country before you pay. The price on the card is the amount before tax."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Remove AI Label",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Remove AI Label",
+        "applicationCategory": "UtilityApplication",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "1",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "70",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "14",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "140",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "100 Files",
+            "price": "5",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    ]
+  }
+}

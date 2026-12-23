@@ -1,0 +1,59 @@
+{
+  "title": "Contact Remove AI Label",
+  "description": "Write to Remove AI Label about a wrong result, a missing feature, a plan or billing question, or a privacy request. Say what you cleaned and what you expected.",
+  "h1": "Contact Remove AI Label",
+  "heroText": "Use the form on this page to reach the person who runs [Remove AI Label](/). Nothing is sent anywhere else, and the person who runs the site is the only one who reads it.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these groups. The more you include, the faster it can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Send the file type and size, the browser you used, which fields the tool said it removed, and what you expected instead. Do not send the photo itself unless asked."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Name the file type, platform or step you were stuck on, for example a label that still shows on one app after cleaning."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include the email you signed in with and, for a charge, the date and amount. Plan details are on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask for your account or email to be deleted, or for what is stored about you. How files and data are handled is in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-do",
+      "title": "What cannot be helped with",
+      "body": "Two things are outside what a message here can change.",
+      "items": [
+        {
+          "title": "Labels on posts already published",
+          "body": "Cleaning works on files before you upload. An AI info label already showing on a live post can only be changed by the platform."
+        },
+        {
+          "title": "Watermarks inside a picture",
+          "body": "SynthID and visible overlays are part of the pixels and are not removed, whatever the request."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Remove AI Label",
+    "url": "https://site.example/contact/"
+  }
+}

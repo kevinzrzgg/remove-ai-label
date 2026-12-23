@@ -1,0 +1,97 @@
+{
+  "title": "Refund Policy – Remove AI Label",
+  "description": "How cancellations and refunds work for Remove AI Label plans and file packs, which cases are refunded, and how to ask.",
+  "h1": "Refund Policy",
+  "heroText": "This policy covers the monthly and yearly plans and the one-time file packs sold on the [pricing page](/pricing/). Prices and allowances are listed there; this page says what happens when you cancel or want your money back.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "subscriptions",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel a monthly or yearly plan at any time from your account settings. Cancelling stops the next charge; the plan stays active until the period you already paid for ends.",
+      "items": [
+        {
+          "title": "Introductory first month",
+          "body": "A plan bought at the introductory first-month price follows the same rule: cancel before renewal and nothing further is charged."
+        },
+        {
+          "title": "After the period ends",
+          "body": "Your account returns to the free tool, and files already cleaned and downloaded stay yours."
+        }
+      ]
+    },
+    {
+      "id": "file-packs",
+      "title": "File packs",
+      "body": "A file pack is a single purchase that never renews. Its files remain on your account until you have used them."
+    },
+    {
+      "id": "refundable-cases",
+      "title": "When we refund",
+      "body": "Digital plans are generally not refunded once used, except where the law of your country gives you a right to. We do refund without argument in these cases.",
+      "items": [
+        {
+          "title": "A duplicate or wrong charge",
+          "body": "Two charges for one purchase, or a charge after you had cancelled."
+        },
+        {
+          "title": "A plan that never worked",
+          "body": "You paid and the plan was not activated, or the tool could not open any of your files, for example a HEIC photo from a phone."
+        },
+        {
+          "title": "A pack not delivered",
+          "body": "You bought a file pack and its files never appeared on your account."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Write to us through the form on the [Contact page](/contact/) within 60 days of the charge. Refunds go back to the original payment method.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email address of your account, the date and amount of the charge, and the plan or pack you bought."
+        },
+        {
+          "title": "How long it takes",
+          "body": "We answer within two business days. Your bank shows the refunded amount within about ten business days after that."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Refund Policy – Remove AI Label",
+        "url": "https://site.example/refund/",
+        "description": "How cancellations and refunds work for Remove AI Label plans and file packs, which cases are refunded, and how to ask."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Remove AI Label",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refund Policy",
+            "item": "https://site.example/refund/"
+          }
+        ]
+      }
+    ]
+  }
+}

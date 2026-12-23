@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/phone-photo-hands.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/heic.svg",
+    "/images/entities/jpg.svg",
+    "/images/entities/png.svg",
+    "/images/entities/webp.svg",
+    "/images/entities/mp4.svg",
+    "/images/entities/mov.svg",
+    "/images/entities/10-files-a-month.svg",
+    "/images/entities/1-file-at-a-time.svg",
+    "/images/entities/50-mb.svg",
+    "/images/entities/single-download.svg",
+    "/images/entities/none.svg"
+  ],
+  "missing": []
+}

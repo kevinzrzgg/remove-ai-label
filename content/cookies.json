@@ -1,0 +1,72 @@
+{
+  "title": "Cookie Policy – Remove AI Label",
+  "description": "Remove AI Label sets only technical cookies: a sign-in session, your plan and usage, and display preferences. No advertising cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "Remove AI Label uses a few small cookies to keep you signed in and remember your plan. This page lists every cookie the site sets. There are no advertising or cross-site tracking cookies.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-cookie-is",
+      "title": "What a cookie is",
+      "body": "A cookie is a small text file a website stores in your browser so it recognises you on the next page or visit. This site also uses the browser's own local storage for the same purpose; it works the same way and is cleared along with cookies."
+    },
+    {
+      "id": "cookies-set",
+      "title": "Cookies this site sets",
+      "body": "All of them are first-party and needed for a feature to work. Removing one does not break the tool on the [home page](/), only the feature named.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "Keeps you logged in after you sign in to a paid plan. Deleting it signs you out; nothing else is lost."
+        },
+        {
+          "title": "Plan and usage",
+          "body": "Remembers which plan you are on and how many files you have used this month, so the allowance shows correctly."
+        },
+        {
+          "title": "Preferences",
+          "body": "Remembers small choices such as the billing period shown on the pricing page. Holds nothing personal."
+        }
+      ]
+    },
+    {
+      "id": "your-choice",
+      "title": "Your choices",
+      "body": "You can block or delete these cookies in your browser settings at any time. If you block them, the tool still works for free on your device, but signing in, a paid plan and your monthly allowance will not be available until you allow the session cookie again."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Cookie Policy – Remove AI Label",
+        "url": "https://site.example/cookies/",
+        "description": "Remove AI Label sets only technical cookies: a sign-in session, your plan and usage, and display preferences. No advertising cookies."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Remove AI Label",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cookies",
+            "item": "https://site.example/cookies/"
+          }
+        ]
+      }
+    ]
+  }
+}

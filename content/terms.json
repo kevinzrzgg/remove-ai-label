@@ -1,0 +1,97 @@
+{
+  "title": "Terms of Service – Remove AI Label",
+  "description": "The rules for using Remove AI Label: what the tool does and does not promise, how plans renew, and what you are responsible for.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Remove AI Label, the plans sold on its [Pricing page](/pricing/) and the account that comes with them. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Compare the plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-service-does",
+      "title": "What the service does and does not promise",
+      "body": "The tool rewrites the metadata of the files you choose, removing the entries that carry AI info, such as Content Credentials and the XMP and IPTC fields a generator wrote. It returns a cleaned copy and leaves your original untouched.",
+      "items": [
+        {
+          "title": "No promise about labels",
+          "body": "Social platforms also run their own classifiers on what a picture looks like. A cleaned file can still be labelled, and we do not guarantee any reach, view count or label outcome."
+        },
+        {
+          "title": "Your disclosure duty",
+          "body": "Some platforms and laws require you to say when content is AI-generated. That duty stays with you; the tool does not make that decision for you."
+        },
+        {
+          "title": "Your files",
+          "body": "You keep all rights to what you process and are responsible for having the right to change it."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you may use it for",
+      "body": "Use the tool on files you made yourself or have permission to edit. The following is not allowed.",
+      "items": [
+        {
+          "title": "Others' work",
+          "body": "Stripping provenance from files you do not own or lack permission to modify."
+        },
+        {
+          "title": "Deception",
+          "body": "Passing off altered material to defraud, impersonate or mislead people about real events."
+        },
+        {
+          "title": "Abuse",
+          "body": "Reselling access, sharing one account with many people, or attempting to break the tool or its billing."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-billing",
+      "title": "Accounts and billing",
+      "body": "Plans renew automatically at the end of each period until you cancel, which you can do at any time from your account. Prices, allowances and batch limits are listed only on the [pricing page](/pricing/). Refunds are handled as described on the [Refund Policy page](/refund/).",
+      "items": [
+        {
+          "title": "Ending your account",
+          "body": "We may suspend an account that breaks these terms, with notice where practical and a refund of any unused paid period."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "Liability and independence",
+      "body": "The site is provided as is, without a warranty of uninterrupted availability, and our liability is limited to what you paid us in the previous twelve months. Remove AI Label is an independent site run by its owner and is not affiliated with, sponsored or endorsed by any social platform, device maker or AI tool it may name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Terms of Service – Remove AI Label",
+        "url": "https://site.example/terms/",
+        "description": "The rules for using Remove AI Label: what the tool does and does not promise, how plans renew, and what you are responsible for."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Remove AI Label",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

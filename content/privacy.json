@@ -1,0 +1,96 @@
+{
+  "title": "Privacy Policy – Remove AI Label",
+  "description": "What Remove AI Label stores: files are processed in your browser, and only account, plan and payment records are kept when you sign in.",
+  "h1": "Privacy Policy",
+  "heroText": "Remove AI Label works on your photos and videos inside your browser, so the files you clean stay on your own device. This page explains the little that is stored when you create an account or buy a plan, and how to ask for it to be deleted.",
+  "ctas": [
+    {
+      "label": "Ask for your data to be deleted",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-stays-on-your-device",
+      "title": "What stays on your device",
+      "body": "The pictures and videos you drop into the tool are read and rewritten on your own computer or phone. They are not uploaded to a server, and no copy is kept on our side.",
+      "items": [
+        {
+          "title": "Image data",
+          "body": "The visible picture is kept as it was. The tool only rewrites the file's metadata blocks."
+        },
+        {
+          "title": "Metadata it reports",
+          "body": "Its report names what it found: XMP and IPTC blocks, Content Credentials, and the DigitalSourceType value that marks a file as AI-generated."
+        },
+        {
+          "title": "Downloaded files",
+          "body": "The cleaned files go straight to your downloads folder. Where you keep them afterwards is up to you."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the file type and size, in aggregate) so the free monthly count and the paid plans' limits can work without the files ever leaving your browser."
+    },
+    {
+      "id": "account-records",
+      "title": "What we store when you sign in",
+      "body": "An account is needed only for the paid plans. When you have one, Remove AI Label keeps the records that run it.",
+      "items": [
+        {
+          "title": "Your email address",
+          "body": "Used to sign you in and to send receipts and payment reminders. It is not sold or shared with advertisers."
+        },
+        {
+          "title": "Your plan and usage",
+          "body": "Which plan you are on, when it renews and how many files you have cleaned this month."
+        },
+        {
+          "title": "Payment records",
+          "body": "Payments are handled by Stripe, which stores your card details under its own privacy policy. We keep the receipt and the plan it paid for, never the card number."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies on this site",
+      "body": "The site sets only the small technical cookies its own features need, such as keeping you signed in. The [Cookie Policy](/cookies/) lists each one and what it holds."
+    },
+    {
+      "id": "your-rights",
+      "title": "Export, correct or delete your data",
+      "body": "You can ask for a copy of your account records, a correction or full deletion at any time. Deleting an account removes your email address and usage history; files already downloaded were never on our side. Use the form on the [Contact page](/contact/) and we will answer within 30 days."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy – Remove AI Label",
+        "url": "https://site.example/privacy/",
+        "description": "What Remove AI Label stores: files are processed in your browser, and only account, plan and payment records are kept when you sign in."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Remove AI Label",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

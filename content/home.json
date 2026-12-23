@@ -1,0 +1,196 @@
+{
+  "title": "Remove AI Label: Free AI Label Remover in Your Browser",
+  "description": "Remove the AI label from a real photo or video, free, in your browser. HEIC, JPG, PNG, WebP, MP4 and MOV cleaned with nothing uploaded and no sign-in.",
+  "h1": "Remove AI Label",
+  "heroText": "Drop a real photo or video and Remove AI Label strips the AI info metadata that makes a platform stamp it \"Made with AI\". It runs in your browser with nothing uploaded and no sign-in, and your first files each month are free. Cleaning a whole set is a paid plan on the [pricing page](/pricing/).",
+  "ctas": [
+    {
+      "label": "Remove the AI label now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See batch plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "You pick one file and get the same file back without its AI label fields. The whole job takes four steps on this page.",
+      "steps": [
+        {
+          "title": "Open your file",
+          "body": "Drop one photo or video, or tap to choose it. It is read on your device and never sent to a server."
+        },
+        {
+          "title": "Let the scan finish",
+          "body": "The tool lists every AI, provenance and camera field it finds in the file before it touches anything."
+        },
+        {
+          "title": "See what came off",
+          "body": "Each removed field is named, so you can check the result instead of trusting a message that says done."
+        },
+        {
+          "title": "Download the clean copy",
+          "body": "Save the file to your device. JPG, PNG, WebP, MP4 and MOV keep every pixel as they were."
+        }
+      ]
+    },
+    {
+      "id": "what-gets-removed",
+      "title": "What gets removed",
+      "body": "A platform decides a file is AI made by reading the metadata attached to it, not by looking at the picture. These are the records the tool clears.",
+      "items": [
+        {
+          "title": "C2PA manifest",
+          "body": "The signed record also called Content Credentials. It is stored in a JUMBF box and holds the edit history an AI tool attached. The format is published by the [C2PA](https://c2pa.org/)."
+        },
+        {
+          "title": "AI source tag",
+          "body": "An IPTC and XMP field named DigitalSourceType. When it reads trainedAlgorithmicMedia, a platform treats the file as AI generated."
+        },
+        {
+          "title": "AI info in EXIF",
+          "body": "Camera and software entries in the EXIF block that name an AI editor as the creating tool."
+        },
+        {
+          "title": "XMP edit history",
+          "body": "A list of the apps and operations that touched the file, including AI edits made before you exported."
+        }
+      ],
+      "table": {
+        "caption": "File types the tool opens and what it does to each",
+        "columns": [
+          "Format",
+          "What happens",
+          "What stays the same"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "HEIC",
+              "AI metadata fields are cleared from iPhone photos",
+              "Your photo"
+            ]
+          },
+          {
+            "cells": [
+              "JPG",
+              "Metadata rewritten, image data copied untouched",
+              "Every pixel"
+            ]
+          },
+          {
+            "cells": [
+              "PNG",
+              "Metadata rewritten, image data copied untouched",
+              "Every pixel"
+            ]
+          },
+          {
+            "cells": [
+              "WebP",
+              "Metadata rewritten, image data copied untouched",
+              "Every pixel"
+            ]
+          },
+          {
+            "cells": [
+              "MP4",
+              "AI and provenance tracks dropped, video stream untouched",
+              "Video and audio"
+            ]
+          },
+          {
+            "cells": [
+              "MOV",
+              "AI and provenance tracks dropped, video stream untouched",
+              "Video and audio"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "Limits",
+      "body": "The tool is for real photos and videos that were labelled by mistake, and it is honest about where it stops.",
+      "items": [
+        {
+          "title": "Watermarks inside the pixels stay",
+          "body": "Google's SynthID and any visible overlay are part of the image itself. This tool does not remove them. See [how SynthID works](https://deepmind.google/models/synthid/)."
+        },
+        {
+          "title": "A platform may label again",
+          "body": "Instagram, TikTok and Facebook run their own checks. A cleaned file can still be marked as AI, and no result is promised."
+        },
+        {
+          "title": "No camera data is invented",
+          "body": "The tool removes fields and writes nothing in their place. It never adds a phone model or location you did not shoot with."
+        },
+        {
+          "title": "Free use has a cap",
+          "body": "Free cleans one file at a time, up to 50 MB, 10 files a month, counted in your browser."
+        },
+        {
+          "title": "Paid plans need a sign-in",
+          "body": "Pro, Studio and 100 Files use a Google sign-in. What is then stored is described in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "title": "Ready to clean a file?",
+      "body": "Your file is still a few clicks away from losing its AI info label."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does my real photo say Made with AI?",
+      "answer": "Most often because an AI feature touched it before upload: a phone's auto edit, a generative erase, an upscaler or an AI export from another app. Each can write an AI source tag or a C2PA manifest into the file. A platform reads that record and labels the whole picture, even when you pressed the shutter yourself."
+    },
+    {
+      "question": "Does it work on iPhone HEIC photos?",
+      "answer": "Yes. HEIC files from iPhones can be opened and cleaned, which many browser tools do not support. You do not need to convert the photo first or install an app."
+    },
+    {
+      "question": "Will the label be gone on Instagram, TikTok and Facebook?",
+      "answer": "The AI metadata is removed from your file. Whether a platform still shows an AI info label is then up to its own detection, which also looks at the picture. A cleaned file usually posts without the label, but that is not promised on every platform or every file."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. The first 10 files each month are cleaned and downloaded with no sign-in. An account comes in only when you buy a plan for batches, ZIP downloads or large videos. What you may and may not use the tool for is in the [terms](/terms/)."
+    },
+    {
+      "question": "What if a paid plan does not clean my file?",
+      "answer": "Tell us within 7 days of your first purchase and you get a refund. The steps are on the [refund page](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Remove AI Label",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Remove AI Label",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "url": "https://site.example/",
+        "description": "Removes AI info metadata from photos and videos in the browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}
