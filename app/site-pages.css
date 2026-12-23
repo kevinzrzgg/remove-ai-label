@@ -52,6 +52,13 @@ main.page h2 {
   gap: 14px;
   flex-wrap: wrap;
 }
+/* The tool's primary fills its column; on prose pages a full-width bar reads
+   as a banner, so page CTAs size to their words. */
+main.page .actions .btn.pri {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+}
 
 /* ---- contact ------------------------------------------------------------ */
 
@@ -66,8 +73,11 @@ main.page h2 {
 .contact-form label {
   font-weight: 600;
   font-size: 15px;
-  display: grid;
-  gap: 6px;
+  display: block;
+}
+.contact-form .field-soft {
+  font-weight: 400;
+  color: var(--text-muted, #45586a);
 }
 .contact-form .opt {
   font-weight: 400;
@@ -98,10 +108,10 @@ main.page h2 {
 .form-status:empty {
   display: none;
 }
-.form-status[data-kind="error"] {
+.form-status[data-state="error"] {
   color: #8a2d2d;
 }
-.form-status[data-kind="stored"] {
+.form-status[data-state="stored"] {
   color: #14602e;
 }
 .contact-email {

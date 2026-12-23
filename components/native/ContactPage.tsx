@@ -16,7 +16,7 @@ export function ContactPage({
   const cta = content.ctas[0];
   return (
     <>
-      <SiteHeader config={config} path="/contact/" />
+      <SiteHeader config={config} currentPath="/contact/" />
       <main id="main" className="wrap page">
         <header className="doc-head">
           <h1>{content.h1}</h1>

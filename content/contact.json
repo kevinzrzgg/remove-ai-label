@@ -18,34 +18,34 @@
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Send the file type and size, the browser you used, which fields the tool said it removed, and what you expected instead. Do not send the photo itself unless asked."
+          "body": "Send the file type and size, the browser you used, which fields the report said were removed, and what you expected instead. Do not send the photo or video itself unless it is asked for."
         },
         {
           "title": "A missing feature",
-          "body": "Name the file type, platform or step you were stuck on, for example a label that still shows on one app after cleaning."
+          "body": "Name the file type, platform or step you were stuck on — for example a label that still shows in one app after the report said the fields were cleared."
         },
         {
           "title": "A plan or billing question",
-          "body": "Include the email you signed in with and, for a charge, the date and amount. Plan details are on the [pricing page](/pricing/)."
+          "body": "Include the email you signed in with and, for a charge, the date and amount. What each plan includes is on the [pricing page](/pricing/)."
         },
         {
           "title": "A privacy request",
-          "body": "Ask for your account or email to be deleted, or for what is stored about you. How files and data are handled is in the [privacy policy](/privacy/)."
+          "body": "Ask for your account or email to be deleted, or for a list of what is stored about you. How files and data are handled is in the [privacy policy](/privacy/)."
         }
       ]
     },
     {
       "id": "what-we-cannot-do",
       "title": "What cannot be helped with",
-      "body": "Two things are outside what a message here can change.",
+      "body": "Two things are outside what a message here can change, however it is written.",
       "items": [
         {
           "title": "Labels on posts already published",
-          "body": "Cleaning works on files before you upload. An AI info label already showing on a live post can only be changed by the platform."
+          "body": "Cleaning works on files before you upload them. An AI info label already showing on a live post can only be changed by the platform that showed it."
         },
         {
           "title": "Watermarks inside a picture",
-          "body": "SynthID and visible overlays are part of the pixels and are not removed, whatever the request."
+          "body": "SynthID and visible overlays are part of the pixels, not the metadata, and are not removed by this tool or by any request here."
         }
       ]
     }

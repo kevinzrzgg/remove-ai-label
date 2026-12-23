@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
-import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
@@ -14,8 +14,25 @@ type FooterGroup = {
   items?: { label: string; href: string }[];
 };
 
-export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: string }) {
+/** A static export serves /pricing/ and /pricing/ interchangeably; the nav
+ * highlights by the path without its trailing slash (root stays "/"). */
+function normalizePath(path: string | null | undefined): string {
+  const p = path || "/";
+  return p !== "/" && p.endsWith("/") ? p.slice(0, -1) : p;
+}
+
+export function SiteHeader({
+  config,
+  currentPath,
+  path,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+  path?: string;
+}) {
   const t = uiStringsFor(config.language);
+  const pathname = usePathname();
+  const current = normalizePath(currentPath ?? path ?? pathname ?? "/");
   const [menuOpen, setMenuOpen] = useState(false);
   const logoSrc =
     typeof config.brandLogo === "string" && config.brandLogo ? config.brandLogo : "/brand/logo.svg";
@@ -47,7 +64,7 @@ export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: 
             <a
               key={item.href}
               href={item.href}
-              aria-current={item.href === path ? "page" : undefined}
+              aria-current={normalizePath(item.href) === current ? "page" : undefined}
               className={item.href === "/" ? "nav-home" : undefined}
             >
               {item.label}
@@ -55,7 +72,6 @@ export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: 
           ))}
         </nav>
         <div className="header-end">
-          <AccountArea pricingHref="/pricing/" />
           <button
             type="button"
             className="menu-btn"
@@ -75,14 +91,13 @@ export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: 
               <a
                 key={item.href}
                 href={item.href}
-                aria-current={item.href === path ? "page" : undefined}
+                aria-current={normalizePath(item.href) === current ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
               </a>
             ))}
           </nav>
-          <AccountArea layout="list" pricingHref="/pricing/" />
         </div>
       ) : null}
     </header>

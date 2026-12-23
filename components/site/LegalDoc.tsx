@@ -41,7 +41,7 @@ export function LegalDoc({
 
   return (
     <>
-      <SiteHeader config={config} path={path} />
+      <SiteHeader config={config} currentPath={path} />
       <main id="main" className="wrap page doc">
         <header className="doc-head">
           <h1>{content.h1}</h1>

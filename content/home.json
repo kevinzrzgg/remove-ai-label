@@ -19,23 +19,23 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "You pick one file and get the same file back without its AI label fields. The whole job takes four steps on this page.",
+      "body": "You pick one file and get the same file back without its AI label fields. The four steps run in order on this page; a phone photo is done in seconds.",
       "steps": [
         {
           "title": "Open your file",
-          "body": "Drop one photo or video, or tap to choose it. It is read on your device and never sent to a server."
+          "body": "Drop one photo or video onto the panel, or tap Choose file. The file is read on your device and never uploaded; the panel then shows its name, format and size."
         },
         {
           "title": "Let the scan finish",
-          "body": "The tool lists every AI, provenance and camera field it finds in the file before it touches anything."
+          "body": "The tool reads the file's metadata blocks and lists every AI, provenance and camera field it finds — a C2PA manifest, a DigitalSourceType tag, EXIF software entries — before it touches anything."
         },
         {
           "title": "See what came off",
-          "body": "Each removed field is named, so you can check the result instead of trusting a message that says done."
+          "body": "Press Remove the AI label. The report names each field it removed and each one it left, so you can check the result instead of trusting a message that just says done."
         },
         {
           "title": "Download the clean copy",
-          "body": "Save the file to your device. JPG, PNG, WebP, MP4 and MOV keep every pixel as they were."
+          "body": "Save the file under its own name. JPG, PNG and WebP keep every pixel, MP4 and MOV keep their video and audio tracks, and HEIC is cleaned in place with no conversion to JPG."
         }
       ]
     },
@@ -50,15 +50,15 @@
         },
         {
           "title": "AI source tag",
-          "body": "An IPTC and XMP field named DigitalSourceType. When it reads trainedAlgorithmicMedia, a platform treats the file as AI generated."
+          "body": "An IPTC and XMP field named DigitalSourceType. When it reads trainedAlgorithmicMedia, a platform treats the file as AI generated and labels it without asking you."
         },
         {
           "title": "AI info in EXIF",
-          "body": "Camera and software entries in the EXIF block that name an AI editor as the creating tool."
+          "body": "Camera and software entries in the EXIF block that name an AI editor as the creating tool, including the ones a phone's automatic edit writes."
         },
         {
           "title": "XMP edit history",
-          "body": "A list of the apps and operations that touched the file, including AI edits made before you exported."
+          "body": "The list of apps and operations that touched the file, including AI edits made before you exported, so a tool you used last week still shows in the file today."
         }
       ],
       "table": {
@@ -122,30 +122,30 @@
       "items": [
         {
           "title": "Watermarks inside the pixels stay",
-          "body": "Google's SynthID and any visible overlay are part of the image itself. This tool does not remove them. See [how SynthID works](https://deepmind.google/models/synthid/)."
+          "body": "Google's SynthID and any visible overlay are part of the image itself, not the metadata. This tool does not remove them. See [how SynthID works](https://deepmind.google/models/synthid/)."
         },
         {
           "title": "A platform may label again",
-          "body": "Instagram, TikTok and Facebook run their own checks. A cleaned file can still be marked as AI, and no result is promised."
+          "body": "Instagram, TikTok and Facebook run their own checks on the picture as well as the record. A cleaned file can still be marked as AI, and no result is promised."
         },
         {
           "title": "No camera data is invented",
-          "body": "The tool removes fields and writes nothing in their place. It never adds a phone model or location you did not shoot with."
+          "body": "The tool removes fields and writes nothing in their place. It never adds a phone model, location or date you did not shoot with."
         },
         {
           "title": "Free use has a cap",
-          "body": "Free cleans one file at a time, up to 50 MB, 10 files a month, counted in your browser."
+          "body": "Free cleans one file at a time, up to 50 MB, 10 files a month, counted in your browser. There is no account and no server tally."
         },
         {
           "title": "Paid plans need a sign-in",
-          "body": "Pro, Studio and 100 Files use a Google sign-in. What is then stored is described in the [privacy policy](/privacy/)."
+          "body": "Pro, Studio and the 100 Files pack use a Google sign-in so a purchase reaches your files. What is then stored is described in the [privacy policy](/privacy/)."
         }
       ]
     },
     {
       "id": "ready",
       "title": "Ready to clean a file?",
-      "body": "Your file is still a few clicks away from losing its AI info label."
+      "body": "Your file is still a few clicks away from losing its AI info label. Go back to the panel above, drop it in and press **Remove the AI label**."
     }
   ],
   "faq": [

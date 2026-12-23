@@ -31,11 +31,6 @@
       ]
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the file type and size, in aggregate) so the free monthly count and the paid plans' limits can work without the files ever leaving your browser."
-    },
-    {
       "id": "account-records",
       "title": "What we store when you sign in",
       "body": "An account is needed only for the paid plans. When you have one, Remove AI Label keeps the records that run it.",
@@ -63,6 +58,11 @@
       "id": "your-rights",
       "title": "Export, correct or delete your data",
       "body": "You can ask for a copy of your account records, a correction or full deletion at any time. Deleting an account removes your email address and usage history; files already downloaded were never on our side. Use the form on the [Contact page](/contact/) and we will answer within 30 days."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

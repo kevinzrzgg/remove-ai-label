@@ -19,7 +19,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
 
   return (
     <>
-      <SiteHeader config={config} path="/" />
+      <SiteHeader config={config} currentPath="/" />
       <main id="main" className="wrap page">
         <h1 className="tool-title">{content.h1}</h1>
         <CleanMetadataTool strings={t} />

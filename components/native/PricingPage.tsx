@@ -31,7 +31,7 @@ export function PricingPage({
 
   return (
     <>
-      <SiteHeader config={config} path="/pricing/" />
+      <SiteHeader config={config} currentPath="/pricing/" />
       <main id="main" className="wrap page">
         <header className="doc-head">
           <h1>{content.h1}</h1>
