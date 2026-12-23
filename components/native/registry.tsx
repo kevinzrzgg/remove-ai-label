@@ -8,6 +8,7 @@ import { HomePage } from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { PricingPage } from "./PricingPage";
+import { C2paMetadataRemoverPage } from "./C2paMetadataRemoverPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundPage } from "./RefundPage";
 import { TermsPage } from "./TermsPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
+  "/c2pa-metadata-remover/": C2paMetadataRemoverPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,

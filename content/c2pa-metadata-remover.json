@@ -1,0 +1,104 @@
+{
+  "title": "C2PA Metadata Remover: Strip Content Credentials Free",
+  "description": "Remove C2PA content credentials and IPTC DigitalSourceType metadata from JPG, PNG and WebP in your browser. Pixels unchanged, nothing uploaded, with a post-clean re-scan.",
+  "h1": "C2PA Metadata Remover",
+  "heroText": "The remover on this page is preset for C2PA and provenance cleanup: drop a JPG, PNG or WebP in, and it strips Content Credentials and AI-provenance metadata while leaving every pixel as it was. Nothing is uploaded — the whole job runs in your browser. For HEIC photos and video files, the same cleaner lives on the [home page](/).",
+  "ctas": [
+    {
+      "label": "Clean HEIC or video",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-are-content-credentials",
+      "title": "What Content Credentials are",
+      "body": "C2PA Content Credentials are a provenance manifest — a signed record of where a file came from and how it was edited. They get attached by the software and services that handle your image, and they live in the file's XMP and JUMBF metadata, not in the pixels. That is why removing them does not touch how the photo looks.",
+      "items": [
+        {
+          "title": "Photoshop",
+          "body": "Edits saved from Photoshop can carry a Content Credentials manifest recording the tools and adjustments that were applied."
+        },
+        {
+          "title": "Some cameras",
+          "body": "A growing set of cameras writes provenance metadata straight into the file at capture."
+        },
+        {
+          "title": "Meta's AI labeling",
+          "body": "Meta can attach its own AI-provenance metadata as part of how it labels content across its apps."
+        }
+      ]
+    },
+    {
+      "id": "what-this-tool-removes",
+      "title": "What the remover takes off",
+      "body": "The tool on this page removes the C2PA manifest, the IPTC/XMP DigitalSourceType field (the `trainedAlgorithmicMedia` marker) and AI-related EXIF entries from JPG, PNG and WebP files, entirely in the browser. The compressed image data comes out byte-for-byte identical — only the metadata is gone.",
+      "items": [
+        {
+          "title": "Sample scan of a labeled JPG",
+          "body": "The scan finds: a C2PA Content Credentials manifest in a JUMBF box · IPTC DigitalSourceType set to trainedAlgorithmicMedia · an EXIF entry naming an AI edit."
+        },
+        {
+          "title": "The same file after Remove",
+          "body": "The post-clean re-scan reports no C2PA manifest, no provenance fields and no AI-related EXIF entries left, with the image data confirmed unchanged — and the clean copy is ready to download."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "How to strip the metadata",
+      "body": "Four steps, and the file never leaves your device at any point in them.",
+      "items": [
+        {
+          "title": "Drop or choose the file",
+          "body": "Drag your JPG, PNG or WebP into the remover above, or pick it from your device."
+        },
+        {
+          "title": "Read the scan",
+          "body": "Before anything changes, the scan lists the C2PA and provenance fields it found, so you know exactly what is in the file."
+        },
+        {
+          "title": "Press Remove",
+          "body": "One press strips everything the scan listed, in the browser."
+        },
+        {
+          "title": "Check the report and download",
+          "body": "A re-scan runs on the cleaned file, and the report names what came off before you download it."
+        }
+      ]
+    },
+    {
+      "id": "file-versus-platform",
+      "title": "Cleaning the file is not the same as removing a label",
+      "body": "Instagram's and Facebook's “Made with AI” / AI info label is applied by the platform after you upload. Removing metadata changes what triggers that label on your next upload — it cannot reach a label already attached to something you have posted. If a live post is labeled, the fix that works there is the platform's own, or deleting and re-uploading the cleaned file."
+    },
+    {
+      "id": "limits",
+      "title": "What removal cannot promise",
+      "body": "A stripped file is a cleaner file, not a guaranteed unlabeled one. Platforms run their own classifiers that look at the image itself and can re-attach a label even to a file with no manifest at all. And the same metadata disappears through ordinary routes anyway — a screenshot or a re-encode also strips Content Credentials — which is worth knowing when you compare what reaches a platform. Removal is not a promise of no label."
+    },
+    {
+      "id": "who-this-is-for",
+      "title": "Who this page is for",
+      "body": "This remover is for real photos and light edits that were labeled by mistake — a Photoshop retouch or a camera with provenance turned on that got read as AI. It does one thing only: it takes provenance metadata off. It does not write fake camera data, and it is not a tool for hiding genuine AI-generated content. If that is your file, [drop it in the remover](#tool) and take the metadata off before you post."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it safe to use?",
+      "answer": "Yes. Nothing is uploaded: the scan, the removal and the re-scan all run in your browser, so the file stays on your device from start to download. No account is needed either."
+    },
+    {
+      "question": "Does image quality change?",
+      "answer": "No. Only metadata is removed. After cleaning, the tool re-scans the file and confirms the compressed image data is identical to before, so the pixels you download are the pixels you dropped in."
+    },
+    {
+      "question": "Is it legal to remove provenance metadata from my own files?",
+      "answer": "For files you created or own, removing provenance metadata is generally your call, and this tool stays within platforms' terms as its baseline. What it cannot do is guarantee an outcome: a platform may still label the image through its own checks, and using metadata removal to misrepresent AI-generated content as human work carries its own risks on those platforms."
+    },
+    {
+      "question": "Why can a clean file still get labeled?",
+      "answer": "Because the label does not come only from metadata. Platforms also run classifiers that judge the image's pixels, so a file with no C2PA manifest and no provenance fields can still be flagged if the classifier suspects AI involvement."
+    }
+  ]
+}

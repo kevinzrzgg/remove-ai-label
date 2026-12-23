@@ -122,6 +122,11 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
                 <aside className="panel">
                   <h3>{aiTag.title}</h3>
                   <p>{mdInline(aiTag.body)}</p>
+                  <p>
+                    <a className="link" href="/c2pa-metadata-remover/">
+                      More on C2PA metadata
+                    </a>
+                  </p>
                 </aside>
               ) : null}
             </div>
