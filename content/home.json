@@ -5,7 +5,7 @@
   "heroText": "Drop a real photo or video and Remove AI Label strips the AI info metadata that makes a platform stamp it \"Made with AI\". It runs in your browser with nothing uploaded and no sign-in, and your first files each month are free. Cleaning a whole set is a paid plan on the [pricing page](/pricing/).",
   "ctas": [
     {
-      "label": "Remove the AI label now",
+      "label": "Choose a file first",
       "href": "/",
       "primary": true
     },

@@ -21,6 +21,7 @@ export function C2paMetadataRemoverPage({
   const credentials = section("what-are-content-credentials");
   const removes = section("what-this-tool-removes");
   const steps = section("steps");
+  const ready = section("ready");
 
   const cardsSection = (s: PageSection) => (
     <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
@@ -76,7 +77,13 @@ export function C2paMetadataRemoverPage({
         ) : null}
 
         {content.sections
-          .filter((s) => s.id !== credentials?.id && s.id !== removes?.id && s.id !== steps?.id)
+          .filter(
+            (s) =>
+              s.id !== credentials?.id &&
+              s.id !== removes?.id &&
+              s.id !== steps?.id &&
+              s.id !== ready?.id,
+          )
           .map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
               <h2 id={`${s.id}-h`}>{s.title}</h2>
@@ -96,12 +103,18 @@ export function C2paMetadataRemoverPage({
 
         <FaqBlock faq={content.faq} title={t.faqTitle} />
 
-        {cta ? (
-          <div className="actions">
-            <a className="btn pri cta-end" href={cta.href}>
-              {cta.label}
-            </a>
-          </div>
+        {ready ? (
+          <section id={ready.id} aria-labelledby={`${ready.id}-h`}>
+            <h2 id={`${ready.id}-h`}>{ready.title}</h2>
+            <p className="section-body">{mdInline(ready.body)}</p>
+            {cta ? (
+              <div className="actions">
+                <a className="btn pri cta-end" href={cta.href}>
+                  {cta.label}
+                </a>
+              </div>
+            ) : null}
+          </section>
         ) : null}
       </main>
       <SiteFooter config={config} />

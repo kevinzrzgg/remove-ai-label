@@ -5,8 +5,8 @@
   "heroText": "The remover on this page is preset for C2PA and provenance cleanup: drop a JPG, PNG or WebP in, and it strips Content Credentials and AI-provenance metadata while leaving every pixel as it was. Nothing is uploaded — the whole job runs in your browser. For HEIC photos and video files, the same cleaner lives on the [home page](/).",
   "ctas": [
     {
-      "label": "Clean HEIC or video",
-      "href": "/"
+      "label": "Choose a file first",
+      "href": "#tool"
     }
   ],
   "sections": [
@@ -81,6 +81,11 @@
       "id": "who-this-is-for",
       "title": "Who this page is for",
       "body": "This remover is for real photos and light edits that were labeled by mistake — a Photoshop retouch or a camera with provenance turned on that got read as AI. It does one thing only: it takes provenance metadata off. It does not write fake camera data, and it is not a tool for hiding genuine AI-generated content. If that is your file, [drop it in the remover](#tool) and take the metadata off before you post."
+    },
+    {
+      "id": "ready",
+      "title": "Ready to strip the metadata?",
+      "body": "The remover is at the top of this page. Drop your JPG, PNG or WebP in and the cleanup runs right there in your browser."
     }
   ],
   "faq": [
