@@ -492,14 +492,17 @@ a.link:hover {
    now (choosing a file in the drop zone, styled .pri) carries the emphasis,
    and it moves to this button once a file is ready. Only the colours step
    down — geometry (radius, height, type) stays identical so the button
-   never changes shape between its ready and not-ready states. */
+   never changes shape between its ready and not-ready states. The tinted
+   fill plus the inset ring keeps it reading as a button, never as plain
+   text on the white card. */
 .pri[aria-disabled="true"] {
-  background: var(--surface, #fff);
+  background: var(--surface-alt, #dff1fb);
   color: var(--text-muted, color-mix(in srgb, var(--text) 55%, var(--background)));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--line) 35%, transparent);
   cursor: not-allowed;
 }
 .pri[aria-disabled="true"]:hover {
-  background: var(--surface, #fff);
+  background: var(--surface-alt, #dff1fb);
 }
 .sec {
   display: inline-flex;
