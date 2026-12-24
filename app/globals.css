@@ -488,13 +488,21 @@ a.link:hover {
   outline: 3px solid var(--secondary, #c8321c);
   outline-offset: 3px;
 }
+/* Idle and busy, the main action steps back: the step the visitor can take
+   now (choosing a file in the drop zone, styled .pri) carries the emphasis,
+   and it moves to this button once a file is ready. */
 .pri[aria-disabled="true"] {
-  background: #8ea9b8;
-  color: var(--text, #10212b);
+  background: var(--surface, #fff);
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
+  border: 1.5px solid #8ea9b8;
+  font-weight: 400;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 10px 18px;
   cursor: not-allowed;
 }
 .pri[aria-disabled="true"]:hover {
-  background: #8ea9b8;
+  background: var(--surface, #fff);
 }
 .sec {
   display: inline-flex;
@@ -709,6 +717,8 @@ a.link:hover {
   color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
 }
 .samples {
+  /* Below the tool card, not inside it: demos stay out of the first screen. */
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px 16px;

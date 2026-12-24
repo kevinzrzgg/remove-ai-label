@@ -190,6 +190,7 @@ export function CleanMetadataTool({ strings: t }: { strings: UiStrings }) {
         : t.chooseFileFirst;
 
   return (
+    <>
     <section
       className="tool"
       id="tool"
@@ -235,7 +236,7 @@ export function CleanMetadataTool({ strings: t }: { strings: UiStrings }) {
           <button
             ref={chooseRef}
             type="button"
-            className="btn sec"
+            className="btn pri"
             onClick={(e) => {
               e.stopPropagation();
               inputRef.current?.click();
@@ -370,18 +371,19 @@ export function CleanMetadataTool({ strings: t }: { strings: UiStrings }) {
         ) : null}
         <p className="foot">{t.fixedPixelNote}</p>
       </div>
-
-      <div className="samples">
-        <span>{t.samplesTitle}</span>
-        <span className="slinks">
-          {SAMPLES.map((s) => (
-            <button key={s.id} type="button" className="slink" data-sample={s.id} onClick={() => void loadSample(s.id)}>
-              {s.id === "jpeg" ? t.sampleJpeg : s.id === "heic" ? t.sampleHeic : t.sampleMp4}
-            </button>
-          ))}
-        </span>
-        <span className="fmeta">{t.samplesNote}</span>
-      </div>
     </section>
+
+    <div className="samples">
+      <span>{t.samplesTitle}</span>
+      <span className="slinks">
+        {SAMPLES.map((s) => (
+          <button key={s.id} type="button" className="slink" data-sample={s.id} onClick={() => void loadSample(s.id)}>
+            {s.id === "jpeg" ? t.sampleJpeg : s.id === "heic" ? t.sampleHeic : t.sampleMp4}
+          </button>
+        ))}
+      </span>
+      <span className="fmeta">{t.samplesNote}</span>
+    </div>
+    </>
   );
 }

@@ -45,10 +45,11 @@ export function C2paMetadataRemoverPage({
       <main id="main" className="wrap page">
         <header className="doc-head">
           <h1>{content.h1}</h1>
-          <p className="intro">{mdInline(content.heroText)}</p>
         </header>
 
         <CleanMetadataTool strings={t} />
+
+        <p className="intro">{mdInline(content.heroText)}</p>
 
         {credentials ? cardsSection(credentials) : null}
 
