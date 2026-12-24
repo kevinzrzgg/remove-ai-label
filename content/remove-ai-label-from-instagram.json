@@ -47,7 +47,7 @@
     {
       "id": "before-after-scan",
       "title": "A real before/after scan",
-      "body": "This section is reserved for a live demonstration run on the tool's engine: the fields found in a labeled photo before cleaning, and the re-scan result after. The run has not been captured yet, so there is nothing to show — this page will not publish a fabricated example, and this section will fill in with the dated output against the engine version tested once the run is recorded. In the meantime you can run a real built-in sample yourself in the [home page tool](/): a JPEG carrying a C2PA label, an iPhone HEIC and an AI-labelled MP4."
+      "body": "This section is reserved for a live demonstration run on the tool's engine: the fields found in a labeled photo before cleaning, and the re-scan result after. The run has not been captured yet, so there is nothing to show — this page will not publish a fabricated example, and this section will fill in with the dated output against the engine version tested once the run is recorded. It will read like a real run's report does: every field found named before the clean, the re-scan count after it, and a Not removed line wherever a mark lives in the pixels rather than the metadata."
     },
     {
       "id": "if-the-label-still-appears",

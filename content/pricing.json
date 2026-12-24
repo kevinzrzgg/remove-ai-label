@@ -7,7 +7,7 @@
     {
       "label": "Start free — no sign-in",
       "href": "/",
-      "primary": true
+      "primary": false
     }
   ],
   "sections": [
