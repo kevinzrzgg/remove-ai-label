@@ -14,6 +14,7 @@
 import "./frame.css";
 import "./globals.css";
 import "./site-pages.css";
+import AnalyticsTags from "@/components/AnalyticsTags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -21,5 +22,12 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // AnalyticsTags renders null: PageRenderer still owns the document, and the
+  // tags are appended to document.head on the production build only.
+  return (
+    <>
+      {children}
+      <AnalyticsTags />
+    </>
+  );
 }
