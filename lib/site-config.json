@@ -1235,9 +1235,14 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-VMYM1TDZLQ",
     "clarity": "zxw43o9hzz",
-    "gtm": "GTM-MQJZGGQK"
+    "gtm": "GTM-MQJZGGQK",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "remove-ai-label.space"
+    }
   }
 }
