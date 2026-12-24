@@ -5,8 +5,8 @@
   "heroText": "Instagram read your file's metadata, not your photo — and stuck an AI info label on a picture you took yourself. The fix runs right here on this page: drop the file in the cleaner below, download a copy with the triggering fields stripped, and repost. Free, no sign-up, and your photo never leaves your device.",
   "ctas": [
     {
-      "label": "Clean your labeled photo",
-      "href": "/remove-ai-label-from-instagram/#clean",
+      "label": "Choose a file first",
+      "href": "#tool",
       "primary": true
     }
   ],
@@ -77,6 +77,11 @@
       "id": "start-here",
       "title": "Start with your labeled photo",
       "body": "Scroll back to the cleaner and drop the file in — clean it here on this page, confirm the re-scan, and repost."
+    },
+    {
+      "id": "ready",
+      "title": "Ready when you are",
+      "body": "The cleaner is right above: choose your labeled photo, and the clean copy comes straight back — on this page."
     }
   ],
   "faq": [

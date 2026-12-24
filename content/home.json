@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Choose a file first",
-      "href": "/",
+      "href": "#tool",
       "primary": true
     },
     {

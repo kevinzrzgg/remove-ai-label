@@ -49,7 +49,9 @@ export function RemoveAiLabelFromInstagramPage({
 
         <p className="intro">{mdInline(content.heroText)}</p>
 
-        {content.sections.map((s) => (
+        {content.sections
+          .filter((s) => s.id !== "ready")
+          .map((s) => (
           <Fragment key={s.id}>
             {section(s)}
             {s.id === "clean" ? <CleanMetadataTool strings={t} /> : null}
@@ -58,13 +60,26 @@ export function RemoveAiLabelFromInstagramPage({
 
         <FaqBlock faq={content.faq} title={t.faqTitle} />
 
-        {cta ? (
-          <div className="actions">
-            <a className="btn pri cta-end" href={cta.href}>
-              {cta.label}
-            </a>
-          </div>
-        ) : null}
+        {(() => {
+          const ready = content.sections.find((s) => s.id === "ready");
+          return ready ? (
+            <section id={ready.id} aria-labelledby={`${ready.id}-h`}>
+              <h2 id={`${ready.id}-h`}>{ready.title}</h2>
+              <p className="section-body">{mdInline(ready.body)}</p>
+              <div className="actions">
+                <a className="btn pri cta-end" href={cta.href}>
+                  {cta.label}
+                </a>
+              </div>
+            </section>
+          ) : cta ? (
+            <div className="actions">
+              <a className="btn pri cta-end" href={cta.href}>
+                {cta.label}
+              </a>
+            </div>
+          ) : null;
+        })()}
       </main>
       <SiteFooter config={config} />
     </>
