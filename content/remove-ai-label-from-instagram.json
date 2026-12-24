@@ -1,0 +1,104 @@
+{
+  "title": "How to Remove the AI Info Label from an Instagram Post",
+  "description": "Instagram added an AI info label to your photo? Clean the metadata in your browser, repost the clean copy, and see a real before/after scan report.",
+  "h1": "How to Remove the AI Info Label from an Instagram Post",
+  "heroText": "Instagram read your file's metadata, not your photo — and stuck an AI info label on a picture you took yourself. The fix runs right here on this page: drop the file in the cleaner below, download a copy with the triggering fields stripped, and repost. Free, no sign-up, and your photo never leaves your device.",
+  "ctas": [
+    {
+      "label": "Clean your labeled photo",
+      "href": "/remove-ai-label-from-instagram/#clean",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-instagram-adds-the-label",
+      "title": "Why Instagram adds the AI info label",
+      "body": "Meta's labeler reads the fields written inside your file, not the pixels in it. If the file carries any of the markers below, the label goes on — even when the photo itself is one you shot on your phone and only lightly edited.",
+      "items": [
+        {
+          "title": "A C2PA manifest",
+          "body": "A content-credentials block some AI tools and editors attach to prove a file's origin."
+        },
+        {
+          "title": "An IPTC DigitalSourceType field",
+          "body": "The value trainedAlgorithmicMedia, set by an AI-assisted edit, tells Meta the file descends from generated content."
+        },
+        {
+          "title": "XMP AI edit history",
+          "body": "Edit records naming an AI feature that touched the file along the way."
+        },
+        {
+          "title": "EXIF software tags",
+          "body": "A software field naming an AI editor is enough on its own to trigger the label."
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "title": "Clean the photo before posting, right here",
+      "body": "The cleaner below is this site's own tool, preset for Instagram's AI label. Drop your JPG, PNG, WebP or HEIC in — it runs entirely in your browser, nothing is uploaded, and your pixels stay untouched. It strips the AI and provenance fields from the list above, then re-scans the cleaned copy and shows you the result before you post. For the full field-by-field breakdown of what it removes, the [C2PA metadata remover guide](/c2pa-metadata-remover/) covers it in depth."
+    },
+    {
+      "id": "repost",
+      "title": "Delete the labeled post, then upload the clean copy",
+      "body": "Cleaning the file after the fact changes nothing on the copy already sitting on Instagram's servers — the label travels with that upload. The steps that actually work: delete the labeled post, upload the cleaned file from the step above, and check the repost before you move on."
+    },
+    {
+      "id": "before-after-scan",
+      "title": "A real before/after scan",
+      "body": "This section is reserved for a live demonstration run on the tool's engine: the fields found in a labeled photo before cleaning, and the re-scan result after. The run has not been captured yet, so there is nothing to show — this page will not publish a fabricated example, and this section will fill in with the dated output against the engine version tested once the run is recorded."
+    },
+    {
+      "id": "if-the-label-still-appears",
+      "title": "If the label still appears afterwards",
+      "body": "A clean file is not a guarantee. Alongside the metadata, Meta runs its own image classifier on the picture itself, so a photo stripped of every triggering field can still be labeled without any metadata to point at. We will not tell you the label can't come back, because that would not be true — what cleaning removes is the file-based reason for the label."
+    },
+    {
+      "id": "what-cleaning-cannot-remove",
+      "title": "What cleaning cannot remove",
+      "body": "This tool works on real photos that were mislabeled by mistake. There are three honest limits to what the cleaner does.",
+      "items": [
+        {
+          "title": "Pixel-level marks stay put",
+          "body": "Watermarks baked into the image — SynthID and visible ones alike — live in the pixels, which the cleaner never touches."
+        },
+        {
+          "title": "Camera information is never faked",
+          "body": "The tool strips fields; it does not invent a camera model, lens or GPS record to make a file look like something it isn't."
+        },
+        {
+          "title": "It is not for hiding AI content",
+          "body": "It exists for real photos that got labeled in error, not for passing generated images off as genuine ones."
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "title": "Start with your labeled photo",
+      "body": "Scroll back to the cleaner and drop the file in — clean it here on this page, confirm the re-scan, and repost."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why did a real photo of mine get the AI label?",
+      "answer": "Because an app in your editing chain wrote one of the triggering fields into the file — an AI filter, an upscaler, a magic-erase feature. Meta reads those fields and applies the label without judging the picture itself."
+    },
+    {
+      "question": "Can I remove the label by editing the caption or my account settings?",
+      "answer": "No. The label is attached to the uploaded file on Meta's side, so no caption tweak or setting toggle takes it off. The file itself has to be cleaned and re-uploaded."
+    },
+    {
+      "question": "My iPhone photo is HEIC — does that work?",
+      "answer": "Yes. The cleaner strips the metadata from HEIC in place and hands the file back still HEIC, with no conversion to JPEG on the way."
+    },
+    {
+      "question": "Does the clean copy keep the original quality?",
+      "answer": "Yes. The image and compression data are left byte for byte as they were; only the metadata fields are removed."
+    },
+    {
+      "question": "What if the repost gets labeled again?",
+      "answer": "Then Meta's own classifier flagged the picture without needing metadata — the honest limits of that are described above. Reposting another clean copy of the same file will not change the outcome."
+    }
+  ]
+}

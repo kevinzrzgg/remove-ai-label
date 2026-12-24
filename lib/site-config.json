@@ -221,6 +221,17 @@
       "navLabel": "C2PA metadata",
       "lastModified": "2026-12-23",
       "canonical": "/c2pa-metadata-remover/"
+    },
+    {
+      "path": "/remove-ai-label-from-instagram/",
+      "contentKey": "remove-ai-label-from-instagram",
+      "role": "landing_variant",
+      "title": "How to Remove the AI Info Label from an Instagram Post",
+      "description": "Instagram added an AI info label to your photo? Clean the metadata in your browser, repost the clean copy, and see a real before/after scan report.",
+      "index": true,
+      "navLabel": "Instagram AI label",
+      "lastModified": "2026-12-24",
+      "canonical": "/remove-ai-label-from-instagram/"
     }
   ],
   "nav": [
@@ -235,6 +246,10 @@
     {
       "label": "C2PA metadata",
       "href": "/c2pa-metadata-remover/"
+    },
+    {
+      "label": "Instagram AI label",
+      "href": "/remove-ai-label-from-instagram/"
     }
   ],
   "navGroups": [],
@@ -1193,6 +1208,10 @@
         {
           "label": "C2PA metadata",
           "href": "/c2pa-metadata-remover/"
+        },
+        {
+          "label": "Instagram AI label",
+          "href": "/remove-ai-label-from-instagram/"
         }
       ]
     },
