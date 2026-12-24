@@ -1228,6 +1228,7 @@
     }
   ],
   "footerNote": "Remove AI Label is an independent site run by its owner and is not affiliated with Instagram, TikTok, Facebook or C2PA. A cleaned file can still be labelled by a platform's own detection; no result is promised.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1235,7 +1236,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-VMYM1TDZLQ",
     "clarity": "zxw43o9hzz",

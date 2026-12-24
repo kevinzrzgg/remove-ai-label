@@ -490,15 +490,12 @@ a.link:hover {
 }
 /* Idle and busy, the main action steps back: the step the visitor can take
    now (choosing a file in the drop zone, styled .pri) carries the emphasis,
-   and it moves to this button once a file is ready. */
+   and it moves to this button once a file is ready. Only the colours step
+   down — geometry (radius, height, type) stays identical so the button
+   never changes shape between its ready and not-ready states. */
 .pri[aria-disabled="true"] {
   background: var(--surface, #fff);
-  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
-  border: 1.5px solid #8ea9b8;
-  font-weight: 400;
-  font-size: 15px;
-  min-height: 44px;
-  padding: 10px 18px;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 55%, var(--background)));
   cursor: not-allowed;
 }
 .pri[aria-disabled="true"]:hover {
