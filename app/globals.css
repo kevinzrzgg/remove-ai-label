@@ -338,7 +338,7 @@ img {
 }
 
 .intro {
-  max-width: 64ch;
+  max-width: var(--measure, 660px);
   font-size: 17px;
   margin: 22px 0 0;
 }
@@ -747,12 +747,21 @@ a.link:hover {
 
 .page {
   --space-section: 48px;
+  /* One reading measure for every paragraph on every page, one for headings.
+     px, not ch, so the rendered width is identical whatever the font size. */
+  --measure: 660px;
+  --measure-head: 760px;
 }
 .page section {
   margin-top: var(--space-section);
   scroll-margin-top: 16px;
 }
 .page .hero-tool {
+  margin-top: 0;
+}
+/* Item 1: the tool sits directly under the one-line headline; the intro,
+   samples and pictures come after it (they are hero-tool's later children). */
+.page .hero-tool > .tool {
   margin-top: 0;
 }
 .page .cards + .panel {
@@ -778,10 +787,20 @@ a.link:hover {
   letter-spacing: -0.01em;
 }
 .page .section-body {
-  /* Reading measure: at this text face 64ch set lines of ~90-100 characters.
-     56ch keeps every line inside the 45-90 character band. */
-  max-width: 56ch;
+  /* Reading measure: one token shared with .intro, .faq, .panel and the
+     inner pages (site-pages.css), so every paragraph keeps the same width. */
+  max-width: var(--measure, 660px);
   margin: 0 0 22px;
+}
+/* Item 4: one measure for headings, one for prose — headings and paragraphs
+   set one under another keep the same right edge across the page. */
+.page h2,
+.page h3 {
+  max-width: var(--measure-head, 760px);
+}
+.page section li,
+.page main li {
+  max-width: var(--measure, 660px);
 }
 
 .steps {
@@ -809,6 +828,12 @@ a.link:hover {
   grid-template-columns: auto 1fr;
   column-gap: 12px;
   row-gap: 2px;
+  /* One tile per step: the eye lands on four separate cards instead of a
+     wall of long items, and every step still carries its full approved text. */
+  background: var(--surface, #fff);
+  border: 1px solid rgb(216 232 243);
+  border-radius: 14px;
+  padding: 18px;
 }
 .steps b.stepnum {
   display: inline-flex;
@@ -979,7 +1004,7 @@ figure.photo figcaption {
 .panel p {
   margin: 0;
   font-size: 15.5px;
-  max-width: 680px;
+  max-width: var(--measure, 660px);
 }
 .panel p + p {
   margin-top: 10px;
@@ -1021,7 +1046,7 @@ figure.photo figcaption {
 }
 .faq-block details p {
   margin: 0 0 12px;
-  max-width: 740px;
+  max-width: var(--measure, 660px);
 }
 
 .actions {
@@ -1040,10 +1065,7 @@ figure.photo figcaption {
    ========================================================================== */
 
 .legal {
-  max-width: 780px;
-}
-.legal section {
-  margin-top: 48px;
+  max-width: var(--measure, 660px);
 }
 .legal h2 {
   font-size: 21px;
@@ -1077,5 +1099,5 @@ figure.photo figcaption {
   margin: 0 0 8px;
 }
 .panel.wide {
-  max-width: 780px;
+  max-width: var(--measure, 660px);
 }

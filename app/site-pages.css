@@ -14,11 +14,8 @@
 }
 .doc-head .intro {
   color: var(--text-muted, #45586a);
-  max-width: 68ch;
+  max-width: var(--measure, 660px);
   margin: 0;
-}
-main.page > section {
-  margin-top: var(--space-section, 48px);
 }
 main.page h2 {
   font-size: 26px;
@@ -27,8 +24,8 @@ main.page h2 {
 }
 .section-body {
   color: var(--text-muted, #45586a);
-  /* One measure with .page .section-body (globals.css): 45-90 characters a line. */
-  max-width: 56ch;
+  /* One measure with .page .section-body (globals.css): the --measure token. */
+  max-width: var(--measure, 660px);
   margin: 0;
 }
 .doc-items {
@@ -44,6 +41,8 @@ main.page h2 {
 }
 .doc-items p {
   margin: 0;
+  /* One reading measure with every other paragraph on the page. */
+  max-width: var(--measure, 660px);
   color: var(--text-muted, #45586a);
 }
 /* Scan-report pair (C2PA page): the tool's own before/after report drawn in
@@ -94,7 +93,7 @@ main.page .actions .btn.pri {
 /* ---- contact ------------------------------------------------------------ */
 
 .contact-block {
-  max-width: 640px;
+  max-width: var(--measure, 660px);
 }
 .contact-form {
   display: grid;
@@ -156,10 +155,17 @@ main.page .actions .btn.pri {
 
 /* ---- pricing ------------------------------------------------------------ */
 
+/* The Plans prose column is centred in the container: the section's h2, body
+   and "coming soon" note share the page's measure, so the column never
+   leaves an empty half on either side of it. */
+.plan-lede {
+  max-width: var(--measure, 660px);
+  margin-inline: auto;
+}
 .plan-soon {
   color: var(--text-muted, #45586a);
   font-size: 15px;
-  max-width: 68ch;
+  max-width: var(--measure, 660px);
   margin: 10px 0 0;
 }
 .toggle-row {

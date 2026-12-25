@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { CleanMetadataTool } from "./CleanMetadataTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqBlock } from "@/components/site/FaqBlock";
@@ -10,8 +9,8 @@ import type { SiteConfig } from "@/lib/site-config";
 /** /remove-ai-label-from-instagram/ — the Instagram variant of the guide
  * family. Same header, footer, type and section components as the C2PA guide;
  * the copy is the approved one, rendered in its own order. The cleaner sits
- * directly under the "Clean the photo before posting" section, where both the
- * intro and that section's body point ("the cleaner below"). */
+ * directly under the one-line h1, with the intro and the guide sections below
+ * it, so the tool owns the first screen ("the cleaner" the copy points at). */
 export function RemoveAiLabelFromInstagramPage({
   content,
   config,
@@ -47,16 +46,11 @@ export function RemoveAiLabelFromInstagramPage({
           <h1>{content.h1}</h1>
         </header>
 
+        <CleanMetadataTool strings={t} />
+
         <p className="intro">{mdInline(content.heroText)}</p>
 
-        {content.sections
-          .filter((s) => s.id !== "ready")
-          .map((s) => (
-          <Fragment key={s.id}>
-            {section(s)}
-            {s.id === "clean" ? <CleanMetadataTool strings={t} /> : null}
-          </Fragment>
-        ))}
+        {content.sections.filter((s) => s.id !== "ready").map((s) => section(s))}
 
         <FaqBlock faq={content.faq} title={t.faqTitle} />
 

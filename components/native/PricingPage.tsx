@@ -39,9 +39,13 @@ export function PricingPage({
         </header>
 
         <section id="plans" aria-labelledby="plans-h">
-          <h2 id="plans-h">{plans?.title}</h2>
-          {plans?.body ? <p className="section-body">{mdInline(plans.body)}</p> : null}
-          <p className="plan-soon">{t.planSoon}</p>
+          {/* The prose column sits centred in the container: nothing goes
+              beside it on this page, so it never leaves an empty right half. */}
+          <div className="plan-lede">
+            <h2 id="plans-h">{plans?.title}</h2>
+            {plans?.body ? <p className="section-body">{mdInline(plans.body)}</p> : null}
+            <p className="plan-soon">{t.planSoon}</p>
+          </div>
 
           <div
             className="toggle-row"
