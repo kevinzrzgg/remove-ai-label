@@ -2,7 +2,7 @@
   "title": "C2PA Metadata Remover: Strip Content Credentials Free",
   "description": "Remove C2PA content credentials and IPTC DigitalSourceType metadata from JPG, PNG and WebP in your browser. Pixels unchanged, nothing uploaded, with a post-clean re-scan.",
   "h1": "C2PA Metadata Remover",
-  "heroText": "The remover on this page is preset for C2PA and provenance cleanup: drop a JPG, PNG or WebP in, and it strips Content Credentials and AI-provenance metadata while leaving every pixel as it was. Nothing is uploaded — the whole job runs in your browser. For HEIC photos and video files, the same cleaner lives on the [home page](/).",
+  "heroText": "The remover on this page is preset for C2PA and provenance cleanup: drop a JPG, PNG or WebP in, and it strips Content Credentials and AI-provenance metadata while leaving every pixel as it was. Nothing is uploaded — the whole job runs in your browser. For HEIC photos and video files, the same cleaner lives on the [home page](/), where you can [remove ai label](/) files of any type.",
   "ctas": [
     {
       "label": "Choose a file first",
