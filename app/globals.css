@@ -333,12 +333,12 @@ img {
 .tool-title {
   font-size: clamp(26px, 3.2vw, 34px);
   line-height: 1.2;
-  margin: 26px 0 14px;
+  margin: 8px 0 12px;
   letter-spacing: -0.01em;
 }
 
 .intro {
-  max-width: 800px;
+  max-width: 64ch;
   font-size: 17px;
   margin: 22px 0 0;
 }
@@ -376,7 +376,7 @@ img {
   border: 2px dashed #8ea9b8;
   border-radius: 12px;
   background: rgb(244 251 255);
-  padding: 30px 20px;
+  padding: 56px 24px;
   display: grid;
   gap: 8px;
   justify-items: center;
@@ -745,9 +745,31 @@ a.link:hover {
    Sections below the tool — one rhythm, tone steps, no divider lines.
    ========================================================================== */
 
+.page {
+  --space-section: 48px;
+}
 .page section {
-  margin-top: 64px;
+  margin-top: var(--space-section);
   scroll-margin-top: 16px;
+}
+.page .hero-tool {
+  margin-top: 0;
+}
+.page .cards + .panel {
+  margin-top: 24px;
+}
+.receipt {
+  background: var(--surface, #fff);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 28px 0 0;
+}
+.receipt figcaption {
+  max-width: 560px;
+  font-size: 13.5px;
+  margin-top: 10px;
+  line-height: 1.5;
+  color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
 }
 .page h2 {
   font-size: clamp(22px, 2.4vw, 28px);
@@ -756,13 +778,13 @@ a.link:hover {
   letter-spacing: -0.01em;
 }
 .page .section-body {
-  max-width: 800px;
+  max-width: 64ch;
   margin: 0 0 22px;
 }
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   list-style: none;
   margin: 0;
@@ -781,19 +803,32 @@ a.link:hover {
 }
 .steps > li {
   min-width: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 2px;
 }
 .steps b.stepnum {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--accent, #0f1417);
+  color: var(--on-accent, #fff);
   font-weight: 700;
-  font-size: 17px;
-  margin-bottom: 4px;
-  font-family: var(--font-text, "Wix Madefor Text"), system-ui, sans-serif;
+  font-size: 15px;
+  grid-row: 1 / span 2;
 }
 .steps h3 {
+  grid-column: 2;
+  align-self: center;
   font-size: 17px;
-  margin: 0 0 6px;
+  margin: 0;
 }
 .steps p {
+  grid-column: 2;
   margin: 0;
   font-size: 15.5px;
 }
@@ -809,6 +844,7 @@ figure.photo img {
   height: auto;
 }
 figure.photo figcaption {
+  max-width: 560px;
   font-size: 13.5px;
   margin-top: 8px;
   line-height: 1.5;
@@ -881,7 +917,7 @@ figure.photo figcaption {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-top: 28px;
 }
@@ -941,6 +977,7 @@ figure.photo figcaption {
 .panel p {
   margin: 0;
   font-size: 15.5px;
+  max-width: 680px;
 }
 .panel p + p {
   margin-top: 10px;
@@ -982,7 +1019,7 @@ figure.photo figcaption {
 }
 .faq-block details p {
   margin: 0 0 12px;
-  max-width: 800px;
+  max-width: 740px;
 }
 
 .actions {

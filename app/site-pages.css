@@ -18,7 +18,7 @@
   margin: 0;
 }
 main.page > section {
-  margin-top: 48px;
+  margin-top: var(--space-section, 48px);
 }
 main.page h2 {
   font-size: 26px;

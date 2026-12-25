@@ -35,7 +35,7 @@
         },
         {
           "title": "Download the clean copy",
-          "body": "Save the file under its own name. JPG, PNG and WebP keep every pixel, MP4 and MOV keep their video and audio tracks, and HEIC is cleaned in place with no conversion to JPG."
+          "body": "Save the file under its own name. HEIC photos are cleaned in place, with no conversion to JPG."
         }
       ]
     },

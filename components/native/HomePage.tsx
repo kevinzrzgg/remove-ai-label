@@ -22,8 +22,10 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
       <SiteHeader config={config} currentPath="/" />
       <main id="main" className="wrap page">
         <h1 className="tool-title">{content.h1}</h1>
-        <CleanMetadataTool strings={t} />
-        <p className="intro">{mdInline(content.heroText)}</p>
+        <section className="hero-tool">
+          <CleanMetadataTool strings={t} />
+          <p className="intro">{mdInline(content.heroText)}</p>
+        </section>
 
         {how ? (
           <section id={how.id} aria-labelledby={`${how.id}-h`}>
@@ -102,6 +104,30 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
                 ))}
               </div>
             ) : null}
+            <figure className="receipt">
+              <div className="cols">
+                <div className="col">
+                  <h3>Removed</h3>
+                  <ul>
+                    <li>C2PA manifest (Content Credentials)</li>
+                    <li>AI source tag — the IPTC and XMP DigitalSourceType field</li>
+                    <li>AI info in EXIF</li>
+                    <li>XMP edit history</li>
+                  </ul>
+                </div>
+                <div className="col">
+                  <h3>Kept</h3>
+                  <ul>
+                    <li>Every pixel, and video and audio tracks</li>
+                    <li>Watermarks inside the pixels, SynthID included</li>
+                    <li>No invented camera data — fields are removed, not replaced</li>
+                  </ul>
+                </div>
+              </div>
+              <figcaption>
+                What a cleaning receipt reports: the records this tool clears, and what stays untouched.
+              </figcaption>
+            </figure>
           </section>
         ) : null}
 
@@ -109,27 +135,25 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
           <section id={limits.id} aria-labelledby={`${limits.id}-h`}>
             <h2 id={`${limits.id}-h`}>{limits.title}</h2>
             <p className="section-body">{mdInline(limits.body)}</p>
-            <div className="row">
-              <div className="cards">
-                {(limits.items ?? []).map((item) => (
-                  <div key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{mdInline(item.body)}</p>
-                  </div>
-                ))}
-              </div>
-              {aiTag ? (
-                <aside className="panel">
-                  <h3>{aiTag.title}</h3>
-                  <p>{mdInline(aiTag.body)}</p>
-                  <p>
-                    <a className="link" href="/c2pa-metadata-remover/">
-                      More on C2PA metadata
-                    </a>
-                  </p>
-                </aside>
-              ) : null}
+            <div className="cards">
+              {(limits.items ?? []).map((item) => (
+                <div key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{mdInline(item.body)}</p>
+                </div>
+              ))}
             </div>
+            {aiTag ? (
+              <aside className="panel">
+                <h3>{aiTag.title}</h3>
+                <p>{mdInline(aiTag.body)}</p>
+                <p>
+                  <a className="link" href="/c2pa-metadata-remover/">
+                    More on C2PA metadata
+                  </a>
+                </p>
+              </aside>
+            ) : null}
           </section>
         ) : null}
 
