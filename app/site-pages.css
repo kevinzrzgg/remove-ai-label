@@ -27,7 +27,8 @@ main.page h2 {
 }
 .section-body {
   color: var(--text-muted, #45586a);
-  max-width: 68ch;
+  /* One measure with .page .section-body (globals.css): 45-90 characters a line. */
+  max-width: 56ch;
   margin: 0;
 }
 .doc-items {
@@ -43,6 +44,36 @@ main.page h2 {
 }
 .doc-items p {
   margin: 0;
+  color: var(--text-muted, #45586a);
+}
+/* Scan-report pair (C2PA page): the tool's own before/after report drawn in
+   code, so the prose around it has a result to land on. Reuses .cards' grid
+   and breakpoints; only the panes and the report lines are new. */
+.scan-pair .scan-pane {
+  background: rgb(244 251 255);
+  border: 1px solid rgb(216 232 243);
+  border-radius: 14px;
+  padding: 18px 20px 20px;
+}
+.scan-pair .scan-lines {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgb(216 232 243);
+  display: grid;
+  gap: 6px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-muted, #45586a);
+}
+.scan-pair .scan-pane.after .scan-lines {
+  color: var(--accent, #0f1417);
+}
+.scan-pair figcaption {
+  grid-column: 1 / -1;
+  font-size: 13.5px;
   color: var(--text-muted, #45586a);
 }
 .actions {

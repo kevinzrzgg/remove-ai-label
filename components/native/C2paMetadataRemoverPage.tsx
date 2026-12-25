@@ -23,6 +23,22 @@ export function C2paMetadataRemoverPage({
   const steps = section("steps");
   const ready = section("ready");
 
+  // The remover's own scan report, drawn from the two items of
+  // "what-this-tool-removes" so the before/after is something the eye lands on.
+  const scanReport: string[][] = [
+    [
+      "JUMBF box — C2PA Content Credentials manifest",
+      "IPTC — DigitalSourceType: trainedAlgorithmicMedia",
+      "EXIF — entry naming an AI edit",
+    ],
+    [
+      "C2PA manifest — none left",
+      "Provenance fields — none left",
+      "AI-related EXIF — none left",
+      "Image data — byte-for-byte identical",
+    ],
+  ];
+
   const cardsSection = (s: PageSection) => (
     <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
       <h2 id={`${s.id}-h`}>{s.title}</h2>
@@ -54,7 +70,35 @@ export function C2paMetadataRemoverPage({
 
         {credentials ? cardsSection(credentials) : null}
 
-        {removes ? cardsSection(removes) : null}
+        {removes ? (
+          <section id={removes.id} aria-labelledby={`${removes.id}-h`}>
+            <h2 id={`${removes.id}-h`}>{removes.title}</h2>
+            {removes.body ? (
+              <p className="section-body">{mdInline(removes.body)}</p>
+            ) : null}
+            {removes.items ? (
+              <figure className="cards scan-pair">
+                {removes.items.map((item, i) => (
+                  <div
+                    key={item.title}
+                    className={i === 0 ? "scan-pane before" : "scan-pane after"}
+                  >
+                    <h3>{item.title}</h3>
+                    <p>{mdInline(item.body)}</p>
+                    <ul className="scan-lines" aria-label="Scan report lines">
+                      {(scanReport[i] ?? []).map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <figcaption>
+                  The remover's scan report, before and after Remove.
+                </figcaption>
+              </figure>
+            ) : null}
+          </section>
+        ) : null}
 
         {steps ? (
           <section id={steps.id} aria-labelledby={`${steps.id}-h`}>
@@ -88,6 +132,47 @@ export function C2paMetadataRemoverPage({
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
               <h2 id={`${s.id}-h`}>{s.title}</h2>
               {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
+              {s.id === "file-versus-platform" ? (
+                <div className="ss-scroll table-card">
+                  <table>
+                    <caption>What carries the label, and what reaches it</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Where the “Made with AI” signal sits</th>
+                        <th scope="col">What works on it</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row" data-label="Where it sits">
+                          Provenance metadata inside the file
+                        </th>
+                        <td data-label="What works">
+                          The remover on this page, before you upload
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row" data-label="Where it sits">
+                          The label on a post that is already live
+                        </th>
+                        <td data-label="What works">
+                          The platform's own fix, or delete and re-upload the
+                          cleaned file
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row" data-label="Where it sits">
+                          A label a classifier re-attaches from the pixels
+                        </th>
+                        <td data-label="What works">
+                          Nothing in the metadata can prevent it — see the
+                          limits below
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
               {s.items ? (
                 <ul className="doc-items">
                   {s.items.map((it) => (
