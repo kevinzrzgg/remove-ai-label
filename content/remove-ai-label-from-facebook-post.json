@@ -1,0 +1,72 @@
+{
+  "title": "How to Remove the AI Info Label from a Facebook Post",
+  "description": "Facebook's AI info label is triggered by file metadata, not pixels. Strip C2PA, IPTC and XMP AI fields in your browser and re-upload the post without the label.",
+  "h1": "How to Remove the AI Info Label from a Facebook Post",
+  "heroText": "The remover on this page is preset for Facebook posts: drop your photo in, and it strips the metadata that triggers Facebook's AI info label — the C2PA Content Credentials manifest, the IPTC DigitalSourceType tag and the XMP AI edit history — while every pixel stays exactly as it was. Nothing is uploaded: the whole job runs in your browser, and the tool re-scans the cleaned file before you download it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "why-facebook-labels",
+      "title": "Why Facebook puts an AI info label on a post",
+      "body": "Facebook reads the metadata attached to the file you upload, not the image itself. Three kinds of metadata can trigger the AI info label: a C2PA manifest carrying Content Credentials (the signed provenance record some editing tools and cameras write into the file), an IPTC DigitalSourceType tag set to `trainedAlgorithmicMedia`, and XMP fields recording AI-assisted edits. A photo you shot yourself and lightly retouched can carry all three without containing a single AI-generated pixel — which is why the label appears on posts that were never made with AI. The field-by-field detail of the first of these is on the [C2PA metadata remover](/c2pa-metadata-remover/) page."
+    },
+    {
+      "id": "clean-with-the-tool",
+      "title": "Clean the file in your browser",
+      "body": "The tool above is already set for this job. It strips the C2PA manifest, the IPTC DigitalSourceType tag and the XMP AI edit history from your photo, entirely on your device, and leaves the compressed image data untouched — the pixels you download are the pixels you dropped in. After cleaning it re-scans the output and shows a before/after report, so you see exactly which fields came off and which fields remain before you take the file anywhere near Facebook.",
+      "items": [
+        {
+          "title": "Sample scan of a labeled photo",
+          "body": "The scan finds: a C2PA Content Credentials manifest in a JUMBF box · IPTC DigitalSourceType set to trainedAlgorithmicMedia · XMP edit history naming an AI-assisted adjustment."
+        },
+        {
+          "title": "The same photo after Remove",
+          "body": "The post-clean re-scan reports no C2PA manifest, no DigitalSourceType tag and no XMP AI edit history left, with the image data confirmed unchanged — and the clean copy is ready to download."
+        }
+      ]
+    },
+    {
+      "id": "fix-a-posted-photo",
+      "title": "Fixing a photo you already posted",
+      "body": "Cleaning the file cannot reach a label Facebook has already attached — but re-feeding the post with a clean file can. The working route is:",
+      "items": [
+        {
+          "title": "Download the clean copy",
+          "body": "Run the photo through the remover above and save the cleaned file to your device."
+        },
+        {
+          "title": "Replace the labeled post's file",
+          "body": "Edit the post on Facebook and swap in the clean file (or delete the post and upload the clean file as a new one). Facebook re-reads the replacement without the metadata that triggered the label."
+        },
+        {
+          "title": "Clean before you post next time",
+          "body": "For anything still sitting in your camera roll, strip the metadata before uploading so the label never appears in the first place."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this cannot promise",
+      "body": "A stripped file is a cleaner file, not a guaranteed unlabeled one. Facebook also runs its own classifier that judges the image itself, and it can attach the AI info label again even to a file with no manifest and no provenance fields — no tool can rule that out. The remover serves real photos that were labeled by mistake: it does not write fake camera data, and it does not remove SynthID watermarks or visible ones. If the post carrying the label is on Instagram rather than Facebook, the same fix applies — the walkthrough for that is [how to remove the AI info label from an Instagram post](/remove-ai-label-from-instagram/)."
+    },
+    {
+      "id": "ready",
+      "title": "Ready to clean the photo?",
+      "body": "The remover is at the top of this page, preset for Facebook posts. Drop your photo in, check the before/after report, and take the clean file back to your post."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this work for HEIC photos and videos too?",
+      "answer": "The remover on this page handles JPG, PNG and WebP. For iPhone HEIC originals and video files, the same cleaner runs on the home page — drop the file in there and you get the same strip, re-scan and clean download."
+    },
+    {
+      "question": "Do I need an account or an upload?",
+      "answer": "No account and no upload. The scan, the removal and the post-clean re-scan all run in your browser, so the photo never leaves your device from the moment you drop it in to the moment you download the clean copy."
+    },
+    {
+      "question": "Why not just take a screenshot of the photo instead?",
+      "answer": "A screenshot also strips the metadata — but it re-encodes the image, so you lose quality and the original file. Cleaning the metadata leaves the image data byte-for-byte intact, so you can replace the post with a file that looks exactly like the one you shot."
+    }
+  ]
+}

@@ -52,7 +52,7 @@
     {
       "id": "if-the-label-still-appears",
       "title": "If the label still appears afterwards",
-      "body": "A clean file is not a guarantee. Alongside the metadata, Meta runs its own image classifier on the picture itself, so a photo stripped of every triggering field can still be labeled without any metadata to point at. We will not tell you the label can't come back, because that would not be true — what cleaning removes is the file-based reason for the label."
+      "body": "A clean file is not a guarantee. Alongside the metadata, Meta runs its own image classifier on the picture itself, so a photo stripped of every triggering field can still be labeled without any metadata to point at. We will not tell you the label can't come back, because that would not be true — what cleaning removes is the file-based reason for the label. Facebook applies the same kind of label by the same rules, and its own walkthrough is [how to remove the AI info label from a Facebook post](/remove-ai-label-from-facebook-post/)."
     },
     {
       "id": "what-cleaning-cannot-remove",
