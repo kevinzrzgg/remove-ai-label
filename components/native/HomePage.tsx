@@ -11,6 +11,9 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
 
   const section = (id: string): PageSection | undefined =>
     content.sections.find((x) => x.id === id);
+  const meta = section("metadata-not-pixels");
+  const three = section("three-steps");
+  const receipt = section("real-receipt");
   const direct = section("how-to-remove-ai-label");
   const how = section("how-it-works");
   const wgr = section("what-gets-removed");
@@ -26,6 +29,65 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
           <CleanMetadataTool strings={t} />
           <p className="intro">{mdInline(content.heroText)}</p>
         </section>
+
+        {meta ? (
+          <section id={meta.id} aria-labelledby={`${meta.id}-h`}>
+            <h2 id={`${meta.id}-h`}>{meta.title}</h2>
+            <p className="section-body">{mdInline(meta.body)}</p>
+          </section>
+        ) : null}
+
+        {three ? (
+          <section id={three.id} aria-labelledby={`${three.id}-h`}>
+            <h2 id={`${three.id}-h`}>{three.title}</h2>
+            <p className="section-body">{mdInline(three.body)}</p>
+            <ol className="steps">
+              {(three.steps ?? []).map((step, i) => (
+                <li key={step.title}>
+                  <b className="stepnum" aria-hidden="true">
+                    {i + 1}
+                  </b>
+                  <h3>{step.title}</h3>
+                  <p>{mdInline(step.body)}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
+        {receipt ? (
+          <section id={receipt.id} aria-labelledby={`${receipt.id}-h`}>
+            <h2 id={`${receipt.id}-h`}>{receipt.title}</h2>
+            <p className="section-body">{mdInline(receipt.body)}</p>
+            {receipt.table ? (
+              <div className="table-card">
+                <table>
+                  <caption>{receipt.table.caption}</caption>
+                  <thead>
+                    <tr>
+                      {receipt.table.columns.map((c) => (
+                        <th key={c} scope="col">
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {receipt.table.rows.map((row, i) => (
+                      <tr key={i}>
+                        {row.cells.map((cell, j) => (
+                          <td key={j} data-label={receipt.table?.columns[j] ?? ""}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
         {direct ? (
           <section id={direct.id} aria-labelledby={`${direct.id}-h`}>

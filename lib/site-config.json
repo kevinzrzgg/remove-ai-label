@@ -288,6 +288,9 @@
     "iconLanguage": "",
     "sectionSequence": [
       "title-tool",
+      "metadata-not-pixels",
+      "three-steps",
+      "real-receipt",
       "short-answer",
       "how-it-works",
       "what-gets-removed",
