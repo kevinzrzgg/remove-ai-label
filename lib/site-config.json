@@ -238,7 +238,7 @@
       "contentKey": "remove-ai-label-from-facebook-post",
       "role": "tool_variant",
       "title": "How to Remove the AI Info Label from a Facebook Post",
-      "description": "Facebook's AI info label is triggered by file metadata, not pixels. Strip C2PA, IPTC and XMP AI fields in your browser and re-upload the post without the label.",
+      "description": "Facebook's AI info label can be triggered by file metadata. Strip C2PA, IPTC and XMP AI fields from a local copy in your browser. Cleaning that copy cannot change an existing post or guarantee no label.",
       "index": true,
       "navLabel": "Facebook AI label",
       "lastModified": "2026-12-25",
