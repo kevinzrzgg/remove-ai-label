@@ -42,7 +42,7 @@
     {
       "id": "what-gets-removed",
       "title": "What gets removed",
-      "body": "A platform decides a file is AI made by reading the metadata attached to it, not by looking at the picture. These are the records the tool clears.",
+      "body": "A platform decides a file is AI made by reading the metadata attached to it, not by looking at the picture. These are the records the tool clears. The field-by-field detail of the C2PA manifest is on the [C2PA metadata remover](/c2pa-metadata-remover/) page.",
       "items": [
         {
           "title": "C2PA manifest",

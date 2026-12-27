@@ -15,7 +15,6 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
   const wgr = section("what-gets-removed");
   const limits = section("limits");
   const ready = section("ready");
-  const aiTag = wgr?.items?.find((item) => item.title === "AI source tag");
 
   return (
     <>
@@ -104,30 +103,6 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
                 ))}
               </div>
             ) : null}
-            <figure className="receipt">
-              <div className="cols">
-                <div className="col">
-                  <h3>Removed</h3>
-                  <ul>
-                    <li>C2PA manifest (Content Credentials)</li>
-                    <li>AI source tag — the IPTC and XMP DigitalSourceType field</li>
-                    <li>AI info in EXIF</li>
-                    <li>XMP edit history</li>
-                  </ul>
-                </div>
-                <div className="col">
-                  <h3>Kept</h3>
-                  <ul>
-                    <li>Every pixel, and video and audio tracks</li>
-                    <li>Watermarks inside the pixels, SynthID included</li>
-                    <li>No invented camera data — fields are removed, not replaced</li>
-                  </ul>
-                </div>
-              </div>
-              <figcaption>
-                What a cleaning receipt reports: the records this tool clears, and what stays untouched.
-              </figcaption>
-            </figure>
           </section>
         ) : null}
 
@@ -143,17 +118,6 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
                 </div>
               ))}
             </div>
-            {aiTag ? (
-              <aside className="panel">
-                <h3>{aiTag.title}</h3>
-                <p>{mdInline(aiTag.body)}</p>
-                <p>
-                  <a className="link" href="/c2pa-metadata-remover/">
-                    More on C2PA metadata
-                  </a>
-                </p>
-              </aside>
-            ) : null}
           </section>
         ) : null}
 
