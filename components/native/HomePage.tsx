@@ -11,6 +11,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
 
   const section = (id: string): PageSection | undefined =>
     content.sections.find((x) => x.id === id);
+  const direct = section("how-to-remove-ai-label");
   const how = section("how-it-works");
   const wgr = section("what-gets-removed");
   const limits = section("limits");
@@ -25,6 +26,40 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
           <CleanMetadataTool strings={t} />
           <p className="intro">{mdInline(content.heroText)}</p>
         </section>
+
+        {direct ? (
+          <section id={direct.id} aria-labelledby={`${direct.id}-h`}>
+            <h2 id={`${direct.id}-h`}>{direct.title}</h2>
+            <p className="section-body">{mdInline(direct.body)}</p>
+            {direct.table ? (
+              <div className="table-card">
+                <table>
+                  <caption>{direct.table.caption}</caption>
+                  <thead>
+                    <tr>
+                      {direct.table.columns.map((c) => (
+                        <th key={c} scope="col">
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {direct.table.rows.map((row, i) => (
+                      <tr key={i}>
+                        {row.cells.map((cell, j) => (
+                          <td key={j} data-label={direct.table?.columns[j] ?? ""}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
         {how ? (
           <section id={how.id} aria-labelledby={`${how.id}-h`}>

@@ -17,6 +17,38 @@
   ],
   "sections": [
     {
+      "id": "how-to-remove-ai-label",
+      "title": "How do you remove the AI label from a photo or video?",
+      "body": "The \u201cMade with AI\u201d or AI info label comes from metadata inside the file — a C2PA manifest, a DigitalSourceType tag or AI entries in the XMP and EXIF records — not from the picture itself. To remove the AI label, give the photo, image, picture or video to the tool above: it reads those fields in your browser, strips them and hands the cleaned file straight back, with nothing uploaded and no sign-in. It opens JPG, PNG, WebP and HEIC images and MP4 and MOV videos up to 50 MB — a free AI label remover, so you can remove an AI label from a photo without paying or creating an account.",
+      "table": {
+        "caption": "Tried on the built-in sample, \u201ca JPEG with a C2PA label\u201d",
+        "columns": [
+          "Step",
+          "What the tool shows"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Before cleaning",
+              "The scan lists 4 AI fields, led by the C2PA manifest (JUMBF) and an XMP DigitalSourceType: trainedAlgorithmicMedia tag."
+            ]
+          },
+          {
+            "cells": [
+              "After Remove the AI label",
+              "The cleaning receipt names every field it removed, including the manifest."
+            ]
+          },
+          {
+            "cells": [
+              "Re-scan of the cleaned copy",
+              "0 AI fields left. Pixels unchanged — the image data was copied untouched."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "You pick one file and get the same file back without its AI label fields. The four steps run in order on this page; a phone photo is done in seconds.",
