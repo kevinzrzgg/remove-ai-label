@@ -32,11 +32,13 @@ const be32 = (v) => Buffer.from([(v >> 24) & 0xff, (v >> 16) & 0xff, (v >> 8) & 
 const seg = (marker, payload) => { const p = typeof payload === "string" ? str(payload) : payload; return Buffer.concat([Buffer.from([0xff, marker]), be16(p.length + 2), p]); };
 
 // Minimal TIFF: II*, IFD0 with Make (0x010f) and Software (0x0132) — no AI names.
-function tiffCameraOnly(make, software) {
+// `extra` parks one additional entry (used to carry a C2PA item in an unknown tag).
+function tiffCameraOnly(make, software, extra) {
   const entries = [
     { tag: 0x010f, data: Buffer.concat([str(make), Buffer.from([0])]) },
     { tag: 0x0132, data: Buffer.concat([str(software), Buffer.from([0])]) },
   ];
+  if (extra) entries.push(extra);
   const ifdSize = 2 + entries.length * 12 + 4;
   const out = Buffer.alloc(8 + ifdSize + entries.reduce((n, e) => n + e.data.length, 0));
   Buffer.from("II").copy(out, 0); out[2] = 0x2a; u32(8).copy(out, 4);
@@ -73,6 +75,38 @@ const jpegWithAI = () => Buffer.concat([
   DHT_DC, DHT_AC,
   seg(0xec, c2paManifest),
   seg(0xe1, str("http://ns.adobe.com/xap/1.0/\0" + XMP_AI)),
+  seg(0xe1, str("Exif\0\0") + tiffCameraOnly("Redmi Note 7 Pro", "Google Camera 9.1")),
+  seg(0xda, Buffer.from([0x01, 0x01, 0x00, 0x00, 0x3f, 0x00])),
+  SCAN,
+]);
+
+// A Content-credentials-style JPEG (the cai.jpg shape): its C2PA manifest does
+// NOT sit in the APP12 (0xEC) slot the engine unconditionally dropped before —
+// it rides in a generic APP slot (APP3, marker 0xE3) that nothing special-cases
+// and only the post-loop C2PA sweep can catch, and the EXIF APP1's TIFF payload
+// carries a "c2pa" item in an unknown tag, with jumbf naming. No AI XMP, no AI
+// EXIF tags.
+const jpegWithCaiElsewhere = () => Buffer.concat([
+  Buffer.from([0xff, 0xd8]),
+  seg(0xe0, str("JFIF\0\x01\x01\x00\x00\x01\x00\x01\x00\x00")),
+  DQT,
+  seg(0xc0, Buffer.from([0x08, 0x00, 0x01, 0x00, 0x01, 0x01, 0x01, 0x11, 0x00])),
+  DHT_DC, DHT_AC,
+  seg(0xe3, c2paManifest),
+  seg(0xe1, str("Exif\0\0") + tiffCameraOnly("Canon EOS R6", "Lightroom Classic", { tag: 0x9a9a, data: str("c2pa.assertions jumb urn:uuid:9402f220 contentcredentials") })),
+  seg(0xda, Buffer.from([0x01, 0x01, 0x00, 0x00, 0x3f, 0x00])),
+  SCAN,
+]);
+
+// The same photo before any AI tool touched it: camera EXIF only, no C2PA and
+// no AI names anywhere. Cleaning must leave it byte-identical ("Nothing to
+// remove"), so the C2PA sweep never eats plain camera files.
+const jpegCameraOnly = () => Buffer.concat([
+  Buffer.from([0xff, 0xd8]),
+  seg(0xe0, str("JFIF\0\x01\x01\x00\x00\x01\x00\x01\x00\x00")),
+  DQT,
+  seg(0xc0, Buffer.from([0x08, 0x00, 0x01, 0x00, 0x01, 0x01, 0x01, 0x11, 0x00])),
+  DHT_DC, DHT_AC,
   seg(0xe1, str("Exif\0\0") + tiffCameraOnly("Redmi Note 7 Pro", "Google Camera 9.1")),
   seg(0xda, Buffer.from([0x01, 0x01, 0x00, 0x00, 0x3f, 0x00])),
   SCAN,
@@ -201,6 +235,38 @@ try {
     measure("ground-truth jpeg: report names fields", /C2PA|XMP/i.test(report), report.replace(/\s+/g, " ").length, "chars", report.replace(/\s+/g, " ").slice(0, 90));
   }
 
+  // 2b. real-world C2PA shape (the cai.jpg gap): manifest rides in a generic
+  // retained APP slot (APP3, marker 0xE3) and a "c2pa" item sits inside the
+  // EXIF APP1's TIFF payload — neither the old 0xEC drop nor the XMP path
+  // caught it, and dewatermark.ai did. The sweep must remove both.
+  {
+    const inBuf = jpegWithCaiElsewhere();
+    const inFile = path.join(OUT, "gt-cai-photo.jpg");
+    fs.writeFileSync(inFile, inBuf);
+    const { buf, report } = await job(browser, inFile, "measure-gt-cai.jpg");
+    const segs = jpegSegments(buf);
+    const text = latin(buf);
+    const caiGone = !segs.segs.some((s) => s.m === 0xe3 || s.m === 0xeb || s.m === 0xec) && !/jumbf|c2pa|urn:uuid/i.test(text);
+    measure("cai-shape jpeg: C2PA manifest removed from generic APP slot", caiGone, caiGone ? 0 : 1, "segments", "APP3 manifest and EXIF c2pa item must be gone");
+    const inScanAt = inBuf.lastIndexOf(Buffer.from([0xff, 0xda]));
+    const outScanAt = buf.lastIndexOf(Buffer.from([0xff, 0xda]));
+    const scanSame = inBuf.subarray(inScanAt).equals(buf.subarray(outScanAt));
+    measure("cai-shape jpeg: pixels untouched", scanSame, inBuf.length - inScanAt, "bytes", "SOS..EOI byte-identical");
+    const stillJpeg = buf[0] === 0xff && buf[1] === 0xd8 && buf[buf.length - 2] === 0xff && buf[buf.length - 1] === 0xd9;
+    measure("cai-shape jpeg: still a valid JPEG", stillJpeg, stillJpeg ? 1 : 0, "bool", "SOI..EOI intact, parser walks every segment");
+    measure("cai-shape jpeg: report names C2PA", /C2PA/i.test(report), report.replace(/\s+/g, " ").length, "chars", report.replace(/\s+/g, " ").slice(0, 90));
+  }
+
+  // 2c. no-match case: a plain camera JPEG must stay byte-identical.
+  {
+    const inBuf = jpegCameraOnly();
+    const inFile = path.join(OUT, "gt-camera-photo.jpg");
+    fs.writeFileSync(inFile, inBuf);
+    const { buf, report } = await job(browser, inFile, "measure-gt-camera.jpg");
+    measure("camera-only jpeg: report says nothing to remove", /nothing to remove/i.test(report), /nothing to remove/i.test(report) ? 1 : 0, "bool", report.replace(/\s+/g, " ").slice(0, 90));
+    measure("camera-only jpeg: bytes unchanged", buf.equals(inBuf), buf.length, "bytes", "no-match clean serves the original bytes");
+  }
+
   // 3. ground-truth MP4 built here
   {
     const inBuf = mp4WithAI();
@@ -234,6 +300,10 @@ function countAiSegments(buf) {
       else if (s.m === 0xe1 && (s.id.startsWith("http") || s.id === "Exif")) {
         const body = latin(buf.subarray(s.start, s.start + s.len));
         if (/trainedAlgorithmicMedia|stable[-_ ]?diffusion|midjourney|c2pa/i.test(body)) n++;
+      } else if (s.m >= 0xe0 && s.m <= 0xef) {
+        // C2PA/JUMBF riding in a generic APP slot the sweep is meant to catch.
+        const body = latin(buf.subarray(s.start, s.start + s.len));
+        if (/jumbf|jumd|c2pa|urn:uuid/i.test(body)) n++;
       }
     }
   } catch {}

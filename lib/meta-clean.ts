@@ -90,6 +90,14 @@ const STATEMENT_RES: RegExp[] = [
   /created (?:by|with|using) (?:an? )?(?:ai|artificial intelligence)/i,
 ];
 
+/**
+ * A C2PA manifest always names itself in ASCII wherever a producer parks it:
+ * JUMBF box types ("jumbf", "jumd"), C2PA item names ("c2pa"), Content
+ * Credentials wording, or the urn:uuid claim ids the manifest carries. Used to
+ * sweep retained segments whose APP slot alone says nothing about C2PA.
+ */
+const C2PA_RES = /jumbf|jumd|c2pa|content\s?credentials|urn:uuid/i;
+
 function trimText(text: string): string {
   return text.replace(/\s+/g, " ").trim().slice(0, 60);
 }
@@ -190,14 +198,23 @@ function cleanJpeg(b: Uint8Array): CleanOutcome {
   for (const seg of segs) {
     const content = b.subarray(seg.start + 4, seg.start + seg.len);
     const id = content.length >= 4 ? String.fromCharCode(content[0], content[1], content[2], content[3]) : "";
-    if (seg.marker === 0xec) {
-      // APP11: a C2PA manifest always says "made or edited by a machine"
+    if (seg.marker === 0xeb || seg.marker === 0xec) {
+      // APP11 (marker 0xEB) is where the JUMBF-wrapped C2PA manifest lives; some
+      // writers park it in APP12 (0xEC) instead. Either way a C2PA manifest
+      // always says "made or edited by a machine".
       pushUnique(found, { name: "C2PA manifest (JUMBF)" });
       continue;
     }
     if (seg.marker === 0xe1 && id === "Exif") {
-      const ai = tiffAIField(content.subarray(6));
+      const tiff = content.subarray(6);
+      const ai = tiffAIField(tiff);
       if (ai) { pushUnique(found, ai); continue; }
+      if (C2PA_RES.test(lossyText(tiff))) {
+        // A C2PA manifest can ride inside the EXIF APP1's TIFF payload as a
+        // "c2pa" item, or carry jumbf markers in its XMP block.
+        pushUnique(found, { name: "C2PA manifest (JUMBF)", detail: "C2PA item in EXIF APP1" });
+        continue;
+      }
       kept.push("camera EXIF (make, model, dates)");
       keep.push(seg);
       continue;
@@ -225,6 +242,21 @@ function cleanJpeg(b: Uint8Array): CleanOutcome {
       continue;
     }
     keep.push(seg);
+  }
+  // Real-world producers do not always park the C2PA manifest in the APP11 slot
+  // the loop drops above: a Content-credentials JPEG can carry it in any other
+  // APPn (a JUMBF payload in APP1..APP10/13..15), inside the EXIF APP1's TIFF
+  // payload, or in an APP1 XMP block that the text scan alone missed. Sweep
+  // every retained APP segment once more and drop anything whose bytes name a
+  // C2PA/JUMBF manifest — segments that never mention it stay byte-identical.
+  for (let i = keep.length - 1; i >= 0; i--) {
+    const seg = keep[i];
+    if (seg.marker < 0xe0 || seg.marker > 0xef) continue;
+    const m = lossyText(b.subarray(seg.start + 4, seg.start + seg.len)).match(C2PA_RES);
+    if (m) {
+      keep.splice(i, 1);
+      pushUnique(found, { name: "C2PA manifest (JUMBF)", detail: `APP${seg.marker - 0xe0} ${m[0]}` });
+    }
   }
   if (/\bsynthid\b/i.test(lossyText(b.subarray(0, tailStart)))) warns.push("SynthID");
   if (found.length === 0) return done("jpg", "image/jpeg", null, found, kept, warns);
