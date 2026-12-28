@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-28 · new_page how-do-i-remove-the-ai-info-label-from-instagram 已废弃：平台判定与已上线页 /remove-ai-label-from-instagram 重复（add_page_duplicate），该页已覆盖该问句，不要再提交此新页。 — why: 2026-12-28 自动任务核查：新页构建中断后重试被判定重复，需求已由现有 Instagram 专页覆盖。 (from dijiang:turn_b3ead8e16b5e4b1b8cfd)
