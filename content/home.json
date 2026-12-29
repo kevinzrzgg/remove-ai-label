@@ -78,6 +78,29 @@
       "body": "The tool above does it in one pass: drop the photo, image or video in and you get the same file back without its AI label fields, with nothing uploaded. The platform-specific walkthroughs are on the [Instagram](/remove-ai-label-from-instagram/) and [Facebook post](/remove-ai-label-from-facebook-post/) pages, and the field-by-field detail of what is cleared is on the [C2PA metadata remover](/c2pa-metadata-remover/) page."
     },
     {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "You pick one file and get the same file back without its AI label fields. The whole job takes four steps on this page.",
+      "steps": [
+        {
+          "title": "Open your file",
+          "body": "Drop one photo or video, or tap to choose it. It is read on your device and never sent to a server."
+        },
+        {
+          "title": "Let the scan finish",
+          "body": "The tool lists every AI, provenance and camera field it finds in the file before it touches anything."
+        },
+        {
+          "title": "See what came off",
+          "body": "Each removed field is named, so you can check the result instead of trusting a message that says done."
+        },
+        {
+          "title": "Download the clean copy",
+          "body": "Save the file to your device. JPG, PNG, WebP, MP4 and MOV keep every pixel as they were."
+        }
+      ]
+    },
+    {
       "id": "what-gets-removed",
       "title": "What gets removed",
       "body": "A platform decides a file is AI made by reading the metadata attached to it, not by looking at the picture. These are the records the tool clears. The field-by-field detail of the C2PA manifest is on the [C2PA metadata remover](/c2pa-metadata-remover/) page.",
