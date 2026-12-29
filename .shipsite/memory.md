@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-23 · Remove AI Label 首屏只有一条主路：投放区（内含一个 Choose file 次按钮）和一个主按钮；样例、移除文件、去定价都做成带下划线的文字链接。 — why: 渲染检查发现样例按钮和第二实心按钮会分散首屏的唯一主操作，站长要求工具保持简洁。 (from run_d4aa3a80-d98-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-29 · GOOGLE_CLIENT_SECRET (owner's new value) is on both Workers; GOOGLE_CLIENT_ID was never saved in Studio (client_rejected), so googleReady=false and the Google auth routes honestly answer 409 google_auth_not_configured un — why: The pairing fix (orq_r14dtxzafj) completes only when the owner copies Client ID + Secret from the same OAuth client and saves both in Studio; the ID is not in the run environment or wrangler.toml, so no agent can put it. (from run_0ea7022b-d81)
 
 ## Lessons
 - 2026-12-28 · new_page how-do-i-remove-the-ai-info-label-from-instagram 已废弃：平台判定与已上线页 /remove-ai-label-from-instagram 重复（add_page_duplicate），该页已覆盖该问句，不要再提交此新页。 — why: 2026-12-28 自动任务核查：新页构建中断后重试被判定重复，需求已由现有 Instagram 专页覆盖。 (from dijiang:turn_b3ead8e16b5e4b1b8cfd)
