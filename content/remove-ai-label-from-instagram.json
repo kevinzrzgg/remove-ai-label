@@ -35,6 +35,11 @@
       ]
     },
     {
+      "id": "remove-ai-content-label-step-by-step",
+      "title": "How to remove the AI content label from an Instagram post, step by step",
+      "body": "1. Check which metadata field triggered the label — the scan lists every AI and provenance field it finds before it changes anything, so you can see which of the markers above your file carries. 2. Drop the file in the cleaner on this page — it runs in your browser and strips the triggering fields from your copy without touching the pixels. 3. Download the re-scanned copy once the clean comes back and the re-scan shows the fields gone. 4. Delete the labeled post and upload the clean file — the label travels with the upload already sitting on Instagram's servers, so the cleaned copy is what changes the outcome. One honest limit: Meta runs its own image classifier on the picture itself, so a clean file is not a guarantee — [why a clean file is not a guarantee](#if-the-label-still-appears) explains what cleaning does and does not remove."
+    },
+    {
       "id": "clean",
       "title": "Clean the photo before posting, right here",
       "body": "The cleaner below is this site's own tool, preset for Instagram's AI label. Drop your JPG, PNG, WebP or HEIC in — it runs entirely in your browser, nothing is uploaded, and your pixels stay untouched. It strips the AI and provenance fields from the list above, then re-scans the cleaned copy and shows you the result before you post. For the full field-by-field breakdown of what it removes, the [C2PA metadata remover guide](/c2pa-metadata-remover/) covers it in depth."
