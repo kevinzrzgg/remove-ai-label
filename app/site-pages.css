@@ -33,11 +33,39 @@ main.page h2 {
   margin: 20px 0 0;
   padding: 0;
   display: grid;
-  gap: 18px;
+  /* Two short columns on a wide page: each item is a small block to scan
+     on its own, not one line of a stack. Falls to one column on narrow. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  counter-reset: doc-item;
+}
+@media (max-width: 640px) {
+  .doc-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.doc-items li {
+  counter-increment: doc-item;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #d8dee2);
+  border-top: 3px solid var(--accent, #0f1417);
+  border-radius: 12px;
+  padding: 16px 18px 18px;
+}
+.doc-items li::before {
+  content: counter(doc-item, decimal-leading-zero);
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--accent, #0f1417);
+  margin: 0 0 10px;
 }
 .doc-items h3 {
   font-size: 17px;
-  margin: 0 0 4px;
+  line-height: 1.3;
+  margin: 0 0 6px;
 }
 .doc-items p {
   margin: 0;
