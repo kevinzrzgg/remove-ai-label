@@ -53,7 +53,7 @@ const primary = {
   // ---- the tool: giving it a file ---------------------------------------
   toolLabel: "AI label remover",
   dropHead: "Drop a photo or video. Nothing is uploaded.",
-  dropSub: "JPG, PNG, WebP, HEIC, MP4 or MOV — up to 50 MB. Your file never leaves this browser tab.",
+  dropSub: "JPG, PNG, WebP, HEIC, MP4 or MOV · up to 50 MB free.",
   chooseFile: "Choose file",
   chooseFileFirst: "Choose a file first",
   removeNow: "Remove AI label now",

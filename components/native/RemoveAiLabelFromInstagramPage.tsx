@@ -29,8 +29,8 @@ SAMPLE_AFTER_LINES.push("Image data — byte-for-byte identical");
 
 /** /remove-ai-label-from-instagram/ — the Instagram variant of the guide
  * family. Same header, footer, type and section components as the C2PA guide;
- * the approved copy renders in its own order. The h1 is followed by one short
- * hint, then the cleaner owns the first screen; the guide sections, the
+ * the approved copy renders in its own order. The cleaner sits directly under
+ * the h1 and owns the first screen; the one-line hint renders under the tool,
  * before/after sample report, the FAQ and the closing hand-off follow below. */
 export function RemoveAiLabelFromInstagramPage({
   content,
@@ -148,10 +148,11 @@ export function RemoveAiLabelFromInstagramPage({
       <main id="main" className="wrap page">
         <header className="doc-head">
           <h1>{content.h1}</h1>
-          <p className="intro">{mdInline(content.heroText)}</p>
         </header>
 
         <CleanMetadataTool strings={t} />
+
+        <p className="intro">{mdInline(content.heroText)}</p>
 
         {content.sections
           .filter((s) => s.id !== "ready")
