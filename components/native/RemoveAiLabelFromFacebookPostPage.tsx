@@ -1,103 +1,104 @@
-import { Fragment } from "react";
-import { CleanMetadataTool } from "./CleanMetadataTool";
+import type { Route, SiteConfig } from "@/lib/site-config";
+import type { PageContent, PageSection } from "@/lib/content";
+import { mdInline } from "@/lib/md-inline";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqBlock } from "@/components/site/FaqBlock";
-import { uiStringsFor } from "@/lib/ui-strings";
-import { mdInline } from "@/lib/md-inline";
-import type { PageContent, PageSection } from "@/lib/content";
-import type { SiteConfig } from "@/lib/site-config";
 
-/** /remove-ai-label-from-facebook-post/ — the Facebook variant of the guide
- * family. Same header, footer, type and section components as the C2PA and
- * Instagram guides; the copy is the approved one, rendered in its own order.
- * The remover sits directly under the h1 (the intro says "the remover on this
- * page" and the cleaning section's body points to "the tool above"), so the
- * visitor reaches it before the walkthrough. */
+type Props = { route: Route; content: PageContent; config: SiteConfig };
+
+/** Guide page. The tool itself stays on the home page; the steps link into it
+ * by name. Approved composition: nav, hero (h1 + lead + the way into the
+ * tool), why-the-label-shows prose, the numbered how-to-remove steps, the
+ * limits prose, FAQ. */
+
+function DocItems({ section }: { section: PageSection }) {
+  if (!section.items?.length) return null;
+  return (
+    <ul className="doc-items">
+      {section.items.map((it) => (
+        <li key={it.title}>
+          <h3>{it.title}</h3>
+          <p>{mdInline(it.body)}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function RemoveAiLabelFromFacebookPostPage({
+  route,
   content,
   config,
-}: {
-  content: PageContent;
-  config: SiteConfig;
-}) {
-  const t = uiStringsFor(config.language);
-  const ready = content.sections.find((s) => s.id === "ready");
-
-  const section = (s: PageSection) => (
-    <section id={s.id} aria-labelledby={`${s.id}-h`}>
-      <h2 id={`${s.id}-h`}>{s.title}</h2>
-      {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
-      {s.items ? (
-        <div className="cards">
-          {s.items.map((item) => (
-            <div key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{mdInline(item.body)}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </section>
-  );
+}: Props) {
+  const byId = (id: string): PageSection | undefined =>
+    content.sections.find((s) => s.id === id);
+  const why = byId("why-the-label-shows");
+  const how = byId("how-to-remove");
+  const limits = byId("limits");
+  const faqSection = byId("faq");
+  const primary = content.ctas[0];
+  const secondary = content.ctas[1];
 
   return (
     <>
-      <SiteHeader config={config} currentPath="/remove-ai-label-from-facebook-post/" />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="wrap page">
         <header className="doc-head">
           <h1>{content.h1}</h1>
+          <p className="intro">{mdInline(content.heroText)}</p>
+          <div className="actions">
+            {primary ? (
+              <a className="btn pri" href={primary.href}>
+                {primary.label}
+              </a>
+            ) : null}
+            {secondary ? (
+              <a className="link" href={secondary.href}>
+                {secondary.label}
+              </a>
+            ) : null}
+          </div>
         </header>
 
-        <CleanMetadataTool strings={t} />
-
-        <p className="intro">{mdInline(content.heroText)}</p>
-
-        {content.sections
-          .filter((s) => s.id !== "ready" && s.id !== "fix-a-posted-photo")
-          .map((s) => (
-            <Fragment key={s.id}>{section(s)}</Fragment>
-          ))}
-
-        {(() => {
-          const steps = content.sections.find((s) => s.id === "fix-a-posted-photo");
-          return steps ? (
-            <section id={steps.id} aria-labelledby={`${steps.id}-h`}>
-              <h2 id={`${steps.id}-h`}>{steps.title}</h2>
-              {steps.body ? <p className="section-body">{mdInline(steps.body)}</p> : null}
-              {steps.items ? (
-                <ol className="steps">
-                  {steps.items.map((step, i) => (
-                    <li key={step.title}>
-                      <b className="stepnum" aria-hidden="true">
-                        {i + 1}
-                      </b>
-                      <h3>{step.title}</h3>
-                      <p>{mdInline(step.body)}</p>
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-            </section>
-          ) : null;
-        })()}
-
-        <FaqBlock faq={content.faq} title={t.faqTitle} />
-
-        {ready ? (
-          <section id={ready.id} aria-labelledby={`${ready.id}-h`}>
-            <h2 id={`${ready.id}-h`}>{ready.title}</h2>
-            <p className="section-body">{mdInline(ready.body)}</p>
+        {why ? (
+          <section id={why.id} aria-labelledby={`${why.id}-h`}>
+            <h2 id={`${why.id}-h`}>{why.title}</h2>
+            <p className="section-body">{mdInline(why.body ?? "")}</p>
+            <DocItems section={why} />
           </section>
         ) : null}
-        <p className="section-body">
-          Reading for a different platform?{" "}
-          <a href="/remove-ai-label-from-instagram/">
-            Remove the AI info label from an Instagram post
-          </a>{" "}
-          and{" "}
-          <a href="/c2pa-metadata-remover/">what a C2PA metadata remover strips</a>{" "}
-          cover the same cleaning job on this site's other guides.
-        </p>
+
+        {how ? (
+          <section id={how.id} aria-labelledby={`${how.id}-h`}>
+            <h2 id={`${how.id}-h`}>{how.title}</h2>
+            <p className="section-body">{mdInline(how.body ?? "")}</p>
+            {how.steps?.length ? (
+              <ol className="steps">
+                {how.steps.map((st, i) => (
+                  <li key={st.title}>
+                    <b className="stepnum" aria-hidden="true">
+                      {i + 1}
+                    </b>
+                    <div>
+                      <h3>{st.title}</h3>
+                      <p>{mdInline(st.body)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+          </section>
+        ) : null}
+
+        {limits ? (
+          <section id={limits.id} aria-labelledby={`${limits.id}-h`}>
+            <h2 id={`${limits.id}-h`}>{limits.title}</h2>
+            <p className="section-body">{mdInline(limits.body ?? "")}</p>
+            <DocItems section={limits} />
+          </section>
+        ) : null}
+
+        <FaqBlock faq={content.faq} title={faqSection?.title} />
       </main>
       <SiteFooter config={config} />
     </>

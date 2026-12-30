@@ -220,6 +220,7 @@ export function CleanMetadataTool({ strings: t }: { strings: UiStrings }) {
             ref={inputRef}
             type="file"
             data-tool-input="source"
+            aria-label={t.filePickerAria}
             accept="image/jpeg,image/png,image/webp,image/heic,image/heif,video/mp4,video/quicktime,.jpg,.jpeg,.png,.webp,.heic,.heif,.mp4,.mov"
             onClick={() => {
               // Clear on open, not on change: the picker then accepts the same
@@ -265,11 +266,10 @@ export function CleanMetadataTool({ strings: t }: { strings: UiStrings }) {
 
       <button
         type="button"
-        className="btn pri"
+        className={"btn pri" + (phase === "ready" && !busy ? "" : " dim")}
         data-tool-primary
         data-tool-action="primary"
         data-jtbd-action="remove"
-        aria-disabled={phase === "ready" && !busy ? undefined : "true"}
         aria-busy={busy || undefined}
         onClick={() => {
           if (busy) return;
@@ -277,6 +277,9 @@ export function CleanMetadataTool({ strings: t }: { strings: UiStrings }) {
             void run();
             return;
           }
+          setError(t.chooseFileFirst);
+          setErrCode("no-file");
+          setPhase("error");
           chooseRef.current?.focus();
         }}
       >

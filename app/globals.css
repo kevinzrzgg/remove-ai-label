@@ -17,8 +17,29 @@
 }
 
 /* ==========================================================================
-   Base — the page field is the cyan the design approved; ink text on it.
+   Base — the page field is the deep pine ink the design approved; the tool
+   is the one paper receipt card on it, mint carries actions and bands.
    ========================================================================== */
+
+:root {
+  /* Approved pine-ink recipe (recipe-styles.ts): dark ground, paper tool. */
+  --background: #0e1c1a;
+  --surface: #16302c;
+  --surface-deep: #0b1513;
+  --surface-alt: #1d3a34;
+  --receipt: #f4f7f4;
+  --receipt-alt: #e7efe9;
+  --text: #eaf3ee;
+  --text-muted: #a8bdb4;
+  --ink: #12211e;
+  --ink-muted: #52655c;
+  --accent: #55d6a2;
+  --on-accent: #0b211c;
+  --secondary: #ff7a70;
+  --line: #2a4a44;
+  --radius: 16px;
+  --radius-control: 10px;
+}
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -55,7 +76,7 @@ img {
    ========================================================================== */
 
 .wrap {
-  max-width: 1280px;
+  max-width: 1180px;
   margin-inline: auto;
   padding-inline: 24px;
 }
@@ -99,13 +120,13 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--accent, #0f1417);
+  color: var(--text, #eaf3ee);
   text-decoration: none;
-  font-family: var(--font-display, "Wix Madefor Display"), sans-serif;
+  font-family: var(--font-display, "Bricolage Grotesque"), sans-serif;
   font-weight: 700;
   font-size: 19px;
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  white-space: normal;
 }
 .brand img {
   width: 30px;
@@ -119,16 +140,20 @@ img {
   margin-left: auto;
 }
 .nav-links a {
-  color: var(--accent, #0f1417);
+  color: var(--text, #eaf3ee);
   text-decoration: none;
   font-weight: 600;
   font-size: 16px;
-  padding: 10px 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
 }
 .nav-links a:hover {
   text-decoration: underline;
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent, #55d6a2);
 }
 .nav-links a[aria-current="page"] {
   text-decoration: underline;
@@ -138,7 +163,7 @@ img {
 .nav-links a:focus-visible,
 .brand:focus-visible,
 .site-footer a:focus-visible {
-  outline: 3px solid var(--surface, #fff);
+  outline: 3px solid var(--accent, #55d6a2);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -197,8 +222,8 @@ img {
   padding: 0 14px;
   border: 1px solid var(--line, #d8dee2);
   border-radius: var(--radius-control, 10px);
-  background: var(--surface, #fff);
-  color: var(--accent, #0f1417);
+  background: var(--surface, #16302c);
+  color: var(--text, #eaf3ee);
   font: inherit;
   font-weight: 600;
   font-size: 15px;
@@ -281,7 +306,7 @@ img {
 
 .site-footer {
   padding: 48px 0 32px;
-  color: var(--accent, #0f1417);
+  color: var(--text-muted, #a8bdb4);
 }
 .footer-grid {
   display: grid;
@@ -294,8 +319,9 @@ img {
   }
 }
 .footer-group h2 {
-  font-size: 16px;
+  font-size: 15px;
   margin: 0 0 10px;
+  color: var(--text, #eaf3ee);
 }
 .footer-group ul {
   list-style: none;
@@ -308,10 +334,13 @@ img {
   color: inherit;
   text-decoration: none;
   font-size: 15.5px;
-  padding: 5px 0;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
 }
 .footer-group a:hover {
+  color: var(--text, #eaf3ee);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -345,8 +374,11 @@ img {
 .tool-title {
   font-size: clamp(26px, 3.2vw, 34px);
   line-height: 1.2;
-  margin: 8px 0 12px;
+  margin: 8px auto 14px;
   letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  max-width: 820px;
 }
 
 .intro {
@@ -369,9 +401,16 @@ img {
    ========================================================================== */
 
 .tool {
-  background: var(--surface, #fff);
-  border: 1px solid rgb(216 232 243);
-  border-radius: 16px;
+  /* The receipt card: the one paper-white surface on the pine-ink ground.
+     Ink text, muted ink secondary text, deep green links, struck red only
+     for removed values and errors. */
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --secondary: #b3392c;
+  background: var(--receipt, #f4f7f4);
+  color: var(--ink, #12211e);
+  border: 1px solid #dfe7e1;
+  border-radius: var(--radius, 16px);
   padding: 22px;
   display: grid;
   gap: 14px;
@@ -385,9 +424,9 @@ img {
 }
 
 .tool .drop {
-  border: 2px dashed #8ea9b8;
+  border: 2px dashed #5b6f65;
   border-radius: 12px;
-  background: rgb(244 251 255);
+  background: #ffffff;
   padding: 56px 24px;
   display: grid;
   gap: 8px;
@@ -397,15 +436,15 @@ img {
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 .tool .drop:hover {
-  border-color: var(--accent, #0f1417);
+  border-color: var(--ink, #12211e);
 }
 .tool .drop:focus-within {
-  border-color: var(--accent, #0f1417);
+  border-color: var(--ink, #12211e);
 }
 .tool .drop.is-over {
   border-style: solid;
-  border-color: var(--accent, #0f1417);
-  background: var(--surface-alt, #dff1fb);
+  border-color: var(--ink, #12211e);
+  background: var(--receipt-alt, #e7efe9);
 }
 .tool .drop p {
   margin: 0;
@@ -430,7 +469,7 @@ img {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  background: rgb(244 251 255);
+  background: #ffffff;
   border-radius: 10px;
   padding: 12px 16px;
 }
@@ -450,7 +489,7 @@ a.link {
   background: none;
   border: 0;
   padding: 5px 0;
-  color: var(--accent, #0f1417);
+  color: var(--accent, #55d6a2);
   font: inherit;
   font-size: 15px;
   text-decoration: underline;
@@ -490,10 +529,10 @@ a.link:hover {
   transition: background-color 150ms ease, transform 120ms ease;
 }
 .pri:hover {
-  background: #263039;
+  background: #3fc493;
 }
 .pri:active {
-  background: #263039;
+  background: #2eae7f;
   transform: scale(0.98);
 }
 .pri:focus-visible {
@@ -507,14 +546,13 @@ a.link:hover {
    never changes shape between its ready and not-ready states. The tinted
    fill plus the inset ring keeps it reading as a button, never as plain
    text on the white card. */
-.pri[aria-disabled="true"] {
-  background: var(--surface-alt, #dff1fb);
-  color: var(--text-muted, color-mix(in srgb, var(--text) 55%, var(--background)));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--line) 35%, transparent);
-  cursor: not-allowed;
+.pri.dim {
+  background: #aee7cf;
+  color: #2f5c4c;
+  box-shadow: inset 0 0 0 2px #8fd7b4;
 }
-.pri[aria-disabled="true"]:hover {
-  background: var(--surface-alt, #dff1fb);
+.pri.dim:hover {
+  background: #aee7cf;
 }
 .sec {
   display: inline-flex;
@@ -522,19 +560,21 @@ a.link:hover {
   justify-content: center;
   min-height: 44px;
   padding: 10px 18px;
-  background: var(--surface, #fff);
-  color: var(--text, #10212b);
-  border: 2px solid var(--accent, #0f1417);
+  background: #ffffff;
+  color: var(--ink, #12211e);
+  border: 2px solid #5b6f65;
   border-radius: 10px;
-  font-weight: 400;
+  font-weight: 600;
   font-size: 15px;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 .sec:hover {
-  background: var(--surface-alt, #dff1fb);
+  background: #f0f4f1;
+  border-color: var(--ink, #12211e);
 }
 .sec:active {
-  background: var(--surface-alt, #dff1fb);
+  background: var(--receipt-alt, #e7efe9);
+  border-color: var(--ink, #12211e);
 }
 .sec:focus-visible {
   outline: 3px solid var(--secondary, #c8321c);
@@ -557,11 +597,11 @@ a.link:hover {
   transition: background-color 150ms ease, transform 120ms ease;
 }
 .dl:hover {
-  background: #263039;
-  color: var(--on-accent, #fff);
+  background: #3fc493;
+  color: var(--on-accent, #0b211c);
 }
 .dl:active {
-  background: #263039;
+  background: #2eae7f;
   transform: scale(0.98);
 }
 .dl:focus-visible {
@@ -597,7 +637,7 @@ a.link:hover {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #b8ccd8;
+  background: #9fb0a8;
   flex: none;
 }
 .stages li.on {
@@ -614,8 +654,8 @@ a.link:hover {
   background: var(--secondary, #c8321c);
 }
 .track {
-  height: 8px;
-  background: var(--surface-alt, #dff1fb);
+  height: 6px;
+  background: var(--receipt-alt, #e7efe9);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -650,7 +690,7 @@ a.link:hover {
   }
 }
 .col {
-  background: rgb(244 251 255);
+  background: #ffffff;
   border-radius: 10px;
   padding: 14px 16px;
   min-width: 0;
@@ -716,7 +756,7 @@ a.link:hover {
   color: var(--text-muted, color-mix(in srgb, var(--text) 98%, var(--background)));
 }
 .tool .hint a {
-  color: var(--accent, #0f1417);
+  color: #0c6e4a;
   font-weight: 600;
   text-underline-offset: 3px;
 }
@@ -780,7 +820,9 @@ a.link:hover {
   margin-top: 24px;
 }
 .receipt {
-  background: var(--surface, #fff);
+  --text-muted: var(--ink-muted);
+  background: var(--receipt, #f4f7f4);
+  color: var(--ink, #12211e);
   border-radius: 14px;
   padding: 16px;
   margin: 28px 0 0;
@@ -842,8 +884,8 @@ a.link:hover {
   row-gap: 2px;
   /* One tile per step: the eye lands on four separate cards instead of a
      wall of long items, and every step still carries its full approved text. */
-  background: var(--surface, #fff);
-  border: 1px solid rgb(216 232 243);
+  background: var(--surface, #16302c);
+  border: 1px solid var(--line, #2a4a44);
   border-radius: 14px;
   padding: 18px;
 }
@@ -890,7 +932,11 @@ figure.photo figcaption {
 }
 
 .table-card {
-  background: var(--surface, #fff);
+  /* Field tables live on the paper receipt surface, like the tool. */
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  background: var(--receipt, #f4f7f4);
+  color: var(--ink, #12211e);
   border-radius: 14px;
   padding: 8px;
   overflow-x: auto;
@@ -924,12 +970,12 @@ figure.photo figcaption {
 }
 .table-card td {
   padding: 10px 12px;
-  border-top: 1px solid rgb(216 232 243);
+  border-top: 1px solid #d7e2db;
   vertical-align: top;
   font-variant-numeric: tabular-nums;
 }
 .table-card tr.hl td {
-  background: rgb(244 251 255);
+  background: #ffffff;
   font-weight: 600;
 }
 @media (max-width: 640px) {
@@ -950,7 +996,7 @@ figure.photo figcaption {
     font-weight: 600;
   }
   .table-card tr.hl td:first-child {
-    background: rgb(244 251 255);
+    background: #ffffff;
   }
 }
 
@@ -1112,4 +1158,204 @@ figure.photo figcaption {
 }
 .panel.wide {
   max-width: var(--measure, 660px);
+}
+
+/* ==========================================================================
+   Header dropdown (Guides) — opens on hover, focus-within or click; the
+   owner asked for a slim header with a secondary menu, inner pages live in
+   the footer.
+   ========================================================================== */
+
+.nav-item {
+  position: relative;
+}
+.nav-drop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  min-height: 44px;
+  padding: 0 2px;
+  color: var(--text, #eaf3ee);
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+.nav-drop:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent, #55d6a2);
+}
+.nav-drop:focus-visible {
+  outline: 3px solid var(--accent, #55d6a2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.nav-drop svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 150ms ease;
+}
+.nav-item.open .nav-drop svg,
+.nav-item:hover .nav-drop svg {
+  transform: rotate(180deg);
+}
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 40;
+  min-width: 230px;
+  background: var(--surface-deep, #0b1513);
+  border: 1px solid var(--line, #2a4a44);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+.nav-item.open .nav-menu,
+.nav-item:hover .nav-menu,
+.nav-item:focus-within .nav-menu {
+  display: grid;
+}
+.nav-menu a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 8px;
+  color: var(--text, #eaf3ee);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+.nav-menu a:hover {
+  background: var(--surface, #16302c);
+}
+.nav-menu a[aria-current="page"] {
+  background: var(--surface, #16302c);
+  color: var(--accent, #55d6a2);
+}
+.nav-menu a:focus-visible {
+  outline: 2px solid var(--accent, #55d6a2);
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .nav-item {
+    display: none;
+  }
+}
+.mobile-menu .menu-sub {
+  padding-left: 20px;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text-muted, #a8bdb4);
+  border-bottom: 0;
+}
+
+/* Field tables: the removed layer carries the struck-red treatment. */
+.table-card tr.strike td:first-child {
+  text-decoration: line-through;
+  text-decoration-color: var(--secondary, #ff7a70);
+  text-decoration-thickness: 2px;
+  color: var(--ink-muted, #52655c);
+}
+
+/* Steps variant: plain numbers at text size (the video page's drawing). */
+.steps.plain {
+  gap: 18px;
+}
+.steps.plain > li {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.steps.plain b.stepnum {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--accent, #55d6a2);
+  font-size: inherit;
+  font-weight: 700;
+}
+
+/* ---- composition: home row, paper strike tables, actions ---------------- */
+.page-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: 22px;
+  align-items: start;
+}
+.steps-and-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 18px;
+  align-items: start;
+}
+.limits-panel {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  background: var(--surface, #16302c);
+  border: 1px solid var(--line, #2a4a44);
+  border-radius: 14px;
+  padding: 18px;
+}
+.limits-panel h2 {
+  font-size: 22px;
+  margin: 0;
+}
+.limits-panel .panel-item h3 {
+  font-size: 15.5px;
+  margin: 0 0 4px;
+}
+.limits-panel .panel-item p {
+  margin: 0;
+  color: var(--text-muted, #a8bdb4);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.table-card td.removed,
+.table-card tr.removed td:first-child {
+  text-decoration: line-through;
+  text-decoration-color: #e05548;
+  text-decoration-thickness: 2px;
+  color: var(--ink-muted, #52655c);
+}
+.tool .rm,
+.tool .slink,
+.tool a.link {
+  color: #0c6e4a;
+}
+.updated {
+  color: var(--text-muted, #a8bdb4);
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+.actions {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.actions-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.actions .link {
+  font-size: 16px;
+}
+@media (max-width: 900px) {
+  .page-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .steps-and-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

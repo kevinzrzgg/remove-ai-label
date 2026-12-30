@@ -104,7 +104,7 @@
     "path": "/pricing/",
     "contentKey": "pricing",
     "title": "Pricing — Remove AI Label",
-    "description": "Monthly and yearly plans for Remove AI Label: Plus at $4 a month for 200 files, Pro at $9 a month for 1000. Intro offer: $1 for your first month.",
+    "description": "Pricing for Remove AI Label: free to try, Plus at $4 a month ($1 for your first month) or $39 billed yearly, Pro at $9 a month or $89 billed yearly.",
     "index": true,
     "canonical": "/pricing/",
     "navLabel": "Pricing",
@@ -328,10 +328,6 @@
 ],
   "nav": [
   {
-    "label": "Remove AI Label",
-    "href": "/"
-  },
-  {
     "label": "Pricing",
     "href": "/pricing/"
   },
@@ -344,6 +340,10 @@
   {
     "label": "Guides",
     "items": [
+      {
+        "label": "Instagram",
+        "href": "/remove-ai-label-from-instagram/"
+      },
       {
         "label": "Video",
         "href": "/remove-ai-label-from-video/"

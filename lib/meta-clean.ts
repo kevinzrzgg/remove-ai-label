@@ -764,6 +764,10 @@ function cleanVideo(b: Uint8Array, ext: string, mime: string): CleanOutcome {
       if (text && findAIFields(text).length) {
         for (const f of findAIFields(text)) pushUnique(found, { name: `Video metadata (${child.type})`, detail: f.detail ?? f.name });
         if (/synthid/i.test(text)) warns.push("SynthID");
+        // Pad with an empty free box: moov keeps its exact size, so chunk
+        // offsets that point into a later mdat stay valid and the video
+        // still plays (frames are never re-encoded or moved).
+        parts.push(box("free", new Uint8Array(child.end - child.start - 8)));
         continue;
       }
       parts.push(b.subarray(child.start, child.end));
@@ -778,6 +782,7 @@ function cleanVideo(b: Uint8Array, ext: string, mime: string): CleanOutcome {
       if (findAIFields(payload).length) {
         for (const f of findAIFields(payload)) pushUnique(found, { name: "Video XMP (uuid box)", detail: f.detail ?? f.name });
         if (/synthid/i.test(payload)) warns.push("SynthID");
+        parts.push(box("free", new Uint8Array(boxTop.end - boxTop.start - 8)));
         continue;
       }
     }
@@ -785,6 +790,7 @@ function cleanVideo(b: Uint8Array, ext: string, mime: string): CleanOutcome {
       const text = lossyText(boxBytes(b, boxTop));
       if (findAIFields(text).length) {
         for (const f of findAIFields(text)) pushUnique(found, { name: "Video metadata (meta)", detail: f.detail ?? f.name });
+        parts.push(box("free", new Uint8Array(boxTop.end - boxTop.start - 8)));
         continue;
       }
     }

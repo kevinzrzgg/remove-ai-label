@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -8,9 +8,10 @@ import { mdInline } from "@/lib/md-inline";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
-/** Pricing. Each paid plan's call to action is a Waffo checkout link
- * (data-shipsite-checkout, data-product = the tier id); monthly and annual are
- * both always in the HTML. */
+/** Pricing. This first release launches free-first: the four plans display
+ * their real prices (monthly and yearly both, Plus's $1 first month) with a
+ * "Coming soon" mark where a buy button would sit — no checkout control,
+ * because no payment products are registered yet. */
 export function PricingPage({
   content,
   config,
@@ -20,14 +21,20 @@ export function PricingPage({
 }) {
   const t = uiStringsFor(config.language);
   const [yearly, setYearly] = useState(false);
+  const [payNote, setPayNote] = useState<string | null>(null);
+  // checkout unbundling lands back here as /pricing/?payment=<code>
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("payment");
+    if (!code) return;
+    setPayNote(code === "cancelled" ? t.planPayCancelled : t.planPayUnavailable);
+  }, [t]);
   const plans = content.sections.find((s) => s.id === "plans");
   const compare = content.sections.find((s) => s.id === "comparison");
   const faqSection = content.sections.find((s) => s.id === "faq");
-  const cta = content.ctas[0];
+  const ctas = content.ctas;
 
+  const plus = plans?.items?.find((p) => p.title.startsWith("Plus"));
   const pro = plans?.items?.find((p) => p.title.startsWith("Pro"));
-  const studio = plans?.items?.find((p) => p.title === "Studio");
-  const pack = plans?.items?.find((p) => p.title === "100 Files");
 
   return (
     <>
@@ -37,6 +44,11 @@ export function PricingPage({
           <h1>{content.h1}</h1>
           <p className="intro">{mdInline(content.heroText)}</p>
         </header>
+        {payNote ? (
+          <p className="form-status" role="status">
+            {payNote}
+          </p>
+        ) : null}
 
         <section id="plans" aria-labelledby="plans-h">
           {/* The prose column sits centred in the container: nothing goes
@@ -71,13 +83,15 @@ export function PricingPage({
 
           <div className="plans-grid">
             <article className="plan">
-              <h3>Free</h3>
-              <div className="plan-price">
-                <span className="price-big">$0</span>
+              <div className="plan-head">
+                <h3>Free</h3>
+                <div className="plan-price">
+                  <span className="price-big">$0</span>
+                </div>
               </div>
               <div className="plan-body">
-                {plans?.items?.find((p) => p.title === "Free")
-                  ? mdInline(plans.items.find((p) => p.title === "Free")!.body)
+                {plans?.items?.find((p) => p.title.startsWith("Free"))
+                  ? mdInline(plans.items.find((p) => p.title.startsWith("Free"))!.body)
                   : null}
               </div>
               <div className="plan-cta">
@@ -89,17 +103,57 @@ export function PricingPage({
 
             <article className="plan recommended">
               <span className="plan-badge">{t.planRecommended}</span>
-              <h3>Pro</h3>
-              {yearly ? (
+              <div className="plan-head">
+                <h3>Plus</h3>
+                {yearly ? (
                 <div className="plan-price">
-                  <span className="price-big">$5.83</span>
+                  <span className="price-big">$3.25</span>
                   <span className="price-unit">{t.planPerMonth}</span>
                 </div>
               ) : (
                 <div className="plan-price">
                   <span className="price-big">$1</span>
+                  <s className="price-was">$4</s>
                 </div>
               )}
+              </div>
+              <div className="plan-terms">
+                {yearly ? (
+                  <>
+                    {t.planPlusYearly}
+                    {" · "}
+                    {t.planPlusYearlyTerms}
+                  </>
+                ) : (
+                  t.planIntroPlus
+                )}
+              </div>
+              <div className="plan-body">
+                {plus ? mdInline(plus.body) : null}
+              </div>
+              {/* Plans are not buyable in this first release: the mark says so
+                  where the button would sit; monthly and yearly prices both
+                  still display through the toggle. */}
+              <div className="plan-cta">
+                <span className="plan-soon-mark">{t.planComingSoon}</span>
+              </div>
+            </article>
+
+            <article className="plan">
+              <div className="plan-head">
+                <h3>Pro</h3>
+                {yearly ? (
+                <div className="plan-price">
+                  <span className="price-big">$7.42</span>
+                  <span className="price-unit">{t.planPerMonth}</span>
+                </div>
+              ) : (
+                <div className="plan-price">
+                  <span className="price-big">$9</span>
+                  <span className="price-unit">{t.planPerMonth}</span>
+                </div>
+              )}
+              </div>
               <div className="plan-terms">
                 {yearly ? (
                   <>
@@ -107,88 +161,19 @@ export function PricingPage({
                     {" · "}
                     {t.planProYearlyTerms}
                   </>
-                ) : (
-                  t.planIntroPro
-                )}
-              </div>
-              <div className="plan-body">{pro ? mdInline(pro.body) : null}</div>
-              {/* Only the selected period's price and action show; the other
-                  offer stays wired but hidden until the toggle selects it. */}
-              <div className="plan-cta">
-                <a hidden={yearly} className="btn pri" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta={yearly ? undefined : "true"} rel="nofollow">
-                  {t.planProCta}
-                </a>
-                <a hidden={!yearly} className="btn pri" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual" data-shipsite-cta={yearly ? "true" : undefined} rel="nofollow">
-                  {t.planProAnnualCta}
-                </a>
-              </div>
-            </article>
-
-            <article className="plan">
-              <h3>Studio</h3>
-              {yearly ? (
-                <div className="plan-price">
-                  <span className="price-big">$11.67</span>
-                  <span className="price-unit">{t.planPerMonth}</span>
-                </div>
-              ) : (
-                <div className="plan-price">
-                  <span className="price-big">$14</span>
-                  <span className="price-unit">{t.planPerMonth}</span>
-                </div>
-              )}
-              <div className="plan-terms">
-                {yearly ? (
-                  <>
-                    {t.planStudioYearly}
-                    {" · "}
-                    {t.planStudioYearlyTerms}
-                  </>
                 ) : null}
               </div>
               <div className="plan-body">
-                {studio ? mdInline(studio.body) : null}
+                {pro ? mdInline(pro.body) : null}
               </div>
               <div className="plan-cta">
-                <a hidden={yearly} className="btn pri" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio" data-shipsite-cta={yearly ? undefined : "true"} rel="nofollow">
-                  {t.planStudioCta}
-                </a>
-                <a hidden={!yearly} className="btn pri" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual" data-shipsite-cta={yearly ? "true" : undefined} rel="nofollow">
-                  {t.planStudioAnnualCta}
-                </a>
+                <span className="plan-soon-mark">{t.planComingSoon}</span>
               </div>
             </article>
           </div>
 
-          {pack ? (
-            <article className="plan plan-pack">
-              <h3>{pack.title}</h3>
-              <div className="plan-price">
-                <span className="price-big">$5</span>
-                <span className="price-unit">{t.planOnce}</span>
-              </div>
-              <div className="plan-body">{mdInline(pack.body)}</div>
-              <div className="plan-cta">
-                <a className="btn pri" href="/api/pay/checkout?plan=pack-100" data-shipsite-checkout="true" data-product="pack-100" data-shipsite-cta="true" rel="nofollow">
-                  {t.planPackCta}
-                </a>
-              </div>
-            </article>
-          ) : null}
+          <p className="plan-soon">{t.planSoon}</p>
         </section>
-
-        <p className="section-body">
-          Already a subscriber? You can manage or cancel your plan from your
-          account at any time:{" "}
-          <a
-            href="/api/pay/portal"
-            data-shipsite-billing-portal="true"
-            rel="nofollow"
-          >
-            Manage or cancel your subscription
-          </a>
-          .
-        </p>
 
         {compare?.table ? (
           <section id="comparison" aria-labelledby="comparison-h">
@@ -221,6 +206,17 @@ export function PricingPage({
                 </tbody>
               </table>
             </div>
+            {(compare.table as { lastCheckedAt?: string }).lastCheckedAt ? (
+              <p className="updated">
+                Checked{" "}
+                <time
+                  dateTime={(compare.table as { lastCheckedAt?: string }).lastCheckedAt}
+                >
+                  {(compare.table as { lastCheckedAt?: string }).lastCheckedAt}
+                </time>
+                .
+              </p>
+            ) : null}
           </section>
         ) : null}
 
@@ -232,11 +228,23 @@ export function PricingPage({
           <FaqBlock faq={content.faq} />
         </section>
 
-        {cta ? (
+        {ctas.length ? (
           <div className="actions">
-            <a className={cta.primary === false ? "link" : "btn pri"} href={cta.href}>
-              {cta.label}
-            </a>
+            {ctas.map((cta) => (
+              <a
+                key={cta.label}
+                className={cta.primary === false ? "link" : "btn pri"}
+                href={cta.href}
+                data-shipsite-checkout={cta.action === "checkout" ? "true" : undefined}
+                data-product={cta.action === "checkout" ? cta.product : undefined}
+                data-shipsite-cta={cta.action === "checkout" ? "true" : undefined}
+                data-shipsite-moment={cta.action === "checkout" ? "page" : undefined}
+                data-shipsite-offer={cta.action === "checkout" ? cta.product : undefined}
+                rel={cta.action === "checkout" ? "nofollow" : undefined}
+              >
+                {cta.label}
+              </a>
+            ))}
           </div>
         ) : null}
       </main>

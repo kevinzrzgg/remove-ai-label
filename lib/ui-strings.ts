@@ -34,21 +34,28 @@ const primary = {
   pricingMonthly: "Monthly",
   pricingYearly: "Yearly",
   planRecommended: "Recommended",
-  planProCta: "Get Pro",
-  planProAnnualCta: "Get Pro yearly",
-  planStudioCta: "Get Studio",
-  planStudioAnnualCta: "Get Studio yearly",
-  planPackCta: "Buy 100 files",
   planFreeCta: "Start free",
   planBillingToggle: "Billing period",
   planPerMonth: "a month",
-  planOnce: "once",
-  planIntroPro: "$1 for your first month, new customers only, then $7 a month. Cancel anytime.",
-  planProYearly: "$5.83 a month, save 17%",
-  planProYearlyTerms: "Billed $70 yearly",
-  planStudioYearly: "$11.67 a month, save 17%",
-  planStudioYearlyTerms: "Billed $140 yearly",
+  planIntroPlus: "$1 for your first month, new customers only, then $4 a month. Cancel anytime.",
+  planPlusYearly: "$3.25 a month, save 19%",
+  planPlusYearlyTerms: "Billed $39 yearly",
+  planProYearly: "$7.42 a month, save 18%",
+  planProYearlyTerms: "Billed $89 yearly",
+  planManagePre: "Already a subscriber? You can manage or cancel your plan from your account at any time:",
+  planManageLink: "Manage or cancel your subscription",
   planBackToTool: "Clean a file free",
+
+  // ---- the video tool: its own words --------------------------------------
+  vDropHead: "Drop an MP4 or MOV video. Nothing is uploaded.",
+  vDropSub: "MP4 or MOV · up to 50 MB free.",
+  vRemovedCol: "Removed:",
+  vRemovedNone: "none found in this container",
+  vRemainingCol: "Remaining:",
+  vNoReencode: "No frames re-encoded",
+  vFoot: "The video and audio streams are byte-identical: removed metadata boxes are replaced with empty padding, so the file plays exactly as before.",
+  vErrUnsupported: "That is not an MP4 or MOV video. Drop an MP4 or MOV, or clean photos on the home page.",
+  vStageDoneDetail: "Finished — frames untouched",
 
   // ---- the tool: giving it a file ---------------------------------------
   toolLabel: "AI label remover",
@@ -56,6 +63,8 @@ const primary = {
   dropSub: "JPG, PNG, WebP, HEIC, MP4 or MOV · up to 50 MB free.",
   chooseFile: "Choose file",
   chooseFileFirst: "Choose a file first",
+  filePickerAria: "Choose the photo or video to clean",
+  filePickerAriaVideo: "Choose the video to clean",
   removeNow: "Remove AI label now",
   removeFile: "Remove file",
   changeFile: "Choose a different file",
@@ -138,7 +147,22 @@ const primary = {
   formEmailRequired: "Add your email so we can reply.",
 
   // ---- pricing: plans are not buyable in this first release ---------------
+  planComingSoon: "Coming soon",
   planSoon: "Plans open for purchase soon. Until then the tool stays free, with no sign-up and no card.",
+  planPayUnavailable: "Payments aren't open yet, so nothing was charged. The plans below are listed for comparison, and the tool stays free.",
+  planPayCancelled: "Checkout was cancelled and nothing was charged.",
+
+  // ---- guide pages: the receipt report diagram and the data-table notes ----
+  tableChecked: "Checked",
+  tableSource: "Source",
+  diagramTitle: "What the file carries, after the remover",
+  diagramRemovedC2pa: "C2PA manifest (JUMBF)",
+  diagramRemovedXmp: "XMP digital-source-type",
+  diagramRemovedExif: "EXIF Software",
+  diagramKept: "Image pixels — untouched",
+  diagramKept2: "Color profile and dimensions stay",
+  diagramCaption:
+    "A diagram of the removed-and-remaining report the tool prints: the fields the label reads are struck out; the picture itself stays.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

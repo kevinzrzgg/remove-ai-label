@@ -1,178 +1,147 @@
-import { CleanMetadataTool } from "./CleanMetadataTool";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { FaqBlock } from "@/components/site/FaqBlock";
+import type { Route, SiteConfig } from "@/lib/site-config";
+import type { PageContent, PageSection } from "@/lib/content";
+import type { UiStrings } from "@/lib/ui-strings";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { mdInline } from "@/lib/md-inline";
-import { cleanFile, scanAIFields } from "@/lib/meta-clean";
-import { buildSampleJpeg } from "@/lib/meta-samples";
-import type { PageContent, PageSection } from "@/lib/content";
-import type { SiteConfig } from "@/lib/site-config";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { FaqBlock } from "@/components/site/FaqBlock";
+import { DataTable } from "@/components/site/DataTable";
 
-// The example below is computed by the very code the tool runs, at build time:
-// the same built-in JPEG sample the cleaner's "try the sample" button feeds in,
-// through the same cleanFile engine, so the panes can never drift from the
-// tool's real output.
-const SAMPLE_CLEAN = cleanFile(buildSampleJpeg(), "jpg");
-const SAMPLE_RESCAN = SAMPLE_CLEAN.bytes
-  ? scanAIFields(SAMPLE_CLEAN.bytes, "jpg")
-  : [];
+type Props = { route: Route; content: PageContent; config: SiteConfig };
 
-const lineFor = (f: { name: string; detail?: string }) =>
-  f.detail ? `${f.name} — ${f.detail}` : f.name;
+/** Guide page. The tool itself stays on the home page — this page links into
+ * it by name and never carries it again. Approved composition: nav, hero
+ * (h1 + lead + the two ways into the tool), the why-labeled prose with the
+ * code-drawn report diagram beside it and the evidence table under it, the
+ * numbered steps with the posting photo, the after-posting prose, FAQ. */
 
-const SAMPLE_BEFORE_LINES: string[] = SAMPLE_CLEAN.found.map(lineFor);
-const SAMPLE_AFTER_LINES: string[] =
-  SAMPLE_RESCAN.length === 0
-    ? ["AI label fields — none found in the re-scan"]
-    : SAMPLE_RESCAN.map(lineFor);
-SAMPLE_AFTER_LINES.push("Image data — byte-for-byte identical");
+function ReportDiagram({ strings: t }: { strings: UiStrings }) {
+  return (
+    <figure className="receipt report-diagram" data-shipsite-sample>
+      <div className="diagram-title">{t.diagramTitle}</div>
+      <p>
+        <s>{t.diagramRemovedC2pa}</s>
+      </p>
+      <p>
+        <s>{t.diagramRemovedXmp}</s>
+      </p>
+      <p>
+        <s>{t.diagramRemovedExif}</s>
+      </p>
+      <p className="kept">{t.diagramKept}</p>
+      <p className="kept">{t.diagramKept2}</p>
+      <figcaption>{t.diagramCaption}</figcaption>
+    </figure>
+  );
+}
 
-/** /remove-ai-label-from-instagram/ — the Instagram variant of the guide
- * family. Same header, footer, type and section components as the C2PA guide;
- * the approved copy renders in its own order. The cleaner sits directly under
- * the h1 and owns the first screen; the one-line hint renders under the tool,
- * before/after sample report, the FAQ and the closing hand-off follow below. */
+function DocItems({ section }: { section: PageSection }) {
+  if (!section.items?.length) return null;
+  return (
+    <ul className="doc-items">
+      {section.items.map((it) => (
+        <li key={it.title}>
+          <h3>{it.title}</h3>
+          <p>{mdInline(it.body)}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function RemoveAiLabelFromInstagramPage({
+  route,
   content,
   config,
-}: {
-  content: PageContent;
-  config: SiteConfig;
-}) {
+}: Props) {
   const t = uiStringsFor(config.language);
-  const cta = content.ctas[0];
-  const ready = content.sections.find((s) => s.id === "ready");
-
-  const cardsSection = (s: PageSection) => (
-    <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
-      <h2 id={`${s.id}-h`}>{s.title}</h2>
-      {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
-      {s.items ? (
-        <div className="cards">
-          {s.items.map((item) => (
-            <div key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{mdInline(item.body)}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </section>
-  );
-
-  const stepsSection = (s: PageSection) => (
-    <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
-      <h2 id={`${s.id}-h`}>{s.title}</h2>
-      {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
-      {s.items ? (
-        <ol className="steps">
-          {s.items.map((step, i) => (
-            <li key={step.title}>
-              <b className="stepnum" aria-hidden="true">
-                {i + 1}
-              </b>
-              <h3>{step.title}</h3>
-              <p>{mdInline(step.body)}</p>
-            </li>
-          ))}
-        </ol>
-      ) : null}
-    </section>
-  );
-
-  const scanSection = (s: PageSection) => (
-    <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
-      <h2 id={`${s.id}-h`}>{s.title}</h2>
-      {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
-      {s.items ? (
-        <figure className="cards scan-pair">
-          {s.items.map((item, i) => (
-            <div
-              key={item.title}
-              className={i === 0 ? "scan-pane before" : "scan-pane after"}
-            >
-              <h3>{item.title}</h3>
-              <p>{mdInline(item.body)}</p>
-              <ul className="scan-lines" aria-label="Scan report lines">
-                {(i === 0 ? SAMPLE_BEFORE_LINES : SAMPLE_AFTER_LINES).map(
-                  (line) => (
-                    <li key={line}>{line}</li>
-                  ),
-                )}
-              </ul>
-            </div>
-          ))}
-          <figcaption>
-            The cleaner's own scan report for the built-in JPEG sample, before
-            and after Remove — {mdInline("[run it in the tool above](#tool)")}.
-          </figcaption>
-        </figure>
-      ) : null}
-    </section>
-  );
-
-  const genericSection = (s: PageSection) => (
-    <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
-      <h2 id={`${s.id}-h`}>{s.title}</h2>
-      {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
-      {s.items ? (
-        <ul className="doc-items">
-          {s.items.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{mdInline(item.body)}</p>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </section>
-  );
-
-  const renderSection = (s: PageSection) => {
-    switch (s.id) {
-      case "clean":
-        return stepsSection(s);
-      case "before-after-scan":
-        return scanSection(s);
-      case "why-instagram-adds-the-label":
-      case "phone-formats":
-        return cardsSection(s);
-      default:
-        return genericSection(s);
-    }
-  };
+  const byId = (id: string): PageSection | undefined =>
+    content.sections.find((s) => s.id === id);
+  const why = byId("why-labeled");
+  const steps = byId("steps");
+  const after = byId("after-posting");
+  const faqSection = byId("faq");
+  const primary = content.ctas[0];
+  const secondary = content.ctas[1];
 
   return (
     <>
-      <SiteHeader config={config} currentPath="/remove-ai-label-from-instagram/" />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="wrap page">
         <header className="doc-head">
           <h1>{content.h1}</h1>
+          <p className="intro">{mdInline(content.heroText)}</p>
+          <div className="actions">
+            {primary ? (
+              <a className="btn pri" href={primary.href}>
+                {primary.label}
+              </a>
+            ) : null}
+            {secondary ? (
+              <a className="link" href={secondary.href}>
+                {secondary.label}
+              </a>
+            ) : null}
+          </div>
         </header>
 
-        <CleanMetadataTool strings={t} />
-
-        <p className="intro">{mdInline(content.heroText)}</p>
-
-        {content.sections
-          .filter((s) => s.id !== "ready")
-          .map(renderSection)}
-
-        <FaqBlock faq={content.faq} title={t.faqTitle} />
-
-        {ready ? (
-          <section id={ready.id} aria-labelledby={`${ready.id}-h`}>
-            <h2 id={`${ready.id}-h`}>{ready.title}</h2>
-            <p className="section-body">{mdInline(ready.body)}</p>
-            {cta ? (
-              <div className="actions">
-                <a className="btn pri cta-end" href={cta.href}>
-                  {cta.label}
-                </a>
+        {why ? (
+          <section id={why.id} aria-labelledby={`${why.id}-h`}>
+            <h2 id={`${why.id}-h`}>{why.title}</h2>
+            <div className="page-row">
+              <div>
+                <p className="section-body">{mdInline(why.body ?? "")}</p>
+                <DocItems section={why} />
               </div>
-            ) : null}
+              <ReportDiagram strings={t} />
+            </div>
+            {why.table ? <DataTable table={why.table} strings={t} /> : null}
           </section>
         ) : null}
+
+        {steps ? (
+          <section id={steps.id} aria-labelledby={`${steps.id}-h`}>
+            <h2 id={`${steps.id}-h`}>{steps.title}</h2>
+            <p className="section-body">{mdInline(steps.body ?? "")}</p>
+            <div className="steps-and-photo">
+              <ol className="steps">
+                {steps.steps?.map((st, i) => (
+                  <li key={st.title}>
+                    <b className="stepnum" aria-hidden="true">
+                      {i + 1}
+                    </b>
+                    <div>
+                      <h3>{st.title}</h3>
+                      <p>{mdInline(st.body)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {steps.image ? (
+                <figure className="photo">
+                  <img
+                    src={steps.image.src}
+                    alt={steps.image.alt}
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <a href={steps.image.sourceUrl}>{steps.image.credit}</a>
+                  </figcaption>
+                </figure>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
+
+        {after ? (
+          <section id={after.id} aria-labelledby={`${after.id}-h`}>
+            <h2 id={`${after.id}-h`}>{after.title}</h2>
+            <p className="section-body">{mdInline(after.body ?? "")}</p>
+            <DocItems section={after} />
+          </section>
+        ) : null}
+
+        <FaqBlock faq={content.faq} title={faqSection?.title} />
       </main>
       <SiteFooter config={config} />
     </>

@@ -6,235 +6,168 @@ import { mdInline } from "@/lib/md-inline";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
+const PHOTO = "/images/phone-photo-hands.jpg";
+const PHOTO_ALT =
+  "A phone photo of two hands framing a shot in daylight — the kind of real photo that later carries metadata";
+const PHOTO_CAPTION =
+  "The photo was framed on a phone in real light — the same file that later carries its metadata.";
+
+/** The page's field tables render whatever the approved content carries; in
+ * a two-column stripped/not-stripped table the removed field is struck in
+ * red, the treatment the design gives removed values. */
+function FieldTable({ table, strike }: { table: PageSection["table"]; strike?: boolean }) {
+  if (!table) return null;
+  const checked = (table as { lastCheckedAt?: string }).lastCheckedAt;
+  return (
+    <div className="ss-scroll table-card">
+      <table>
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>
+            {table.columns.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, i) => {
+            const removedRow =
+              Boolean(strike) && table.columns.length === 2 && row.cells[1] === "Yes";
+            return (
+              <tr key={i} className={removedRow ? "removed" : undefined}>
+                {row.cells.map((cell, j) => (
+                  <td
+                    key={j}
+                    data-label={table.columns[j]}
+                    className={removedRow && j === 0 ? "removed" : undefined}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {checked ? (
+        <p className="updated">
+          Checked <time dateTime={checked}>{checked}</time>.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** / — the tool is the page: one headline line, the remover, then the
+ * approved sections in the content array's order, ending on one link back to
+ * the tool. Each section's shape decides its treatment (steps get the photo,
+ * the removed-field table gets its struck row, panel items get the grid);
+ * the position always follows the content, which the owner reorders. */
 export function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language);
-
-  const section = (id: string): PageSection | undefined =>
-    content.sections.find((x) => x.id === id);
-  const meta = section("metadata-not-pixels");
-  const three = section("three-steps");
-  const receipt = section("real-receipt");
-  const direct = section("how-to-remove-ai-label");
-  const how = section("how-it-works");
-  const wgr = section("what-gets-removed");
-  const limits = section("limits");
-  const ready = section("ready");
+  const start = content.sections.find((s) => s.id === "start");
+  const primary = content.ctas.find((c) => c.primary !== false) ?? content.ctas[0];
+  const secondary = content.ctas.find((c) => c.primary === false);
 
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
       <main id="main" className="wrap page">
-        <h1 className="tool-title">{content.h1}</h1>
-        <section className="hero-tool">
+        <div className="hero-tool">
+          <h1 className="tool-title">{content.h1}</h1>
           <CleanMetadataTool strings={t} />
           <p className="intro">{mdInline(content.heroText)}</p>
-        </section>
+        </div>
 
-        {meta ? (
-          <section id={meta.id} aria-labelledby={`${meta.id}-h`}>
-            <h2 id={`${meta.id}-h`}>{meta.title}</h2>
-            <p className="section-body">{mdInline(meta.body)}</p>
-          </section>
-        ) : null}
-
-        {three ? (
-          <section id={three.id} aria-labelledby={`${three.id}-h`}>
-            <h2 id={`${three.id}-h`}>{three.title}</h2>
-            <p className="section-body">{mdInline(three.body)}</p>
-            <ol className="steps">
-              {(three.steps ?? []).map((step, i) => (
-                <li key={step.title}>
-                  <b className="stepnum" aria-hidden="true">
-                    {i + 1}
-                  </b>
-                  <h3>{step.title}</h3>
-                  <p>{mdInline(step.body)}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ) : null}
-
-        {receipt ? (
-          <section id={receipt.id} aria-labelledby={`${receipt.id}-h`}>
-            <h2 id={`${receipt.id}-h`}>{receipt.title}</h2>
-            <p className="section-body">{mdInline(receipt.body)}</p>
-            {receipt.table ? (
-              <div className="table-card">
-                <table>
-                  <caption>{receipt.table.caption}</caption>
-                  <thead>
-                    <tr>
-                      {receipt.table.columns.map((c) => (
-                        <th key={c} scope="col">
-                          {c}
-                        </th>
+        {content.sections
+          .filter((s) => s.id !== "start")
+          .map((s) => {
+            const isRemoved = s.id === "what-gets-removed";
+            if (s.steps?.length) {
+              return (
+                <section key={s.id} aria-labelledby={s.id}>
+                  <h2 id={s.id}>{s.title}</h2>
+                  {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
+                  <div className="steps-and-photo">
+                    <ol className="steps">
+                      {s.steps.map((st, i) => (
+                        <li key={st.title}>
+                          <b className="stepnum">{i + 1}</b>
+                          <div>
+                            <b>{st.title}</b>
+                            <p>{mdInline(st.body)}</p>
+                          </div>
+                        </li>
                       ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {receipt.table.rows.map((row, i) => (
-                      <tr key={i}>
-                        {row.cells.map((cell, j) => (
-                          <td key={j} data-label={receipt.table?.columns[j] ?? ""}>
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        {direct ? (
-          <section id={direct.id} aria-labelledby={`${direct.id}-h`}>
-            <h2 id={`${direct.id}-h`}>{direct.title}</h2>
-            <p className="section-body">{mdInline(direct.body)}</p>
-            {direct.table ? (
-              <div className="table-card">
-                <table>
-                  <caption>{direct.table.caption}</caption>
-                  <thead>
-                    <tr>
-                      {direct.table.columns.map((c) => (
-                        <th key={c} scope="col">
-                          {c}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {direct.table.rows.map((row, i) => (
-                      <tr key={i}>
-                        {row.cells.map((cell, j) => (
-                          <td key={j} data-label={direct.table?.columns[j] ?? ""}>
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        {how ? (
-          <section id={how.id} aria-labelledby={`${how.id}-h`}>
-            <h2 id={`${how.id}-h`}>{how.title}</h2>
-            <p className="section-body">{mdInline(how.body)}</p>
-            <ol className="steps">
-              {(how.steps ?? []).map((step, i) => (
-                <li key={step.title}>
-                  <b className="stepnum" aria-hidden="true">
-                    {i + 1}
-                  </b>
-                  <h3>{step.title}</h3>
-                  <p>{mdInline(step.body)}</p>
-                </li>
-              ))}
-            </ol>
-            <figure className="photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/phone-photo-hands.jpg"
-                alt="Hands editing a photo on a phone before posting it"
-                loading="lazy"
-                width={1200}
-                height={800}
-              />
-              <figcaption>
-                The moment this tool is for: a phone photo getting ready for the feed. Photo: alleksana via Pexels.
-              </figcaption>
-            </figure>
-          </section>
-        ) : null}
-
-        {wgr ? (
-          <section id={wgr.id} aria-labelledby={`${wgr.id}-h`}>
-            <h2 id={`${wgr.id}-h`}>{wgr.title}</h2>
-            <p className="section-body">{mdInline(wgr.body)}</p>
-            {wgr.table ? (
-              <div className="table-card">
-                <table>
-                  <caption>
-                    {wgr.table.caption}
-                    {wgr.table.lastCheckedAt ? (
-                      <time dateTime={wgr.table.lastCheckedAt}>Checked {wgr.table.lastCheckedAt}</time>
-                    ) : null}
-                  </caption>
-                  <thead>
-                    <tr>
-                      {wgr.table.columns.map((c) => (
-                        <th key={c} scope="col">
-                          {c}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {wgr.table.rows.map((row, i) => (
-                      <tr key={i} className={row.cells[0] === "HEIC" ? "hl" : undefined}>
-                        {row.cells.map((cell, j) => (
-                          <td key={j} data-label={wgr.table?.columns[j] ?? ""}>
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
-            {wgr.items ? (
-              <div className="cards">
-                {wgr.items.map((item) => (
-                  <div key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{mdInline(item.body)}</p>
+                    </ol>
+                    <figure className="photo">
+                      <img
+                        src={PHOTO}
+                        alt={PHOTO_ALT}
+                        loading="lazy"
+                        width={480}
+                        height={640}
+                      />
+                      <figcaption>{PHOTO_CAPTION}</figcaption>
+                    </figure>
                   </div>
-                ))}
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        {limits ? (
-          <section id={limits.id} aria-labelledby={`${limits.id}-h`}>
-            <h2 id={`${limits.id}-h`}>{limits.title}</h2>
-            <p className="section-body">{mdInline(limits.body)}</p>
-            <div className="cards">
-              {(limits.items ?? []).map((item) => (
-                <div key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>{mdInline(item.body)}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
+                  <FieldTable table={s.table} />
+                </section>
+              );
+            }
+            if (s.items?.length) {
+              return (
+                <section
+                  key={s.id}
+                  aria-labelledby={s.id}
+                  className={isRemoved ? undefined : "limits-section"}
+                >
+                  <h2 id={s.id}>{s.title}</h2>
+                  {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
+                  <div className={isRemoved ? "cards" : "panel-grid"}>
+                    {s.items.map((it) => (
+                      <div key={it.title} className="panel-item">
+                        <h3>{it.title}</h3>
+                        <p>{mdInline(it.body)}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {s.table ? <FieldTable table={s.table} strike={isRemoved} /> : null}
+                </section>
+              );
+            }
+            return (
+              <section key={s.id} aria-labelledby={s.id}>
+                <h2 id={s.id}>{s.title}</h2>
+                {s.body ? <p className="section-body">{mdInline(s.body)}</p> : null}
+                {s.table ? <FieldTable table={s.table} /> : null}
+              </section>
+            );
+          })}
 
         <FaqBlock faq={content.faq} title={t.faqTitle} />
 
-        {ready ? (
-          <section id={ready.id} aria-labelledby={`${ready.id}-h`}>
-            <h2 id={`${ready.id}-h`}>{ready.title}</h2>
-            <p className="section-body">{mdInline(ready.body)}</p>
-            <div className="actions">
-              <a className="btn pri cta-end" href="#tool">
-                {content.ctas[0]?.label}
-              </a>
-              {content.ctas[1] ? (
-                <a className="link" href={content.ctas[1].href}>
-                  {content.ctas[1].label}
-                </a>
-              ) : null}
-            </div>
-          </section>
+        {start ? (
+          <div className="actions" id={start.id}>
+            <h2>{start.title}</h2>
+            {start.body ? <p className="section-body">{mdInline(start.body)}</p> : null}
+            {primary || secondary ? (
+              <p className="actions-links">
+                {primary ? (
+                  <a className="link" href="#tool">
+                    {primary.label}
+                  </a>
+                ) : null}
+                {secondary ? (
+                  <a className="link dim" href={secondary.href}>
+                    {secondary.label}
+                  </a>
+                ) : null}
+              </p>
+            ) : null}
+          </div>
         ) : null}
       </main>
       <SiteFooter config={config} />

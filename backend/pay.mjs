@@ -23,21 +23,21 @@ import { payCredentials, withKey, createCheckoutSession, portalUrlFor, findOrder
 // Entitlements from the pricing contract (content/pricing.json). The free
 // numbers are what the tool itself enforces in the browser.
 const TIERS = {
-  free: { monthly_files: 10, batch_size: 1, max_file_mb: 50 },
-  pro: { monthly_files: 300, batch_size: 50, max_file_mb: 100, max_video_mb: 1024 },
-  "pro-annual": { monthly_files: 300, batch_size: 50, max_file_mb: 100, max_video_mb: 1024 },
-  studio: { monthly_files: 1000, batch_size: 200, max_file_mb: 100, max_video_mb: 2048 },
-  "studio-annual": { monthly_files: 1000, batch_size: 200, max_file_mb: 100, max_video_mb: 2048 },
-  "pack-100": { monthly_files: 100, batch_size: 50, max_file_mb: 100, max_video_mb: 1024 },
+  free: { monthly_files: 20, batch_size: 3, max_file_mb: 50 },
+  pro: { monthly_files: 200, batch_size: 30, max_file_mb: 100 },
+  "pro-annual": { monthly_files: 200, batch_size: 30, max_file_mb: 100 },
+  studio: { monthly_files: 1000, batch_size: 100, max_file_mb: 200 },
+  "studio-annual": { monthly_files: 1000, batch_size: 100, max_file_mb: 200 },
+  "pack-100": { monthly_files: 100, batch_size: 30, max_file_mb: 100 },
 };
 
 // The only paid checkout tiers, exactly as the pricing page states them.
 export const CHECKOUT_TIERS = {
-  pro: { var: "WAFFO_PRODUCT_PRO", period: "monthly", amount_usd: 7, currency: "USD", kind: "subscription" },
-  "pro-annual": { var: "WAFFO_PRODUCT_PRO_ANNUAL", period: "annual", amount_usd: 70, currency: "USD", kind: "subscription" },
-  studio: { var: "WAFFO_PRODUCT_STUDIO", period: "monthly", amount_usd: 14, currency: "USD", kind: "subscription" },
-  "studio-annual": { var: "WAFFO_PRODUCT_STUDIO_ANNUAL", period: "annual", amount_usd: 140, currency: "USD", kind: "subscription" },
-  "pack-100": { var: "WAFFO_PRODUCT_PACK_100", period: "one-time", amount_usd: 5, currency: "USD", kind: "onetime" },
+  pro: { var: "WAFFO_PRODUCT_PRO", period: "monthly", amount_usd: 4, currency: "USD", kind: "subscription" },
+  "pro-annual": { var: "WAFFO_PRODUCT_PRO_ANNUAL", period: "annual", amount_usd: 39, currency: "USD", kind: "subscription" },
+  studio: { var: "WAFFO_PRODUCT_STUDIO", period: "monthly", amount_usd: 9, currency: "USD", kind: "subscription" },
+  "studio-annual": { var: "WAFFO_PRODUCT_STUDIO_ANNUAL", period: "annual", amount_usd: 89, currency: "USD", kind: "subscription" },
+  "pack-100": { var: "WAFFO_PRODUCT_PACK_100", period: "one-time", amount_usd: 9.9, currency: "USD", kind: "onetime" },
 };
 
 const SIGN_IN = "/api/auth/google/start";
@@ -260,7 +260,7 @@ export async function handlePayRoute(request, env, url) {
       return unavailable(request, origin, "unavailable");
     }
     const mode = payMode(env);
-    // The pro intro offer ($1 first month) is the platform's own trial price on
+    // The pro intro offer ($2 first month, owner 2026-12-30) is the platform's own trial price on
     // the live pro product, for a first-time buyer only: a visitor who has an
     // order that was ever paid or refunded does not get it again.
     let intro = false;
@@ -273,7 +273,7 @@ export async function handlePayRoute(request, env, url) {
     // Persist the opaque order before any redirect.
     await db
       .prepare("INSERT INTO orders (id, user_id, project_id, store_id, mode, plan, period, product_id, amount_usd, currency, merchant_reference, status, provider_session) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, 'pending', NULL)")
-      .bind(orderId, session.user_id, env.SHIPSITE_PROJECT_ID ?? "", env.WAFFO_STORE_ID, mode, tier, spec.period, productId, intro ? 1 : spec.amount_usd, spec.currency, reference)
+      .bind(orderId, session.user_id, env.SHIPSITE_PROJECT_ID ?? "", env.WAFFO_STORE_ID, mode, tier, spec.period, productId, intro ? 2 : spec.amount_usd, spec.currency, reference)
       .run();
     try {
       const data = await withKey(env, (creds) =>

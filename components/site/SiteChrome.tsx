@@ -8,13 +8,6 @@ import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
-type FooterGroup = {
-  title?: string;
-  name?: string;
-  links?: { label: string; href: string }[];
-  items?: { label: string; href: string }[];
-};
-
 /** A static export serves /pricing/ and /pricing/ interchangeably; the nav
  * highlights by the path without its trailing slash (root stays "/"). */
 function normalizePath(path: string | null | undefined): string {
@@ -22,6 +15,9 @@ function normalizePath(path: string | null | undefined): string {
   return p !== "/" && p.endsWith("/") ? p.slice(0, -1) : p;
 }
 
+/** The owner asked for a slim header: brand left, the pages that matter
+ * (Pricing) plus one secondary menu (Guides), sign-in on the right; every
+ * inner page is reachable from the footer groups. */
 export function SiteHeader({
   config,
   currentPath,
@@ -35,18 +31,45 @@ export function SiteHeader({
   const pathname = usePathname();
   const current = normalizePath(currentPath ?? path ?? pathname ?? "/");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
   const logoSrc =
     typeof config.brandLogo === "string" && config.brandLogo ? config.brandLogo : "/brand/logo.svg";
 
-  // Escape closes the phone menu, so a keyboard visitor is never trapped in it.
+  const navItems: { label: string; href: string }[] = config.nav;
+  const navGroups: { label: string; items: { label: string; href: string }[] }[] =
+    (config.navGroups ?? []) as { label: string; items: { label: string; href: string }[] }[];
+  const itemsFor = (label: string): { label: string; href: string }[] =>
+    navGroups.find((group) => group.label === label)?.items ?? [];
+
+  // Escape closes the phone menu and any open dropdown, so a keyboard
+  // visitor is never trapped in one.
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !openMenu) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setOpenMenu(null);
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
+  }, [menuOpen, openMenu]);
+
+  const ariaFor = (href: string) =>
+    normalizePath(href) === current ? "page" : undefined;
+
+  const caret = (
+    <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+      <path
+        d="M2.5 4.5 6 8l3.5-3.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 
   return (
     <header className="site-header">
@@ -61,16 +84,43 @@ export function SiteHeader({
           <span>Remove AI Label</span>
         </a>
         <nav className="nav-links" aria-label={t.navAria}>
-          {config.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={normalizePath(item.href) === current ? "page" : undefined}
-              className={item.href === "/" ? "nav-home" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const sub = itemsFor(item.label);
+            if (sub.length === 0) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={ariaFor(item.href)}
+                  className={item.href === "/" ? "nav-home" : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+            const open = openMenu === item.label;
+            return (
+              <div key={item.href} className={`nav-item${open ? " open" : ""}`}>
+                <button
+                  type="button"
+                  className="nav-drop"
+                  aria-expanded={open}
+                  aria-haspopup="true"
+                  onClick={() => setOpenMenu(open ? null : item.label)}
+                >
+                  {item.label}
+                  {caret}
+                </button>
+                <div className="nav-menu">
+                  {sub.map((link) => (
+                    <a key={link.href} href={link.href} aria-current={ariaFor(link.href)}>
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </nav>
         <div className="header-end">
           <AccountArea />
@@ -89,17 +139,34 @@ export function SiteHeader({
       {menuOpen ? (
         <div className="mobile-menu" id="site-menu">
           <nav aria-label={t.navAria}>
-            {config.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                aria-current={normalizePath(item.href) === current ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.flatMap((item) => {
+              const main = (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={ariaFor(item.href)}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              );
+              const kids = itemsFor(item.label).map((link) => (
+                <a
+                  key={link.href}
+                  className="menu-sub"
+                  href={link.href}
+                  aria-current={ariaFor(link.href)}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              ));
+              return [main, ...kids];
+            })}
           </nav>
+          <div className="account-list">
+            <AccountArea layout="list" />
+          </div>
         </div>
       ) : null}
     </header>
@@ -108,7 +175,17 @@ export function SiteHeader({
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   const t = uiStringsFor(config.language);
-  const groups = (config.footerGroups ?? []) as FooterGroup[];
+  const groups: {
+    title?: string;
+    name?: string;
+    links?: { label: string; href: string }[];
+    items?: { label: string; href: string }[];
+  }[] = (config.footerGroups ?? []) as {
+    title?: string;
+    name?: string;
+    links?: { label: string; href: string }[];
+    items?: { label: string; href: string }[];
+  }[];
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -130,7 +207,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             );
           })}
         </div>
-        <p className="footer-contact">
+        <p className="footer-mail">
           {t.contactEmailLabel}:{" "}
           <a href={`mailto:${t.contactEmailValue}`}>{t.contactEmailValue}</a>
         </p>
