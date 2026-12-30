@@ -177,6 +177,19 @@ export function PricingPage({
           ) : null}
         </section>
 
+        <p className="section-body">
+          Already a subscriber? You can manage or cancel your plan from your
+          account at any time:{" "}
+          <a
+            href="/api/pay/portal"
+            data-shipsite-billing-portal="true"
+            rel="nofollow"
+          >
+            Manage or cancel your subscription
+          </a>
+          . The plan keeps working until the end of the period you paid for.
+        </p>
+
         {compare?.table ? (
           <section id="comparison" aria-labelledby="comparison-h">
             <h2 id="comparison-h">{compare.title}</h2>
