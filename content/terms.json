@@ -1,69 +1,40 @@
 {
-  "title": "Terms of Service – Remove AI Label",
-  "description": "The rules for using Remove AI Label: what the tool does and does not promise, how plans renew, and what you are responsible for.",
-  "h1": "Terms of Service",
-  "heroText": "These terms govern your use of Remove AI Label, the plans sold on its [Pricing page](/pricing/) and the account that comes with them. By using the site you accept them.",
+  "title": "Terms of Service — Remove AI Label",
+  "description": "The terms for using Remove AI Label: acceptable use, subscriptions and billing, refunds, and liability limits.",
+  "h1": "Terms of service",
+  "heroText": "The essentials in plain words: use the tool on files you have the rights to, and paid plans renew until you cancel.",
   "ctas": [
     {
-      "label": "Compare the plans",
+      "label": "See the plans",
       "href": "/pricing/",
-      "primary": true
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-the-service-does",
-      "title": "What the service does and does not promise",
-      "body": "The tool rewrites the metadata of the files you choose, removing the entries that carry AI info, such as Content Credentials and the XMP and IPTC fields a generator wrote. It returns a cleaned copy and leaves your original untouched.",
-      "items": [
-        {
-          "title": "No promise about labels",
-          "body": "Social platforms also run their own classifiers on what a picture looks like. A cleaned file can still be labelled, and we do not guarantee any reach, view count or label outcome."
-        },
-        {
-          "title": "Your disclosure duty",
-          "body": "Some platforms and laws require you to say when content is AI-generated. That duty stays with you; the tool does not make that decision for you."
-        },
-        {
-          "title": "Your files",
-          "body": "You keep all rights to what you process and are responsible for having the right to change it."
-        }
-      ]
+      "id": "use",
+      "title": "Using the service",
+      "body": "You may use the remover on photos and videos you own or have the rights to process. The service is provided as is: it removes metadata as described and re-scans the result, but we cannot guarantee that every platform will stop labeling your content, since some platforms label from their own detection of the content."
     },
     {
-      "id": "acceptable-use",
-      "title": "What you may use it for",
-      "body": "Use the tool on files you made yourself or have permission to edit. The following is not allowed.",
-      "items": [
-        {
-          "title": "Others' work",
-          "body": "Stripping provenance from files you do not own or lack permission to modify."
-        },
-        {
-          "title": "Deception",
-          "body": "Passing off altered material to defraud, impersonate or mislead people about real events."
-        },
-        {
-          "title": "Abuse",
-          "body": "Reselling access, sharing one account with many people, or attempting to break the tool or its billing."
-        }
-      ]
+      "id": "billing",
+      "title": "Plans and billing",
+      "body": "Paid plans renew automatically at the price shown on the [pricing page](/pricing/) until you cancel. Cancelling stops the next renewal, and your plan runs to the end of the paid period. Payments are processed by Stripe."
     },
     {
-      "id": "accounts-and-billing",
-      "title": "Accounts and billing",
-      "body": "Plans renew automatically at the end of each period until you cancel, which you can do at any time from your account (the “Manage or cancel your subscription” link on the [pricing page](/pricing/)). Prices, allowances and batch limits are listed only on the [pricing page](/pricing/). Refunds are handled as described on the [Refund Policy page](/refund/).",
-      "items": [
-        {
-          "title": "Ending your account",
-          "body": "We may suspend an account that breaks these terms, with notice where practical and a refund of any unused paid period."
-        }
-      ]
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "Refund cases are described on the [refunds and cancellations page](/refund/)."
     },
     {
       "id": "liability",
-      "title": "Liability and independence",
-      "body": "The site is provided as is, without a warranty of uninterrupted availability, and our liability is limited to what you paid us in the previous twelve months. Remove AI Label is an independent site run by its owner and is not affiliated with, sponsored or endorsed by any social platform, device maker or AI tool it may name."
+      "title": "Liability",
+      "body": "Remove AI Label is not liable for indirect losses or for how a platform treats your content after cleaning. Nothing here limits liability where the law does not allow it."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "We may update these terms and will post the current version on this page. Questions go through the [contact page](/contact/)."
     }
   ],
   "schema": {
@@ -71,9 +42,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Terms of Service – Remove AI Label",
-        "url": "https://site.example/terms/",
-        "description": "The rules for using Remove AI Label: what the tool does and does not promise, how plans renew, and what you are responsible for."
+        "name": "Terms of Service — Remove AI Label"
       },
       {
         "@type": "BreadcrumbList",
@@ -82,13 +51,13 @@
             "@type": "ListItem",
             "position": 1,
             "name": "Remove AI Label",
-            "item": "https://site.example/"
+            "item": "https://remove-ai-label.space/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Terms",
-            "item": "https://site.example/terms/"
+            "item": "https://remove-ai-label.space/terms/"
           }
         ]
       }

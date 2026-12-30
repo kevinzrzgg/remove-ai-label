@@ -1,0 +1,211 @@
+{
+  "title": "C2PA Metadata Remover — Strip Content Credentials Free",
+  "description": "Remove C2PA, IPTC, XMP and EXIF metadata from photos and videos without changing a pixel. Free browser tool, nothing uploaded, with a removed-and-remaining report.",
+  "h1": "C2PA metadata remover",
+  "heroText": "C2PA metadata is the embedded record — Content Credentials — that makes platforms show an \"AI info\" label on your photo or video. This page explains what that record is, where it hides in your file, and how Remove AI Label strips it in your browser without touching the image itself.",
+  "ctas": [
+    {
+      "label": "Remove C2PA metadata now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-c2pa",
+      "title": "What C2PA is",
+      "body": "C2PA stands for the Coalition for Content Provenance and Authenticity. Its technical standard certifies the source and history of media content, so a viewer can see where an image came from and whether it was edited or AI-generated. Adobe, Google, Microsoft, OpenAI and others back the effort, and tools such as Photoshop, Firefly and Gemini write C2PA records into the files they export.",
+      "items": [
+        {
+          "title": "Content Credentials",
+          "body": "The embedded C2PA record for a file. When present, Meta, YouTube, TikTok and Google read it and show an AI info label beside the post, whatever the pixels look like."
+        },
+        {
+          "title": "Digital Source Type",
+          "body": "A field in the record that states how the media was made — a camera capture, a trained algorithmic model, a composite. This single field is what marks a file as machine-generated."
+        },
+        {
+          "title": "IPTC fields",
+          "body": "The IPTC photo metadata standard carries descriptive and rights fields such as creator, caption and copyright. Some AI tools also write AI-related IPTC fields, which can add to the label trigger."
+        }
+      ],
+      "table": {
+        "caption": "Where a C2PA record travels with your file",
+        "columns": [
+          "File type",
+          "Where the record lives"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "JPG, PNG, WebP",
+              "C2PA and XMP blocks stored inside the image container"
+            ],
+            "status": "working",
+            "recordKey": "c2pa-photo-embed",
+            "evidenceRefs": [
+              "ev_046"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/index.html"
+          },
+          {
+            "cells": [
+              "HEIC",
+              "C2PA and XMP blocks inside the HEIC container, same as other photos"
+            ],
+            "status": "working",
+            "recordKey": "c2pa-heic-embed",
+            "evidenceRefs": [
+              "ev_046"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/index.html"
+          },
+          {
+            "cells": [
+              "MP4, MOV",
+              "C2PA and XMP metadata in the container, next to the video track"
+            ],
+            "status": "working",
+            "recordKey": "c2pa-video-embed",
+            "evidenceRefs": [
+              "ev_046"
+            ],
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/index.html"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "where-it-lives",
+      "title": "Where the metadata hides",
+      "body": "The record is not a sticker on the picture — it is a data block written into the file itself. Editing the pixels does not touch it, and re-saving from an editor often keeps the XMP portion, which is why a photo you barely touched still gets labelled.",
+      "items": [
+        {
+          "title": "Signed C2PA blocks",
+          "body": "A cryptographic manifest that lists each editing action and its tool. Many readers treat its presence alone as a signal, even when the actions listed are ordinary adjustments."
+        },
+        {
+          "title": "XMP sidecars and fields",
+          "body": "Extensible metadata written by editors and AI apps alike. Facebook and Instagram both read XMP when deciding whether to show AI info."
+        },
+        {
+          "title": "EXIF and IPTC baggage",
+          "body": "Camera and rights fields that ride along. They do not always trigger the label by themselves, but they strip out with the rest and leak device details."
+        }
+      ]
+    },
+    {
+      "id": "how-to-remove",
+      "title": "How to remove it",
+      "body": "Remove AI Label strips the C2PA, IPTC, XMP and EXIF metadata from each file you drop, leaves the pixels untouched, then re-scans the output and shows you a removed-and-remaining report before you download. It runs entirely in your browser, so nothing is uploaded anywhere.",
+      "steps": [
+        {
+          "title": "Drop the file",
+          "body": "Add a JPG, PNG, WebP or HEIC photo, or an MP4 or MOV video. Several files at once is fine."
+        },
+        {
+          "title": "The labels come off",
+          "body": "The tool removes the metadata that triggers AI labels. On video it works in the container, so no frame is re-encoded and quality stays exactly as it was."
+        },
+        {
+          "title": "Read the report",
+          "body": "A re-scan shows what was removed and what, if anything, remained. You see the result before you download."
+        },
+        {
+          "title": "Download and post",
+          "body": "Save the cleaned file — same pixels, same sound, no AI label trigger — and upload it where you meant to."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions about C2PA removal",
+      "body": "Short answers to what people ask before and after removing Content Credentials."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does removing C2PA metadata change the image?",
+      "answer": "No. The tool edits only the metadata blocks in the container. Every pixel of a photo and every frame of an MP4 or MOV stays byte-identical, and video is never re-encoded."
+    },
+    {
+      "question": "Will the AI info label disappear from an existing post?",
+      "answer": "No. A label already shown on a post was decided when the platform processed the file, so removing metadata now does not change the old post. Replace the file by uploading the cleaned version and sharing it again."
+    },
+    {
+      "question": "Is this legal to use?",
+      "answer": "You are editing files you own. Platforms ask AI-generated content to be disclosed in some contexts, and the C2PA standard exists to carry that disclosure — [C2PA's own specifications](https://c2pa.org/specifications/specifications/2.1/index.html) describe it as provenance information. Removing embedded metadata from your own files is a normal editing action; honest disclosure where a platform or law requires it stays your call."
+    },
+    {
+      "question": "What metadata comes off besides C2PA?",
+      "answer": "The same pass strips XMP, IPTC and EXIF fields. The [IPTC photo metadata standard](https://iptc.org/standards/photo-metadata/) carries descriptive and rights fields, and EXIF carries camera details, so cleaning them also removes location and device information."
+    },
+    {
+      "question": "Does the tool work on HEIC files?",
+      "answer": "Yes. HEIC photos, the iPhone's default photo format, are handled like other photos: the C2PA and XMP blocks inside the container are removed and the file comes back playable."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "C2PA metadata remover — how Content Credentials work and how to remove them",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove AI Label",
+          "url": "https://remove-ai-label.space/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does removing C2PA metadata change the image?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool edits only the metadata blocks in the container. Every pixel of a photo and every frame of an MP4 or MOV stays byte-identical, and video is never re-encoded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the AI info label disappear from an existing post?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A label already shown on a post was decided when the platform processed the file, so removing metadata now does not change the old post. Replace the file by uploading the cleaned version and sharing it again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this legal to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You are editing files you own. Removing embedded metadata from your own files is a normal editing action; honest disclosure where a platform or law requires it stays your call."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What metadata comes off besides C2PA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The same pass strips XMP, IPTC and EXIF fields, which also removes location and device information."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool work on HEIC files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. HEIC photos are handled like other photos: the C2PA and XMP blocks inside the container are removed and the file comes back playable."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

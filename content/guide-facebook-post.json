@@ -1,0 +1,136 @@
+{
+  "title": "Remove the AI Label from a Facebook Post — Step by Step",
+  "description": "Facebook shows an AI info label when the file you upload carries C2PA or XMP metadata, or when its own detection flags the post. Clean the file in your browser, then re-upload.",
+  "h1": "Remove the AI label from a Facebook post",
+  "heroText": "Facebook shows \"AI info\" on a photo or video for two reasons: the file itself carried AI metadata when you uploaded it, or Facebook's own systems decided the content looks AI-generated. You can only change the first one. This guide shows how to find which case you are in, clean the file, and get the post back up without the label.",
+  "ctas": [
+    {
+      "label": "Clean the file now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-the-label-shows",
+      "title": "Why the label shows",
+      "body": "Meta started attaching AI info labels in 2024 as AI-generated images spread across Facebook and Instagram. The label reads the file as much as the picture: content written by Photoshop, Firefly and similar tools carries a C2PA record with a Digital Source Type field that names AI generation, and Facebook reads those blocks alongside its own detection.",
+      "items": [
+        {
+          "title": "The file carried it in",
+          "body": "C2PA and XMP metadata embedded in your JPG, PNG, WebP, HEIC, MP4 or MOV. This is the case you can fix, because the trigger lives in the file you hold."
+        },
+        {
+          "title": "Facebook flagged it itself",
+          "body": "Facebook's detection can label content even when the file is clean. Removing metadata does not help there, and no honest tool claims otherwise."
+        },
+        {
+          "title": "The post was labelled before cleaning",
+          "body": "A label on an existing post was decided when Facebook processed the upload. It does not refresh after you clean the file — the post needs replacing."
+        }
+      ]
+    },
+    {
+      "id": "how-to-remove",
+      "title": "How to clean the file",
+      "body": "Work on the original file, not the copy Facebook holds — Facebook compresses uploads, so you want the cleaned version to be the one it sees first.",
+      "steps": [
+        {
+          "title": "Save the original",
+          "body": "Take the photo or video as it was before the upload — from your phone, camera or editor. A version re-downloaded from Facebook has already been processed."
+        },
+        {
+          "title": "Strip the metadata",
+          "body": "Run it through [the free tool on the home page](/) in your browser. It removes the C2PA, IPTC, XMP and EXIF metadata that triggers AI labels and leaves the pixels untouched, then re-scans and gives you a removed-and-remaining report."
+        },
+        {
+          "title": "Check the report",
+          "body": "If anything remained, the report says what. In the usual case the AI-triggering blocks come off completely, including on HEIC photos and MP4 or MOV video."
+        },
+        {
+          "title": "Re-upload to Facebook",
+          "body": "Delete the labelled post and share the cleaned file. Upload straight from your device; do not route it through an app that writes its own AI metadata back in."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What to expect after re-uploading",
+      "body": "When the label came from the file's metadata, the cleaned upload posts without AI info. When Facebook's own detection flagged it, the label can still appear, because that judgment is Facebook's and no file edit changes it. If that happens to a real photo of yours, Facebook's help center handles appeals on its side."
+    },
+    {
+      "id": "faq",
+      "title": "Facebook label questions",
+      "body": "The follow-up questions this guide's steps raise."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why did my unedited photo get the label?",
+      "answer": "Most labelled photos were edited or generated with a tool that wrote C2PA or XMP metadata into the file — even one small AI touch-up marks the whole image. Facebook reads that metadata at upload, so the fix is to clean the file before posting it."
+    },
+    {
+      "question": "Do I need to delete the labelled post first?",
+      "answer": "Yes for the clean result. The label on an existing post was decided when Facebook processed the file, and it does not update afterwards. Delete the post and share the cleaned file so Facebook's first look at it is the metadata-free version."
+    },
+    {
+      "question": "Does the tool re-encode my video?",
+      "answer": "No. For MP4 and MOV files the metadata is removed in the container without re-encoding any frame, so quality and length are exactly what they were. The re-scan report confirms what was removed before you download."
+    },
+    {
+      "question": "What if the label stays after re-uploading?",
+      "answer": "Then Facebook's own detection flagged the content, not the file's metadata. Cleaning a real photo will not change that; you can appeal through Facebook's help center. A clean file removes the trigger you control, which is the part any tool can fix."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Remove the AI label from a Facebook post — step by step",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove AI Label",
+          "url": "https://remove-ai-label.space/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did my unedited photo get the label?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most labelled photos were edited or generated with a tool that wrote C2PA or XMP metadata into the file. Facebook reads that metadata at upload, so the fix is to clean the file before posting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to delete the labelled post first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for the clean result. Delete the post and share the cleaned file so Facebook's first look at it is the metadata-free version."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool re-encode my video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. For MP4 and MOV files the metadata is removed in the container without re-encoding any frame, so quality and length are unchanged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the label stays after re-uploading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Then Facebook's own detection flagged the content. You can appeal through Facebook's help center; a clean file removes the trigger you control."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

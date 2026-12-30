@@ -1,0 +1,175 @@
+{
+  "title": "Remove AI Label from Video — MP4, MOV, Free | Remove AI Label",
+  "description": "Strip the C2PA and XMP metadata that triggers AI labels from MP4 and MOV videos without re-encoding. Free to run, no upload, with a removed-and-remaining report.",
+  "h1": "Remove the AI label from video",
+  "heroText": "Drop in an MP4 or MOV and Remove AI Label strips the metadata that triggers AI labels — C2PA Content Credentials and XMP — without re-encoding a single frame. You get the cleaned video plus a report of exactly what was removed and what remained. Nothing is uploaded, and the picture and sound are untouched.",
+  "ctas": [
+    {
+      "label": "Remove the AI label now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "video-formats",
+      "title": "Video formats it cleans",
+      "body": "The tool works on the two formats phones and editors actually save: MP4 and MOV. It cleans the container, where labeling metadata lives, and leaves the video and audio streams exactly as they were.",
+      "items": [
+        {
+          "title": "MP4",
+          "body": "The most common container, used by phones, screen recorders and most editors. C2PA and XMP metadata in the container is stripped and the streams are not touched."
+        },
+        {
+          "title": "MOV",
+          "body": "Apple's container, common for iPhone recordings and Final Cut exports. The same container cleanup applies, with no re-encode."
+        },
+        {
+          "title": "Photos",
+          "body": "Cleaning JPG, PNG or WebP images instead? The same remover handles photos on the [home page](/)."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "Three steps",
+      "body": "One video in, one cleaned video out. The report in between is what makes the result checkable.",
+      "steps": [
+        {
+          "title": "Drop your video",
+          "body": "Add one or several MP4 or MOV files. Nothing is uploaded; the work happens on your device."
+        },
+        {
+          "title": "Strip and re-scan",
+          "body": "The tool removes the C2PA and XMP metadata that triggers AI labels, then re-scans the output to confirm the container is clean."
+        },
+        {
+          "title": "Download with the report",
+          "body": "You get the cleaned file plus a removed-and-remaining report, so you know exactly what changed before you post it."
+        }
+      ]
+    },
+    {
+      "id": "why-labeled",
+      "title": "Why platforms label your video",
+      "body": "Many AI editing tools write C2PA Content Credentials into the file, and platforms read that metadata to show an AI info label. Some platforms go further and label content their own detection flags as AI-generated. [Pinterest](https://help.pinterest.com/en/article/gen-ai-labels), for example, applies Gen AI labels and lets creators edit them, and the [C2PA specification](https://c2pa.org/) defines the Content Credentials carried in the file. To read what Content Credentials are in detail, see our [C2PA metadata remover](/c2pa-metadata-remover/) page."
+    },
+    {
+      "id": "limits",
+      "title": "What metadata removal can and cannot do",
+      "body": "The tool is honest about its reach: it changes the file, not the platform's judgment.",
+      "items": [
+        {
+          "title": "Removed for good",
+          "body": "C2PA Content Credentials and XMP in the container are stripped, and the re-scan confirms it. On files labeled through metadata, the trigger is gone."
+        },
+        {
+          "title": "Platform detection is outside the file",
+          "body": "A platform that labels video by analyzing pixels can still apply its AI info label after cleaning. Removing metadata cannot change what its models conclude from the picture."
+        },
+        {
+          "title": "Pixels stay untouched",
+          "body": "No re-encoding means no quality loss, and no way to alter the video content itself."
+        }
+      ]
+    },
+    {
+      "id": "instagram",
+      "title": "Posting to Instagram or Facebook?",
+      "body": "Instagram and Facebook read the same metadata and add their own detection on top. We cover what shows there and how to fix it in the [Instagram guide](/remove-ai-label-from-instagram/)."
+    },
+    {
+      "id": "start",
+      "title": "Clean a video now",
+      "body": "The tool above is ready for your MP4 or MOV."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will cleaning change my video's quality?",
+      "answer": "No. Labeling metadata lives in the container, not in the picture or sound, so nothing is re-encoded. The frames you put in are the frames you get back, and the report confirms exactly what was removed."
+    },
+    {
+      "question": "Will Instagram still show the AI info label?",
+      "answer": "If the label came from metadata, removing it removes the trigger. If Instagram applied the label through its own detection of the content, it can label it again regardless of the file's metadata."
+    },
+    {
+      "question": "Is it free to use?",
+      "answer": "Yes, the tool on this page runs free and nothing is uploaded. If you clean videos regularly, the [paid plans](/pricing/) raise the file-size and monthly limits."
+    },
+    {
+      "question": "What is the difference between C2PA, XMP and EXIF?",
+      "answer": "C2PA Content Credentials record how content was made and edited. XMP is the metadata format that carries them inside files. EXIF holds camera details such as device and location, mostly in photos. The remover strips the labeling triggers from the containers it supports."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Remove AI Label",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will cleaning change my video's quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Labeling metadata lives in the container, not in the picture or sound, so nothing is re-encoded. The frames you put in are the frames you get back, and the report confirms exactly what was removed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will Instagram still show the AI info label?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the label came from metadata, removing it removes the trigger. If Instagram applied the label through its own detection of the content, it can label it again regardless of the file's metadata."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the tool on this page runs free and nothing is uploaded. If you clean videos regularly, the paid plans raise the file-size and monthly limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between C2PA, XMP and EXIF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "C2PA Content Credentials record how content was made and edited. XMP is the metadata format that carries them inside files. EXIF holds camera details such as device and location, mostly in photos. The remover strips the labeling triggers from the containers it supports."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Remove AI Label",
+            "item": "https://remove-ai-label.space/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Remove the AI label from video",
+            "item": "https://remove-ai-label.space/remove-ai-label-from-video/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,12 +1,12 @@
 {
-  "title": "Contact Remove AI Label",
-  "description": "Write to Remove AI Label about a wrong result, a missing feature, a plan or billing question, or a privacy request. Say what you cleaned and what you expected.",
+  "title": "Contact — Remove AI Label",
+  "description": "Write to Remove AI Label about a result that looks wrong, a billing question, a privacy request or a missing feature.",
   "h1": "Contact Remove AI Label",
-  "heroText": "Use the form on this page to reach the person who runs [Remove AI Label](/). Nothing is sent anywhere else, and the person who runs the site is the only one who reads it.",
+  "heroText": "Use the message form on this page. Tell us what you were doing and what you expected, and we will answer by email.",
   "ctas": [
     {
-      "label": "Back to the tool",
-      "href": "/",
+      "label": "See the plans",
+      "href": "/pricing/",
       "primary": false
     }
   ],
@@ -14,46 +14,56 @@
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Most messages fall into one of these groups. The more you include, the faster it can be acted on.",
+      "body": "Most messages fall into one of these. Whatever it is, the more detail you give, the faster we can act.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Send the file type and size, the browser you used, which fields the report said were removed, and what you expected instead. Do not send the photo or video itself unless it is asked for."
+          "body": "Say the file type, which label or metadata stayed, and the result you expected. A removed-and-remaining report helps us reproduce it."
+        },
+        {
+          "title": "Billing or a paid plan",
+          "body": "Include the receipt from your payment confirmation so we can find the charge."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Ask us to delete your account or data. We handle these first."
         },
         {
           "title": "A missing feature",
-          "body": "Name the file type, platform or step you were stuck on — for example a label that still shows in one app after the report said the fields were cleared."
-        },
-        {
-          "title": "A plan or billing question",
-          "body": "Include the email you signed in with and, for a charge, the date and amount. What each plan includes is on the [pricing page](/pricing/)."
-        },
-        {
-          "title": "A privacy request",
-          "body": "Ask for your account or email to be deleted, or for a list of what is stored about you. How files and data are handled is in the [privacy policy](/privacy/)."
+          "body": "Tell us the job you could not finish. Requests shape what we build next."
         }
       ]
     },
     {
-      "id": "what-we-cannot-do",
-      "title": "What cannot be helped with",
-      "body": "Two things are outside what a message here can change, however it is written.",
-      "items": [
-        {
-          "title": "Labels on posts already published",
-          "body": "Cleaning works on files before you upload them. An AI info label already showing on a live post can only be changed by the platform that showed it."
-        },
-        {
-          "title": "Watermarks inside a picture",
-          "body": "SynthID and visible overlays are part of the pixels, not the metadata, and are not removed by this tool or by any request here."
-        }
-      ]
+      "id": "reach-us",
+      "title": "How to reach us",
+      "body": "Write through the message form on this page — it reaches the site's owner directly. We cannot help with disputes about another company's labeling decision; for how your data is handled, see the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Remove AI Label",
-    "url": "https://site.example/contact/"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact — Remove AI Label"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Remove AI Label",
+            "item": "https://remove-ai-label.space/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://remove-ai-label.space/contact/"
+          }
+        ]
+      }
+    ]
   }
 }

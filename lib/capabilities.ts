@@ -6,68 +6,67 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
     "title": "Contact message",
-    "summary": "Trims and sends the contact form's message to the site owner.",
+    "summary": "Composes the visitor's message and hands it to the site's contact handler.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
         "trim",
         "collapse-whitespace"
-      ],
-      "sourceInput": "message"
+      ]
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message is sent to the site owner and stored as an account record only if you are signed in.",
+    "privacyNote": "The message goes to the site owner's inbox; nothing else is stored.",
     "inputs": [
       {
         "id": "name",
         "kind": "text",
-        "label": "Your name",
-        "required": true
+        "label": "Your name"
       },
       {
         "id": "email",
         "kind": "text",
-        "label": "Email",
+        "label": "Your email",
         "required": true
       },
       {
         "id": "message",
         "kind": "text",
-        "label": "Message",
+        "label": "Your message",
         "required": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Status line"
+        "label": "Sent confirmation"
       }
     ],
     "states": {
-      "idle": "Form empty, Send enabled once the required fields have values.",
-      "working": "Send reads 'Sending…' and is disabled.",
-      "success": "Status line: 'Your message was sent.'",
-      "error": "The empty field is highlighted with a message beside it.",
-      "empty": "Nothing sent yet."
+      "idle": "Form fields empty, send button not ready",
+      "working": "Sending… on the button",
+      "success": "Line under the form: 'Message sent — we reply within two working days.'",
+      "error": "Field highlighted with its message next to it",
+      "empty": "Same as idle"
     },
     "validation": [
       {
-        "id": "email",
-        "rule": "required email",
-        "message": "Enter an email address so we can reply."
+        "id": "email-format",
+        "rule": "email must contain @",
+        "message": "Enter a valid email address"
       },
       {
-        "id": "message",
-        "rule": "required",
-        "message": "Write a few words about what happened."
+        "id": "message-length",
+        "rule": "message at least 10 characters",
+        "message": "Tell us a little more"
       }
     ],
     "limits": {
-      "notes": "The message goes only to the person who runs the site."
+      "maxInputBytes": 20000,
+      "notes": "One message per submit"
     },
     "telemetry": [
-      "contact-sent"
+      "contact-message-run"
     ]
   }
 ];

@@ -1,0 +1,225 @@
+{
+  "title": "Remove AI Label from Instagram: Why It Shows & How to Fix",
+  "description": "Instagram adds an AI info label when a post's metadata says the image was made with AI. Strip that metadata off your photo before posting, free, in your browser.",
+  "h1": "Remove AI label from Instagram posts",
+  "heroText": "Instagram reads the metadata attached to a photo — not the picture itself — to decide whether the post shows a \"Made with AI\" label. If your export carries that data, the label follows the post no matter how you word the caption. This guide explains why the label appears and how to clean the file first: drop the photo into the free tool on the [Remove AI Label](/) homepage, re-scan the copy it hands back, and post that one.",
+  "ctas": [
+    {
+      "label": "Clean my photo now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Do the same for a video",
+      "href": "/remove-ai-label-from-video/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-labeled",
+      "title": "Why Instagram labels your post",
+      "body": "Instagram is not judging whether your picture looks artificial. Its AI info label rides on signals written into the file itself, and one of the strongest is metadata that says which tools touched the image along the way.",
+      "items": [
+        {
+          "title": "Signed provenance inside the file",
+          "body": "Modern editing and generative apps can embed a signed manifest in a JUMBF box inside the image, a standard known as Content Credentials. When a platform reads it, the file declares exactly how it was made."
+        },
+        {
+          "title": "Editing history in EXIF and XMP",
+          "body": "Software writes fields such as EXIF Software tags and XMP digital-source-type entries that name the app or model that produced or edited the picture. An export straight out of an AI image tool carries these."
+        },
+        {
+          "title": "A caption that invites the label",
+          "body": "Tagging a post with phrases like \"Made with AI\" or an AI tag in the caption puts the label on by declaration — no metadata needed."
+        },
+        {
+          "title": "What the platforms say themselves",
+          "body": "Pinterest documents the same mechanism for its own Gen AI label: \"When our system detects via the metadata on a Pin that it's been generated or modified using AI, we add a Gen AI label to it.\""
+        }
+      ],
+      "table": {
+        "caption": "What Instagram-style AI labels read",
+        "columns": [
+          "Signal",
+          "What it tells the platform",
+          "Who writes it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "C2PA manifest (JUMBF)",
+              "A signed record of how the file was made",
+              "Generative and some editing tools"
+            ],
+            "status": "working",
+            "sourceUrl": "https://help.pinterest.com/en/article/gen-ai-labels"
+          },
+          {
+            "cells": [
+              "XMP digital-source-type",
+              "A short code saying the image was AI-generated or AI-edited",
+              "AI image tools and editors that follow the IPTC standard"
+            ],
+            "status": "working",
+            "sourceUrl": "https://help.pinterest.com/en/article/gen-ai-labels"
+          },
+          {
+            "cells": [
+              "EXIF software fields",
+              "The name of the app that saved the file",
+              "Camera phones and editing apps"
+            ],
+            "status": "working",
+            "sourceUrl": "https://help.pinterest.com/en/article/gen-ai-labels"
+          },
+          {
+            "cells": [
+              "Caption or tag declaration",
+              "You told the platform yourself",
+              "The poster"
+            ],
+            "status": "working",
+            "sourceUrl": "https://help.pinterest.com/en/article/gen-ai-labels"
+          }
+        ]
+      }
+    },
+    {
+      "id": "steps",
+      "title": "Clean the file before you post",
+      "body": "The fix happens on the file, before it ever reaches Instagram. It takes about a minute for a photo.",
+      "steps": [
+        {
+          "title": "Export the picture you plan to post",
+          "body": "Keep the file exactly as your app saved it. Re-saving through another editor can add new metadata, so go straight from your final export to the tool."
+        },
+        {
+          "title": "Drop the photo into the tool",
+          "body": "On the homepage, drop in your JPG, PNG or WebP photo. The tool runs in your browser: the file never leaves your device, no sign-up is in the way, and it strips the C2PA, XMP, IPTC and EXIF metadata that triggers labels without touching a single pixel."
+        },
+        {
+          "title": "Read the removed-and-remaining report",
+          "body": "You get the cleaned file together with a report of what was removed and what is still in the file. If the report shows a metadata block the tool could not strip, you know before posting rather than after."
+        },
+        {
+          "title": "Post the cleaned copy to Instagram",
+          "body": "Upload the cleaned file, write your caption as usual, and skip any AI tag. The metadata signals the label reads are gone from this copy."
+        }
+      ],
+      "image": {
+        "src": "/images/phone-photo-hands.jpg",
+        "alt": "A person preparing a photo on a phone before posting",
+        "credit": "alleksana via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/man-inside-a-vehicle-taking-photos-3922937/"
+      }
+    },
+    {
+      "id": "after-posting",
+      "title": "Already posted and labeled?",
+      "body": "There is no setting inside Instagram that switches an AI info label off once the post carries one, and editing the caption does not re-run the platform's check on the file.",
+      "items": [
+        {
+          "title": "Repost the cleaned file",
+          "body": "Delete the labeled post, clean the file with the tool, and publish the cleaned copy as a new post. The old post's label is tied to the old file, so it does not transfer."
+        },
+        {
+          "title": "Check the report before you rely on it",
+          "body": "The tool re-scans the output and tells you if anything remained. A file that still carries provenance data can be labeled again, so read the report instead of assuming."
+        },
+        {
+          "title": "Keep an eye on copies you did not make",
+          "body": "Screenshots and re-uploads other people make can carry a platform's own processing, and you control none of that. Cleaning matters for the file you post yourself."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Short answers to what visitors ask most about the Instagram AI label and this fix."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why did Instagram put an AI label on my photo?",
+      "answer": "Instagram reads signals inside the file, not just the image. The strongest are metadata fields such as a C2PA manifest or XMP entries that say the picture was generated or edited with AI, plus an AI tag in the caption itself. If your export carries any of those, the \"Made with AI\" label appears on the post."
+    },
+    {
+      "question": "Can I remove the label from a post that is already up?",
+      "answer": "No. Instagram offers no toggle to take an AI info label off an existing post. The practical fix is to clean the file, delete the labeled post, and publish the cleaned copy as a new post."
+    },
+    {
+      "question": "Will the label come back when I repost the cleaned file?",
+      "answer": "The metadata the label reads is gone from the cleaned copy, so those signals cannot trigger it again. Be aware that platforms can also label unmistakably AI-generated images through other detection, so cleaning removes the metadata trigger, not every possible path to a label."
+    },
+    {
+      "question": "Does this work for Instagram videos too?",
+      "answer": "Yes. The same tool handles MP4 and MOV files and strips the container metadata that triggers labels, without re-encoding a single frame. See the guide on removing the AI label from video for the video-specific steps."
+    },
+    {
+      "question": "Does cleaning the metadata change image quality?",
+      "answer": "No. Only the metadata blocks are removed; the pixels are left exactly as they were, so your photo posts at the same quality it had before."
+    },
+    {
+      "question": "Where do my files go when I use the tool?",
+      "answer": "Nowhere. The tool runs in your browser, the photo is processed on your own device, and nothing is uploaded to a server, so there is no copy of your file left behind."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Remove AI label from Instagram posts",
+        "description": "Why Instagram shows a Made with AI label and how to strip the metadata that triggers it before posting.",
+        "author": {
+          "@type": "Organization",
+          "name": "Remove AI Label"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove AI Label",
+          "url": "https://remove-ai-label.space/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Remove AI Label",
+            "item": "https://remove-ai-label.space/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Remove AI label from Instagram posts",
+            "item": "https://remove-ai-label.space/remove-ai-label-from-instagram/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did Instagram put an AI label on my photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instagram reads signals inside the file, not just the image, such as a C2PA manifest or XMP entries that say the picture was generated or edited with AI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I remove the label from a post that is already up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The practical fix is to clean the file, delete the labeled post, and publish the cleaned copy as a new post."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
