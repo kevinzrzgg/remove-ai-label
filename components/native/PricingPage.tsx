@@ -112,12 +112,13 @@ export function PricingPage({
                 )}
               </div>
               <div className="plan-body">{pro ? mdInline(pro.body) : null}</div>
-              {/* Both periods are always in the HTML; the toggle only chooses which price is read out. */}
+              {/* Only the selected period's price and action show; the other
+                  offer stays wired but hidden until the toggle selects it. */}
               <div className="plan-cta">
-                <a className="btn pri" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta="true" rel="nofollow">
+                <a hidden={yearly} className="btn pri" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta={yearly ? undefined : "true"} rel="nofollow">
                   {t.planProCta}
                 </a>
-                <a className="link" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual" data-shipsite-cta="true" rel="nofollow">
+                <a hidden={!yearly} className="btn pri" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual" data-shipsite-cta={yearly ? "true" : undefined} rel="nofollow">
                   {t.planProAnnualCta}
                 </a>
               </div>
@@ -149,10 +150,10 @@ export function PricingPage({
                 {studio ? mdInline(studio.body) : null}
               </div>
               <div className="plan-cta">
-                <a className="btn pri" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio" data-shipsite-cta="true" rel="nofollow">
+                <a hidden={yearly} className="btn pri" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio" data-shipsite-cta={yearly ? undefined : "true"} rel="nofollow">
                   {t.planStudioCta}
                 </a>
-                <a className="link" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual" data-shipsite-cta="true" rel="nofollow">
+                <a hidden={!yearly} className="btn pri" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual" data-shipsite-cta={yearly ? "true" : undefined} rel="nofollow">
                   {t.planStudioAnnualCta}
                 </a>
               </div>
