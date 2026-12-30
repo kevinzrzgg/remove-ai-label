@@ -8,9 +8,9 @@ import { mdInline } from "@/lib/md-inline";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
-/** Pricing. Sales are paused this launch (publicSalesAllowed false in the
- * site's config), so the page shows the plans and prices as information and
- * renders no checkout control at all; the one action is the free tool. */
+/** Pricing. Each paid plan's call to action is a Waffo checkout link
+ * (data-shipsite-checkout, data-product = the tier id); monthly and annual are
+ * both always in the HTML. */
 export function PricingPage({
   content,
   config,
@@ -44,7 +44,6 @@ export function PricingPage({
           <div className="plan-lede">
             <h2 id="plans-h">{plans?.title}</h2>
             {plans?.body ? <p className="section-body">{mdInline(plans.body)}</p> : null}
-            <p className="plan-soon">{t.planSoon}</p>
           </div>
 
           <div
@@ -113,6 +112,15 @@ export function PricingPage({
                 )}
               </div>
               <div className="plan-body">{pro ? mdInline(pro.body) : null}</div>
+              {/* Both periods are always in the HTML; the toggle only chooses which price is read out. */}
+              <div className="plan-cta">
+                <a className="btn pri" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta="true" rel="nofollow">
+                  {t.planProCta}
+                </a>
+                <a className="link" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual" data-shipsite-cta="true" rel="nofollow">
+                  {t.planProAnnualCta}
+                </a>
+              </div>
             </article>
 
             <article className="plan">
@@ -140,6 +148,14 @@ export function PricingPage({
               <div className="plan-body">
                 {studio ? mdInline(studio.body) : null}
               </div>
+              <div className="plan-cta">
+                <a className="btn pri" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio" data-shipsite-cta="true" rel="nofollow">
+                  {t.planStudioCta}
+                </a>
+                <a className="link" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual" data-shipsite-cta="true" rel="nofollow">
+                  {t.planStudioAnnualCta}
+                </a>
+              </div>
             </article>
           </div>
 
@@ -151,6 +167,11 @@ export function PricingPage({
                 <span className="price-unit">{t.planOnce}</span>
               </div>
               <div className="plan-body">{mdInline(pack.body)}</div>
+              <div className="plan-cta">
+                <a className="btn pri" href="/api/pay/checkout?plan=pack-100" data-shipsite-checkout="true" data-product="pack-100" data-shipsite-cta="true" rel="nofollow">
+                  {t.planPackCta}
+                </a>
+              </div>
             </article>
           ) : null}
         </section>

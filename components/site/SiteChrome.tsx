@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 import { SiteEvents } from "@/components/SiteEvents";
+import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -72,6 +73,7 @@ export function SiteHeader({
           ))}
         </nav>
         <div className="header-end">
+          <AccountArea />
           <button
             type="button"
             className="menu-btn"
