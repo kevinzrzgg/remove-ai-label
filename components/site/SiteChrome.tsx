@@ -35,18 +35,23 @@ export function SiteHeader({
   const pathname = usePathname();
   const current = normalizePath(currentPath ?? path ?? pathname ?? "/");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const navMore = (config.navMore ?? []) as { label: string; href: string }[];
   const logoSrc =
     typeof config.brandLogo === "string" && config.brandLogo ? config.brandLogo : "/brand/logo.svg";
 
-  // Escape closes the phone menu, so a keyboard visitor is never trapped in it.
+  // Escape closes any open menu, so a keyboard visitor is never trapped in one.
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !moreOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setMoreOpen(false);
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
+  }, [menuOpen, moreOpen]);
 
   return (
     <header className="site-header">
@@ -71,6 +76,34 @@ export function SiteHeader({
               {item.label}
             </a>
           ))}
+          {navMore.length ? (
+            <div className="nav-more">
+              <button
+                type="button"
+                className="nav-more-btn"
+                aria-expanded={moreOpen}
+                aria-haspopup="true"
+                onClick={() => setMoreOpen((open) => !open)}
+              >
+                {t.navMoreLabel}
+                <span aria-hidden="true" className="nav-caret" />
+              </button>
+              {moreOpen ? (
+                <div className="nav-more-menu">
+                  {navMore.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      aria-current={normalizePath(item.href) === current ? "page" : undefined}
+                      onClick={() => setMoreOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </nav>
         <div className="header-end">
           <AccountArea />
@@ -90,6 +123,16 @@ export function SiteHeader({
         <div className="mobile-menu" id="site-menu">
           <nav aria-label={t.navAria}>
             {config.nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={normalizePath(item.href) === current ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+            {navMore.map((item) => (
               <a
                 key={item.href}
                 href={item.href}

@@ -135,6 +135,64 @@ img {
   text-underline-offset: 6px;
   text-decoration-thickness: 2px;
 }
+.nav-more {
+  position: relative;
+}
+.nav-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 0;
+  color: var(--accent, #0f1417);
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px 2px;
+  cursor: pointer;
+}
+.nav-more-btn:hover,
+.nav-more-btn[aria-expanded="true"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.nav-caret {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+.nav-more-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 224px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #d8dee2);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgb(15 20 23 / 0.14);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+}
+.nav-more-menu a {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.nav-more-menu a:hover {
+  background: rgb(240 244 247);
+  text-decoration: none;
+}
+.nav-more-menu a:focus-visible {
+  outline: 3px solid var(--accent, #0f1417);
+  outline-offset: -1px;
+}
 .nav-links a:focus-visible,
 .brand:focus-visible,
 .site-footer a:focus-visible {

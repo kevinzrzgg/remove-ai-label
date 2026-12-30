@@ -10,7 +10,45 @@ import type { SiteConfig } from "@/lib/site-config";
 
 /** Pricing. Each paid plan's call to action is a Waffo checkout link
  * (data-shipsite-checkout, data-product = the tier id); monthly and annual are
- * both always in the HTML. */
+ * both always in the HTML. Each paid card carries its own Monthly/Yearly
+ * switch in its header; Free and the credit pack have nothing to switch. */
+function BillingToggle({
+  label,
+  monthly,
+  yearly,
+  yearlyOn,
+  onMonthly,
+  onYearly,
+}: {
+  label: string;
+  monthly: string;
+  yearly: string;
+  yearlyOn: boolean;
+  onMonthly: () => void;
+  onYearly: () => void;
+}) {
+  return (
+    <div className="plan-toggle" role="group" aria-label={label}>
+      <button
+        type="button"
+        className="toggle-btn"
+        aria-pressed={!yearlyOn}
+        onClick={onMonthly}
+      >
+        {monthly}
+      </button>
+      <button
+        type="button"
+        className="toggle-btn"
+        aria-pressed={yearlyOn}
+        onClick={onYearly}
+      >
+        {yearly}
+      </button>
+    </div>
+  );
+}
+
 export function PricingPage({
   content,
   config,
@@ -19,7 +57,11 @@ export function PricingPage({
   config: SiteConfig;
 }) {
   const t = uiStringsFor(config.language);
-  const [yearly, setYearly] = useState(false);
+  // Each paid plan's card header carries its own Monthly/Yearly switch; both
+  // default to monthly. The other period's price and checkout stay wired but
+  // hidden until its own switch selects them.
+  const [proYearly, setProYearly] = useState(false);
+  const [studioYearly, setStudioYearly] = useState(false);
   const plans = content.sections.find((s) => s.id === "plans");
   const compare = content.sections.find((s) => s.id === "comparison");
   const faqSection = content.sections.find((s) => s.id === "faq");
@@ -28,6 +70,7 @@ export function PricingPage({
   const pro = plans?.items?.find((p) => p.title.startsWith("Pro"));
   const studio = plans?.items?.find((p) => p.title === "Studio");
   const pack = plans?.items?.find((p) => p.title === "100 Files");
+  const updated = config.routes?.find((r) => r.path === "/pricing/")?.lastModified;
 
   return (
     <>
@@ -36,6 +79,7 @@ export function PricingPage({
         <header className="doc-head">
           <h1>{content.h1}</h1>
           <p className="intro">{mdInline(content.heroText)}</p>
+          {updated ? <p className="doc-updated">Last updated {updated}</p> : null}
         </header>
 
         <section id="plans" aria-labelledby="plans-h">
@@ -44,29 +88,6 @@ export function PricingPage({
           <div className="plan-lede">
             <h2 id="plans-h">{plans?.title}</h2>
             {plans?.body ? <p className="section-body">{mdInline(plans.body)}</p> : null}
-          </div>
-
-          <div
-            className="toggle-row"
-            role="group"
-            aria-label={t.planBillingToggle}
-          >
-            <button
-              type="button"
-              className="toggle-btn"
-              aria-pressed={!yearly}
-              onClick={() => setYearly(false)}
-            >
-              {t.pricingMonthly}
-            </button>
-            <button
-              type="button"
-              className="toggle-btn"
-              aria-pressed={yearly}
-              onClick={() => setYearly(true)}
-            >
-              {t.pricingYearly}
-            </button>
           </div>
 
           <div className="plans-grid">
@@ -88,20 +109,32 @@ export function PricingPage({
             </article>
 
             <article className="plan recommended">
+              <header className="plan-head">
+                <h3>Pro</h3>
+                <BillingToggle
+                  label={`${t.planBillingToggle} — Pro`}
+                  monthly={t.pricingMonthly}
+                  yearly={t.pricingYearly}
+                  yearlyOn={proYearly}
+                  onMonthly={() => setProYearly(false)}
+                  onYearly={() => setProYearly(true)}
+                />
+              </header>
               <span className="plan-badge">{t.planRecommended}</span>
-              <h3>Pro</h3>
-              {yearly ? (
+              {proYearly ? (
                 <div className="plan-price">
                   <span className="price-big">$5.83</span>
                   <span className="price-unit">{t.planPerMonth}</span>
                 </div>
               ) : (
                 <div className="plan-price">
-                  <span className="price-big">$1</span>
+                  <span className="price-big">$7</span>
+                  <span className="price-unit">{t.planPerMonth}</span>
+                  <span className="trial-tag">{t.planIntroTag}</span>
                 </div>
               )}
               <div className="plan-terms">
-                {yearly ? (
+                {proYearly ? (
                   <>
                     {t.planProYearly}
                     {" · "}
@@ -115,18 +148,28 @@ export function PricingPage({
               {/* Only the selected period's price and action show; the other
                   offer stays wired but hidden until the toggle selects it. */}
               <div className="plan-cta">
-                <a hidden={yearly} className="btn pri" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta={yearly ? undefined : "true"} rel="nofollow">
+                <a hidden={proYearly} className="btn pri" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta={proYearly ? undefined : "true"} rel="nofollow">
                   {t.planProCta}
                 </a>
-                <a hidden={!yearly} className="btn pri" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual" data-shipsite-cta={yearly ? "true" : undefined} rel="nofollow">
+                <a hidden={!proYearly} className="btn pri" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual" data-shipsite-cta={proYearly ? "true" : undefined} rel="nofollow">
                   {t.planProAnnualCta}
                 </a>
               </div>
             </article>
 
             <article className="plan">
-              <h3>Studio</h3>
-              {yearly ? (
+              <header className="plan-head">
+                <h3>Studio</h3>
+                <BillingToggle
+                  label={`${t.planBillingToggle} — Studio`}
+                  monthly={t.pricingMonthly}
+                  yearly={t.pricingYearly}
+                  yearlyOn={studioYearly}
+                  onMonthly={() => setStudioYearly(false)}
+                  onYearly={() => setStudioYearly(true)}
+                />
+              </header>
+              {studioYearly ? (
                 <div className="plan-price">
                   <span className="price-big">$11.67</span>
                   <span className="price-unit">{t.planPerMonth}</span>
@@ -138,7 +181,7 @@ export function PricingPage({
                 </div>
               )}
               <div className="plan-terms">
-                {yearly ? (
+                {studioYearly ? (
                   <>
                     {t.planStudioYearly}
                     {" · "}
@@ -150,10 +193,10 @@ export function PricingPage({
                 {studio ? mdInline(studio.body) : null}
               </div>
               <div className="plan-cta">
-                <a hidden={yearly} className="btn pri" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio" data-shipsite-cta={yearly ? undefined : "true"} rel="nofollow">
+                <a hidden={studioYearly} className="btn pri" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio" data-shipsite-cta={studioYearly ? undefined : "true"} rel="nofollow">
                   {t.planStudioCta}
                 </a>
-                <a hidden={!yearly} className="btn pri" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual" data-shipsite-cta={yearly ? "true" : undefined} rel="nofollow">
+                <a hidden={!studioYearly} className="btn pri" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual" data-shipsite-cta={studioYearly ? "true" : undefined} rel="nofollow">
                   {t.planStudioAnnualCta}
                 </a>
               </div>

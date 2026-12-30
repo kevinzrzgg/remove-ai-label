@@ -257,20 +257,20 @@ async function chromiumRun(browser) {
   await page.locator("#tool .file .rm").click();
   await page.waitForSelector('#tool[data-state="idle"]', { timeout: 10000 });
 
-  // -- pricing: toggle shows the right set, no checkout while sales are paused
+  // -- pricing: per-card Monthly/Yearly toggles, default monthly, paid CTAs live
   await page.goto(BASE + "/pricing/", { waitUntil: "load" });
-  const noCheckout = await page.evaluate(() => document.querySelectorAll("[data-shipsite-checkout]").length === 0);
-  ctrl("no checkout control while sales paused", noCheckout, `${await page.evaluate(() => document.querySelectorAll("[data-shipsite-checkout]").length)} checkout hooks`);
-  await page.locator(".toggle-btn").first().click(); // monthly
+  const checkoutHooks = await page.evaluate(() => document.querySelectorAll("[data-shipsite-checkout]").length);
+  ctrl("paid plan checkout controls present", checkoutHooks >= 5, `${checkoutHooks} checkout hooks (pro/studio monthly+yearly, pack)`);
+  await page.locator(".toggle-btn").first().click(); // Pro monthly (default)
   const monthly = await page.evaluate(() => document.body.innerText);
-  await page.locator(".toggle-btn").nth(1).click(); // yearly
+  await page.locator(".toggle-btn").first().locator("xpath=../button").nth(1).click(); // Pro yearly
   const yearly = await page.evaluate(() => document.body.innerText);
-  const monthlyOk = monthly.includes("$7") && monthly.includes("$14") && monthly.includes("$5") && monthly.includes("Coming soon");
-  const yearlyOk = yearly.includes("$70") && yearly.includes("$140") && (yearly.includes("$5.83") || yearly.includes("$11.67"));
-  ctrl("pricing monthly view", monthlyOk, "needs $7/$14/$5 + Coming soon");
-  ctrl("pricing yearly view", yearlyOk, "needs $70/$140 + per-month equivalent");
-  const comingSoon = await page.evaluate(() => document.body.innerText.includes("Coming soon"));
-  ctrl("paid plans marked Coming soon", comingSoon, "free-first launch");
+  const monthlyOk = monthly.includes("$7") && monthly.includes("$14") && monthly.includes("$5") && monthly.includes("first month");
+  const yearlyOk = yearly.includes("$70") && yearly.includes("$140") && yearly.includes("$5.83") && yearly.includes("$11.67");
+  ctrl("pricing monthly view", monthlyOk, "needs $7/$14/$5 + first-month intro");
+  ctrl("pricing yearly view", yearlyOk, "needs $70/$140 + $5.83/$11.67 per-month equivalents");
+  const noComingSoon = await page.evaluate(() => !document.body.innerText.includes("Coming soon"));
+  ctrl("no stale Coming soon on pricing", noComingSoon, "four live tiers");
 
   // -- contact form stores a message (deployed Worker only)
   if (!isLocal) {

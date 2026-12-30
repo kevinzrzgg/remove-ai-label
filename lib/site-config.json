@@ -71,7 +71,7 @@
       ],
       "copyContractRef": "copy:c4a4e457e5075c2eb2c5b3fe7dffeca515f3aa5c6f4fe951391e850ea1ed279d",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/contact/",
@@ -253,7 +253,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
-    },
+    }
+  ],
+  "navGroups": [],
+  "navMore": [
     {
       "label": "C2PA metadata",
       "href": "/c2pa-metadata-remover/"
@@ -267,8 +270,6 @@
       "href": "/remove-ai-label-from-facebook-post/"
     }
   ],
-  "navGroups": [],
-  "navMore": [],
   "design": {
     "background": "#2a9df4",
     "surface": "#ffffff",
