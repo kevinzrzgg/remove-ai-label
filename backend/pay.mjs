@@ -157,6 +157,7 @@ function settledAmount(order) {
 async function verifyOrder(env, order) {
   if (!order?.provider_session || order.status !== "pending") return { ok: false, reason: "not_pending" };
   const mode = payMode(env);
+  const db = env.DB;
   if (order.mode !== mode || order.store_id !== env.WAFFO_STORE_ID || order.project_id !== env.SHIPSITE_PROJECT_ID) return { ok: false, reason: "binding_mismatch" };
   const spec = CHECKOUT_TIERS[order.plan];
   if (!spec || productIdFor(env, order.plan) !== order.product_id) return { ok: false, reason: "binding_mismatch" };
@@ -259,12 +260,20 @@ export async function handlePayRoute(request, env, url) {
       return unavailable(request, origin, "unavailable");
     }
     const mode = payMode(env);
+    // The pro intro offer ($1 first month) is the platform's own trial price on
+    // the live pro product, for a first-time buyer only: a visitor who has an
+    // order that was ever paid or refunded does not get it again.
+    let intro = false;
+    if (tier === "pro") {
+      const before = await db.prepare("SELECT id FROM orders WHERE user_id = ?1 AND status IN ('granted', 'refunded') LIMIT 1").bind(session.user_id).first();
+      intro = !before;
+    }
     const orderId = randomToken(16);
     const reference = `ssl-${orderId}`;
     // Persist the opaque order before any redirect.
     await db
       .prepare("INSERT INTO orders (id, user_id, project_id, store_id, mode, plan, period, product_id, amount_usd, currency, merchant_reference, status, provider_session) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, 'pending', NULL)")
-      .bind(orderId, session.user_id, env.SHIPSITE_PROJECT_ID ?? "", env.WAFFO_STORE_ID, mode, tier, spec.period, productId, spec.amount_usd, spec.currency, reference)
+      .bind(orderId, session.user_id, env.SHIPSITE_PROJECT_ID ?? "", env.WAFFO_STORE_ID, mode, tier, spec.period, productId, intro ? 1 : spec.amount_usd, spec.currency, reference)
       .run();
     try {
       const data = await withKey(env, (creds) =>
@@ -274,6 +283,7 @@ export async function handlePayRoute(request, env, url) {
           successUrl: `${origin}/api/pay/return?order=${orderId}`,
           cancelUrl: `${origin}/pricing/?payment=cancelled`,
           merchantReference: reference,
+          withTrial: intro,
           buyerEmail: session.email ?? undefined,
           metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "", shipsite_tier_id: tier, shipsite_order_id: orderId },
         }),
@@ -342,12 +352,13 @@ export async function handlePayRoute(request, env, url) {
     } catch {
       return jsonReply({ error: "invalid_payload" }, 400);
     }
-    const storeId = String(event?.store?.id ?? event?.storeId ?? "");
+    const storeId = String(event?.store?.id ?? event?.storeId ?? event?.data?.storeId ?? "");
     if (!env.WAFFO_STORE_ID || storeId !== String(env.WAFFO_STORE_ID)) {
       // A verified notification for another store: acknowledge, no side effects.
       return jsonReply({ ok: true, ignored: true });
     }
-    const kind = String(event?.type ?? event?.event ?? event?.name ?? "");
+    // Waffo's delivery names the event in eventType and the X-Waffo-Event header.
+    const kind = String(event?.eventType ?? event?.type ?? event?.event ?? event?.name ?? request.headers.get("X-Waffo-Event") ?? "");
     if (!db) return jsonReply({ ok: true });
     // The event names a session or an order; the session is joined to this
     // site's saved order by the binding made at checkout, never inferred.
@@ -356,7 +367,10 @@ export async function handlePayRoute(request, env, url) {
     // Waffo's signed delivery carries the merchant reference as orderMerchantExternalId.
     const reference = String(event?.merchantReference ?? event?.orderMerchantExternalId ?? event?.order?.merchantReference ?? event?.order?.orderMerchantExternalId ?? event?.data?.merchantReference ?? event?.data?.orderMerchantExternalId ?? event?.data?.order?.orderMerchantExternalId ?? "");
     const data = event?.data?.object ?? event?.data ?? event;
-    const email = String(data?.customer?.email ?? data?.buyer?.email ?? data?.customerEmail ?? event?.customerEmail ?? "");
+    const email = String(data?.customer?.email ?? data?.buyer?.email ?? data?.buyerEmail ?? data?.customerEmail ?? event?.customerEmail ?? "");
+    const projectMeta = String(data?.orderMetadata?.shipsite_project_id ?? data?.metadata?.shipsite_project_id ?? event?.metadata?.shipsite_project_id ?? "");
+    // A refund names its own ticket: retries of one refund are one event.
+    const refundId = String(data?.refundTicketId ?? data?.refundId ?? event?.refundTicketId ?? "");
     if (!sessionId && !providerOrder && !reference) return jsonReply({ ok: true, unhandled: kind });
     let order = null;
     if (sessionId) order = await db.prepare("SELECT * FROM orders WHERE provider_session = ?1 AND store_id = ?2 AND mode = ?3").bind(sessionId, env.WAFFO_STORE_ID, mode).first();
@@ -372,7 +386,6 @@ export async function handlePayRoute(request, env, url) {
     }
     if (!order) return jsonReply({ ok: true, unknown_order: true });
     if (reference && reference !== order.merchant_reference) return jsonReply({ ok: true, ignored: "reference_mismatch" });
-    const projectMeta = String(data?.metadata?.shipsite_project_id ?? event?.metadata?.shipsite_project_id ?? "");
     if (projectMeta && projectMeta !== String(env.SHIPSITE_PROJECT_ID ?? "")) return jsonReply({ ok: true, ignored: "project_mismatch" });
     if (email) {
       const buyer = order.user_id ? await db.prepare("SELECT email FROM users WHERE id = ?1").bind(order.user_id).first() : null;
@@ -380,7 +393,7 @@ export async function handlePayRoute(request, env, url) {
     }
     const refunded = /refund/i.test(kind);
     // Dedupe retries by provider order and event kind.
-    const seen = await db.prepare("INSERT INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO NOTHING").bind(`ev-${order.id}-${refunded ? "refund" : "purchase"}`, env.WAFFO_STORE_ID, mode, providerOrder || order.provider_session, refunded ? "refund" : "purchase").run();
+    const seen = await db.prepare("INSERT INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO NOTHING").bind(`ev-${order.id}-${refunded ? (refundId ? `refund-${refundId}` : "refund") : "purchase"}`, env.WAFFO_STORE_ID, mode, providerOrder || order.provider_session, refunded ? "refund" : "purchase").run();
     if (!seen.meta.changes) return jsonReply({ ok: true, duplicate: true });
     if (refunded) {
       await refundOrder(db, order);
