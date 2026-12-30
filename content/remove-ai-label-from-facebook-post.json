@@ -1,19 +1,19 @@
 {
   "title": "How to Remove the AI Info Label from a Facebook Post",
-  "description": "Facebook's AI info label can be triggered by file metadata. Strip C2PA, IPTC and XMP AI fields from a local copy in your browser. Cleaning that copy cannot change an existing post or guarantee no label.",
+  "description": "Facebook's AI info label can be triggered by file metadata. Strip C2PA, IPTC and XMP AI fields from a local copy in your browser — nothing is uploaded.",
   "h1": "How to Remove the AI Info Label from a Facebook Post",
-  "heroText": "The remover on this page is preset for Facebook posts: drop your photo in, and it strips file metadata that can trigger Facebook's AI info label — the C2PA Content Credentials manifest, the IPTC DigitalSourceType tag and the XMP AI edit history — while every pixel stays exactly as it was. Nothing is uploaded: the whole job runs in your browser, and the tool re-scans the cleaned file before you download it. File metadata is one possible signal, not the only one. Cleaning a local copy cannot change an existing post or guarantee no label.",
+  "heroText": "The remover on this page is preset for Facebook posts: drop your photo in, and it strips file metadata that can trigger Facebook's AI info label — the C2PA Content Credentials manifest, the IPTC DigitalSourceType tag and the XMP AI edit history — while every pixel stays exactly as it was. Nothing is uploaded: the whole job runs in your browser, and the tool re-scans the cleaned file before you download it. File metadata is one possible signal, not the only one.",
   "ctas": [],
   "sections": [
     {
       "id": "why-facebook-labels",
       "title": "Why Facebook puts an AI info label on a post",
-      "body": "Facebook can read the metadata attached to the file you upload, not only the image itself. File metadata is one possible signal. Three kinds can be involved in the AI info label: a C2PA manifest carrying Content Credentials (the signed provenance record some editing tools and cameras write into the file), an IPTC DigitalSourceType tag set to `trainedAlgorithmicMedia`, and XMP fields recording AI-assisted edits. A photo you shot yourself and lightly retouched can carry all three without containing a single AI-generated pixel — which is one reason the label can appear on posts that were never made with AI. The field-by-field detail of the first of these is on the [C2PA metadata remover](/c2pa-metadata-remover/) page. For a general photo and video metadata check, use the [AI label remover](/) on the home page."
+      "body": "Facebook can read the metadata attached to the file you upload, not only the image itself. Three kinds can be involved in the AI info label: a C2PA manifest carrying Content Credentials (the signed provenance record some editing tools and cameras write into the file), an IPTC DigitalSourceType tag set to `trainedAlgorithmicMedia`, and XMP fields recording AI-assisted edits. A photo you shot yourself and lightly retouched can carry all three without containing a single AI-generated pixel — which is one reason the label can appear on posts that were never made with AI. The field-by-field detail of the first of these is on the [C2PA metadata remover](/c2pa-metadata-remover/) page. For a general photo and video metadata check, use the [AI label remover](/) on the home page."
     },
     {
       "id": "clean-with-the-tool",
       "title": "Clean the file in your browser",
-      "body": "The tool above is already set for this job. It strips the C2PA manifest, the IPTC DigitalSourceType tag and the XMP AI edit history from your photo, entirely on your device, and leaves the compressed image data untouched — the pixels you download are the pixels you dropped in. After cleaning it re-scans the output and shows a before/after report, so you see which fields came off and which fields remain. That report is about the local copy only. It does not change an existing post, and it does not guarantee that Facebook will leave the file unlabeled.",
+      "body": "The tool above is already set for this job. It strips the C2PA manifest, the IPTC DigitalSourceType tag and the XMP AI edit history from your photo, entirely on your device, and leaves the compressed image data untouched — the pixels you download are the pixels you dropped in. After cleaning it re-scans the output and shows a before/after report, so you see which fields came off and which fields remain. That report is about the local copy only.",
       "items": [
         {
           "title": "Sample scan of a labeled photo",
@@ -32,27 +32,27 @@
       "items": [
         {
           "title": "Download the clean copy",
-          "body": "Run the photo through the remover above and save the cleaned file to your device. That download is a new local copy, not a change to the post."
+          "body": "Run the photo through the remover above and save the cleaned file to your device."
         },
         {
           "title": "The existing post stays as it is",
-          "body": "This page does not edit, delete or replace a Facebook post. A label already on a post is outside what a local file clean can do."
+          "body": "Facebook attached that label to the post itself, so only editing or deleting the post can remove it."
         },
         {
           "title": "Clean a file before you upload it",
-          "body": "For anything still sitting in your camera roll, you can strip the metadata from a local copy before you upload. File metadata is one possible signal, not a guarantee that no label appears."
+          "body": "For anything still sitting in your camera roll, you can strip the metadata from a local copy before you upload it."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What this cannot promise",
-      "body": "A stripped file is a cleaner local copy, not a guaranteed unlabeled one, and cleaning it cannot change an existing post. File metadata is one possible signal. Facebook may also judge the image itself and can attach the AI info label even to a file with no manifest and no provenance fields. The remover serves real photos that were labeled by mistake: it does not write fake camera data, and it does not remove SynthID watermarks or visible ones. If the post carrying the label is on Instagram rather than Facebook, the related walkthrough is [how to remove the AI info label from an Instagram post](/remove-ai-label-from-instagram/)."
+      "body": "A stripped file is a cleaner local copy, not a guaranteed unlabeled one. Facebook may also judge the image itself and can attach the AI info label even to a file with no manifest and no provenance fields. The remover serves real photos that were labeled by mistake: it does not write fake camera data, and it does not remove SynthID watermarks or visible ones. If the post carrying the label is on Instagram rather than Facebook, the related walkthrough is [how to remove the AI info label from an Instagram post](/remove-ai-label-from-instagram/)."
     },
     {
       "id": "ready",
       "title": "Ready to clean the photo?",
-      "body": "Drop your photo in at the top of this page and check the before/after report on the local copy. That clean file does not change an existing post, and it does not guarantee no label."
+      "body": "Drop your photo in at the top of this page and check the before/after report on the local copy. That clean file is what you would upload next time."
     }
   ],
   "faq": [
@@ -66,7 +66,7 @@
     },
     {
       "question": "Why not just take a screenshot of the photo instead?",
-      "answer": "A screenshot also strips the metadata — but it re-encodes the image, so you lose quality and the original file. Cleaning the metadata leaves the image data byte-for-byte intact on the local copy. That copy does not change an existing post, and it does not guarantee no label."
+      "answer": "A screenshot also strips the metadata — but it re-encodes the image, so you lose quality and the original file. Cleaning the metadata leaves the image data byte-for-byte intact on the local copy. That copy is what you would upload next time, and Facebook judges a new post on its own."
     }
   ]
 }
