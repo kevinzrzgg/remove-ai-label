@@ -130,11 +130,11 @@ export function RemoveAiLabelFromInstagramPage({
 
   const renderSection = (s: PageSection) => {
     switch (s.id) {
-      case "remove-ai-content-label-step-by-step":
+      case "clean":
         return stepsSection(s);
       case "before-after-scan":
         return scanSection(s);
-      case "what-the-label-is":
+      case "why-instagram-adds-the-label":
       case "phone-formats":
         return cardsSection(s);
       default:

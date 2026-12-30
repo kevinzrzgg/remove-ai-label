@@ -12,12 +12,12 @@
   ],
   "sections": [
     {
-      "id": "direct-answer",
+      "id": "start-here",
       "title": "Clean the photo first, then post to Instagram",
       "body": "Instagram puts the AI info label on because of what it reads inside the file, not what it sees in the picture. So the direct answer is: clean the photo before it goes up. Drop the file in the cleaner above, download the copy with the triggering fields stripped, and post that copy. The whole clean runs in your browser — the file is never uploaded, and the pixels are not touched."
     },
     {
-      "id": "what-the-label-is",
+      "id": "why-instagram-adds-the-label",
       "title": "What the AI info label is, and where it is written",
       "body": "The label comes from metadata: a data layer written beside the pixels that describes where a file came from and what edited it. Instagram's labeler reads that layer; it does not judge the picture to decide. That is why cleaning the metadata works and cleaning the pixels would be pointless — the decision is made on the fields below, not the image.",
       "items": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "id": "remove-ai-content-label-step-by-step",
+      "id": "clean",
       "title": "Four steps to remove the AI info label from an Instagram photo",
       "body": "Search “how to remove AI content label from Instagram post” and nearly every answer wants you to install something; the fix itself is these four steps — the file decides, not the platform.",
       "items": [
@@ -93,16 +93,16 @@
         },
         {
           "title": "JPG",
-          "body": "The classic camera-roll and export format — and where most AI tools write their C2PA manifest. Cleaned in place, the same way."
+          "body": "The classic camera-roll and export format — and where most AI tools write their C2PA manifest."
         },
         {
           "title": "PNG",
-          "body": "Screenshots, exports and graphics; some AI images arrive as PNG. Cleaned in place, the same way."
+          "body": "Screenshots, exports and graphics; some AI images arrive as PNG."
         }
       ]
     },
     {
-      "id": "what-cleaning-cannot-remove",
+      "id": "if-the-label-still-appears",
       "title": "What cleaning cannot remove, and what can still trigger the label",
       "body": "This cleaner exists for real photos that were labeled by mistake. Alongside the metadata, Meta runs its own image classifier on the picture itself, so a photo stripped of every triggering field can still be labeled without any metadata to point at. We will not tell you the label can't come back, because that would not be true — what cleaning removes is the file-based reason for the label. Facebook applies the same kind of label by the same rules: its walkthrough is [how to remove the AI info label from a Facebook post](/remove-ai-label-from-facebook-post/).",
       "items": [
@@ -137,7 +137,7 @@
     },
     {
       "question": "How do I remove the AI content label from an Instagram post?",
-      "answer": "The same way: the label is driven by the file's metadata (a C2PA manifest, an IPTC DigitalSourceType field, XMP AI edit history or EXIF software tags). Drop the file in the cleaner above, download the copy with those fields stripped, delete the labeled post and repost the clean file."
+      "answer": "The same way: the label is driven by the file's metadata (a C2PA manifest, an IPTC DigitalSourceType field, XMP AI edit history or EXIF software tags) — the [four steps above](#clean) take your file to that cleaned copy, and [the repost section](#repost) covers swapping out the labeled post."
     },
     {
       "question": "No file handy — can I see the cleaner work first?",
