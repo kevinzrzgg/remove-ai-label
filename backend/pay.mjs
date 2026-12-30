@@ -392,15 +392,21 @@ export async function handlePayRoute(request, env, url) {
       if (buyer && String(buyer.email).toLowerCase() !== email.toLowerCase()) return jsonReply({ ok: true, ignored: "buyer_mismatch" });
     }
     const refunded = /refund/i.test(kind);
-    // Dedupe retries by provider order and event kind.
-    const seen = await db.prepare("INSERT INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO NOTHING").bind(`ev-${order.id}-${refunded ? (refundId ? `refund-${refundId}` : "refund") : "purchase"}`, env.WAFFO_STORE_ID, mode, providerOrder || order.provider_session, refunded ? "refund" : "purchase").run();
-    if (!seen.meta.changes) return jsonReply({ ok: true, duplicate: true });
     if (refunded) {
+      // A refund names its own ticket: retries of one refund are one event.
+      const seen = await db.prepare("INSERT INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO NOTHING").bind(`ev-${order.id}-refund-${refundId || "refund"}`, env.WAFFO_STORE_ID, mode, providerOrder || order.provider_session, "refund").run();
+      if (!seen.meta.changes) return jsonReply({ ok: true, duplicate: true });
       await refundOrder(db, order);
       return jsonReply({ ok: true, refunded: true });
     }
+    // Settle the payment first: a delivery that fails verification consumes no
+    // dedupe slot, so Waffo's retry of the same purchase is processed when the
+    // order does verify. The pending -> granted move stays the idempotence lock.
     const v = await verifyOrder(env, order);
     if (!v.ok) return jsonReply({ ok: true, unverified: v.reason });
+    // Dedupe retries by provider order and event kind.
+    const seen = await db.prepare("INSERT INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO NOTHING").bind(`ev-${order.id}-purchase`, env.WAFFO_STORE_ID, mode, providerOrder || order.provider_session, "purchase").run();
+    if (!seen.meta.changes) return jsonReply({ ok: true, duplicate: true });
     await grantOrder(db, order);
     return jsonReply({ ok: true, granted: true });
   }
