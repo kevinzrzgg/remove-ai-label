@@ -103,7 +103,13 @@ function trimText(text: string): string {
 }
 
 function generatorName(text: string): string | undefined {
-  for (const re of GENERATOR_RES) if (re.test(text)) return trimText(text);
+  // Return the generator string itself, not the blob head: for an XMP block
+  // the receipt's detail must name the tool ("Stable Diffusion XL"), not the
+  // first 60 bytes of the namespace soup.
+  for (const re of GENERATOR_RES) {
+    const m = text.match(re);
+    if (m) return trimText(m[0]);
+  }
   return undefined;
 }
 

@@ -2,7 +2,7 @@
   "title": "How to Remove the AI Info Label from an Instagram Post",
   "description": "Instagram added an AI info label to your photo? Clean the metadata in your browser, repost the clean copy, and see a real before/after scan report.",
   "h1": "How to Remove the AI Info Label from an Instagram Post",
-  "heroText": "Instagram read your file's metadata, not your photo — and stuck an AI info label on a picture you took yourself. The fix runs right here on this page: drop the file in the cleaner below, download a copy with the triggering fields stripped, and repost. Free, no sign-up, and your photo never leaves your device. For photos and videos of any other kind, the same cleaner on the [home page](/) can [remove ai label](/) files of any type.",
+  "heroText": "Instagram read the metadata inside your file, not the pixels — clean the copy here in your browser, then repost the clean one.",
   "ctas": [
     {
       "label": "Choose a file first",
@@ -12,9 +12,14 @@
   ],
   "sections": [
     {
-      "id": "why-instagram-adds-the-label",
-      "title": "Why Instagram adds the AI info label",
-      "body": "Meta's labeler reads the fields written inside your file, not the pixels in it. If the file carries any of the markers below, the label goes on — even when the photo itself is one you shot on your phone and only lightly edited.",
+      "id": "direct-answer",
+      "title": "Clean the photo first, then post to Instagram",
+      "body": "Instagram puts the AI info label on because of what it reads inside the file, not what it sees in the picture. So the direct answer is: clean the photo before it goes up. Drop the file in the cleaner above, download the copy with the triggering fields stripped, and post that copy. The whole clean runs in your browser — the file is never uploaded, and the pixels are not touched."
+    },
+    {
+      "id": "what-the-label-is",
+      "title": "What the AI info label is, and where it is written",
+      "body": "The label comes from metadata: a data layer written beside the pixels that describes where a file came from and what edited it. Instagram's labeler reads that layer; it does not judge the picture to decide. That is why cleaning the metadata works and cleaning the pixels would be pointless — the decision is made on the fields below, not the image.",
       "items": [
         {
           "title": "A C2PA manifest",
@@ -36,37 +41,78 @@
     },
     {
       "id": "remove-ai-content-label-step-by-step",
-      "title": "How to remove the AI content label from an Instagram post, step by step",
-      "body": "1. Check which metadata field triggered the label — the scan lists every AI and provenance field it finds before it changes anything, so you can see which of the markers above your file carries. 2. Drop the file in the cleaner on this page — it runs in your browser and strips the triggering fields from your copy without touching the pixels. 3. Download the re-scanned copy once the clean comes back and the re-scan shows the fields gone. 4. Delete the labeled post and upload the clean file — the label travels with the upload already sitting on Instagram's servers, so the cleaned copy is what changes the outcome. One honest limit: Meta runs its own image classifier on the picture itself, so a clean file is not a guarantee — [why a clean file is not a guarantee](#if-the-label-still-appears) explains what cleaning does and does not remove."
-    },
-    {
-      "id": "clean",
-      "title": "Clean the photo before posting, right here",
-      "body": "The cleaner below is this site's own tool, preset for Instagram's AI label. Drop your JPG, PNG, WebP or HEIC in — it runs entirely in your browser, nothing is uploaded, and your pixels stay untouched. It strips the AI and provenance fields from the list above, then re-scans the cleaned copy and shows you the result before you post. For the full field-by-field breakdown of what it removes, the [C2PA metadata remover guide](/c2pa-metadata-remover/) covers it in depth."
-    },
-    {
-      "id": "repost",
-      "title": "Delete the labeled post, then upload the clean copy",
-      "body": "Cleaning the file after the fact changes nothing on the copy already sitting on Instagram's servers — the label travels with that upload. The steps that actually work: delete the labeled post, upload the cleaned file from the step above, and check the repost before you move on."
+      "title": "Four steps to remove the AI info label from an Instagram photo",
+      "body": "Search “how to remove AI content label from Instagram post” and nearly every answer wants you to install something; the fix itself is these four steps — the file decides, not the platform.",
+      "items": [
+        {
+          "title": "Drop the file in the cleaner above",
+          "body": "The scan lists every AI and provenance field it finds before changing anything, so you can see which of the markers above your file carries."
+        },
+        {
+          "title": "Run the clean",
+          "body": "The cleaner strips the triggering fields from your copy without touching the pixels — the image data stays byte-for-byte intact."
+        },
+        {
+          "title": "Check the re-scan, then download",
+          "body": "A re-scan of the cleaned copy shows the fields gone. Download that copy to your device."
+        },
+        {
+          "title": "Delete the labeled post, then upload the clean copy",
+          "body": "Reposting the same original keeps the label — it sits on the copy already on Instagram's servers. Upload the cleaned file instead."
+        }
+      ]
     },
     {
       "id": "before-after-scan",
-      "title": "A real before/after scan",
-      "body": "This section is reserved for a live demonstration run on the tool's engine: the fields found in a labeled photo before cleaning, and the re-scan result after. The run has not been captured yet, so there is nothing to show — this page will not publish a fabricated example, and this section will fill in with the dated output against the engine version tested once the run is recorded. It will read like a real run's report does: every field found named before the clean, the re-scan count after it, and a Not removed line wherever a mark lives in the pixels rather than the metadata."
+      "title": "A real example: a labeled photo, before and after the clean",
+      "body": "No file handy? The cleaner above can run a built-in sample — a real JPEG carrying a full provenance layer — [try the sample](#tool), then read its report against the two panes below. The same cleaner works on your own files, one at a time, exactly the same way.",
+      "items": [
+        {
+          "title": "Before the clean",
+          "body": "The scan names every field the sample carries:"
+        },
+        {
+          "title": "After the clean",
+          "body": "The re-scan of the cleaned copy:"
+        }
+      ]
     },
     {
-      "id": "if-the-label-still-appears",
-      "title": "If the label still appears afterwards",
-      "body": "A clean file is not a guarantee. Alongside the metadata, Meta runs its own image classifier on the picture itself, so a photo stripped of every triggering field can still be labeled without any metadata to point at. We will not tell you the label can't come back, because that would not be true — what cleaning removes is the file-based reason for the label. Facebook applies the same kind of label by the same rules, and its own walkthrough is [how to remove the AI info label from a Facebook post](/remove-ai-label-from-facebook-post/)."
+      "id": "repost",
+      "title": "Already posted? Delete the post, then republish the clean copy",
+      "body": "Cleaning the file cannot reach a post that is already live: the label was attached to the upload sitting on Instagram's servers. So the honest answer to how to remove AI content from Instagram starts with the file you still have: delete the labeled post, upload the cleaned file from step three, and check the repost before you move on. Copy the caption and save any comment you want to keep first: a republished post starts fresh."
+    },
+    {
+      "id": "phone-formats",
+      "title": "Phone formats: HEIC, JPG, PNG",
+      "body": "Phones save photos in different containers, and the label's fields ride in all of them. The cleaner opens the three below without converting anything first — WebP and MP4 or MOV video work the same way.",
+      "items": [
+        {
+          "title": "HEIC / HEIF",
+          "body": "The iPhone's default since iOS 11, and the camera format on recent Android flagships. Cleaned in place: fields stripped, image data untouched."
+        },
+        {
+          "title": "JPG",
+          "body": "The classic camera-roll and export format — and where most AI tools write their C2PA manifest. Cleaned in place, the same way."
+        },
+        {
+          "title": "PNG",
+          "body": "Screenshots, exports and graphics; some AI images arrive as PNG. Cleaned in place, the same way."
+        }
+      ]
     },
     {
       "id": "what-cleaning-cannot-remove",
-      "title": "What cleaning cannot remove",
-      "body": "This tool works on real photos that were mislabeled by mistake. There are three honest limits to what the cleaner does.",
+      "title": "What cleaning cannot remove, and what can still trigger the label",
+      "body": "This cleaner exists for real photos that were labeled by mistake. Alongside the metadata, Meta runs its own image classifier on the picture itself, so a photo stripped of every triggering field can still be labeled without any metadata to point at. We will not tell you the label can't come back, because that would not be true — what cleaning removes is the file-based reason for the label. Facebook applies the same kind of label by the same rules: its walkthrough is [how to remove the AI info label from a Facebook post](/remove-ai-label-from-facebook-post/).",
       "items": [
         {
-          "title": "Pixel-level marks stay put",
+          "title": "Pixel marks stay put",
           "body": "Watermarks baked into the image — SynthID and visible ones alike — live in the pixels, which the cleaner never touches."
+        },
+        {
+          "title": "A platform-side check can relabel",
+          "body": "Meta's image classifier judges the picture itself, so a clean file is not a promise the label never returns."
         },
         {
           "title": "Camera information is never faked",
@@ -79,14 +125,9 @@
       ]
     },
     {
-      "id": "start-here",
-      "title": "Start with your labeled photo",
-      "body": "Scroll back to the cleaner and drop the file in — clean it here on this page, confirm the re-scan, and repost."
-    },
-    {
       "id": "ready",
-      "title": "Ready when you are",
-      "body": "The cleaner is right above: choose your labeled photo, and the clean copy comes straight back — on this page."
+      "title": "Clean your Instagram photo now",
+      "body": "The cleaner at the top of this page does the whole job in one pass, browser-local: the file is never uploaded, the pixels are not re-encoded, and the AI info label and C2PA metadata the label reads are stripped from your copy — then you repost. None of the apps an “Instagram AI content label remove” search turns up are needed — scroll back up, drop the labeled photo in, and take the clean copy straight to Instagram: remove the metadata the label reads, and it has nothing left to attach to."
     }
   ],
   "faq": [
@@ -100,13 +141,7 @@
     },
     {
       "question": "No file handy — can I see the cleaner work first?",
-      "answer": "Yes. The home page tool can run a built-in sample: a JPEG carrying a C2PA label, an iPhone HEIC and an AI-labelled MP4. Run one there to see the read, clean and re-scan steps before trying your own photo.",
-      "answerLinks": [
-        {
-          "text": "home page tool",
-          "href": "/"
-        }
-      ]
+      "answer": "Yes. The cleaner at the top of this page runs built-in samples: a JPEG carrying a C2PA label, an iPhone HEIC and an AI-labelled MP4. Run one there to see the read, clean and re-scan steps before trying your own photo — [the example above](#before-after-scan) shows what its report looks like."
     }
   ]
 }
