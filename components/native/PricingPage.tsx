@@ -187,7 +187,7 @@ export function PricingPage({
           >
             Manage or cancel your subscription
           </a>
-          . The plan keeps working until the end of the period you paid for.
+          .
         </p>
 
         {compare?.table ? (
