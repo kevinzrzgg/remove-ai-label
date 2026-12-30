@@ -62,7 +62,7 @@ export function clearedCookies() {
 
 export async function readSession(db, request) {
   const header = request.headers.get("Cookie") ?? "";
-  const match = header.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([a-f0-9]+)`));
+  const match = header.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([A-Za-z0-9_-]+)`));
   if (!match) return null;
   const row = await db
     .prepare(
@@ -76,7 +76,7 @@ export async function readSession(db, request) {
 
 export async function destroySession(db, request) {
   const header = request.headers.get("Cookie") ?? "";
-  const match = header.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([a-f0-9]+)`));
+  const match = header.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([A-Za-z0-9_-]+)`));
   if (!match) return;
   try {
     await db.prepare("DELETE FROM sessions WHERE id = ?1").bind(match[1]).run();
