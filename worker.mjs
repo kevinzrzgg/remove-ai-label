@@ -196,8 +196,13 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// Shipsite's two platform modules are mounted first in fetch (below): when the
+// owner's unified bridge is bound they own sign-in and payment relay; when
+// they answer null the site's own handlers serve every route unchanged.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { handleAuthRoute } from "./backend/auth.mjs";
-import { handlePayRoute } from "./backend/pay.mjs";
+import { handlePayRoute, fulfillStripeEvent } from "./backend/pay.mjs";
 import { handleContactRoute } from "./backend/contact.mjs";
 import { handleEventsRoute } from "./backend/events.mjs";
 import { jsonReply } from "./backend/session.mjs";
@@ -228,6 +233,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform auth + payment relay before anything else: the bridge claims
+    // sign-in and relay routes when its secrets are bound, and answers null
+    // otherwise so the site's own /api handlers below keep serving them.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) return handleApiRequest(request, env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
