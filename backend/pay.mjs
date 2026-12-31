@@ -17,7 +17,7 @@
 // every binding, then run the same atomic grant (pending -> granted, keyed by
 // store, mode and order).
 
-import { jsonReply, readSession, randomToken } from "./session.mjs";
+import { jsonReply, readSession, currentSession, randomToken } from "./session.mjs";
 import { payCredentials, withKey, createCheckoutSession, portalUrlFor, findOrderByReference, verifyWebhook } from "./waffo.mjs";
 
 // Entitlements from the pricing contract (content/pricing.json). The free
@@ -215,7 +215,7 @@ export async function handlePayRoute(request, env, url) {
 
   if (path === "/api/pay/plan") {
     if (request.method !== "GET") return jsonReply({ error: "method_not_allowed" }, 405);
-    const session = db ? await readSession(db, request) : null;
+    const session = db ? await currentSession(db, request) : null;
     if (!session) return jsonReply({ paid: false, plan: "free", ...TIERS.free, limits: TIERS.free, used: { files: 0 }, plans: Object.fromEntries(Object.entries(TIERS).map(([id, t]) => [id, { ...t }])), subscription: false });
     // Bounded authenticated plan refresh: an order of this buyer that came
     // back pending is re-verified here (at most the 3 newest).
@@ -247,7 +247,7 @@ export async function handlePayRoute(request, env, url) {
     const spec = CHECKOUT_TIERS[tier];
     if (!spec) return jsonReply({ error: "unknown_plan", message: "Unknown checkout plan." }, 400);
     const origin = url.origin;
-    const session = db ? await readSession(db, request) : null;
+    const session = db ? await currentSession(db, request) : null;
     // A signed-out browser link goes to sign-in and comes back to this exact
     // URL, before prices or product config are looked at.
     if (!session && wantsHtml(request)) {
@@ -306,7 +306,7 @@ export async function handlePayRoute(request, env, url) {
     if (request.method !== "GET") return jsonReply({ error: "method_not_allowed" }, 405);
     const origin = url.origin;
     const orderId = String(url.searchParams.get("order") ?? "");
-    const session = db ? await readSession(db, request) : null;
+    const session = db ? await currentSession(db, request) : null;
     const order = orderId && db ? await loadOrder(db, orderId) : null;
     let outcome = "unverified";
     if (order && sameBuyer(order, session)) {
@@ -323,7 +323,7 @@ export async function handlePayRoute(request, env, url) {
 
   if (path === "/api/pay/portal") {
     if (request.method !== "GET") return jsonReply({ error: "method_not_allowed" }, 405);
-    const session = db ? await readSession(db, request) : null;
+    const session = db ? await currentSession(db, request) : null;
     if (!session) {
       if (wantsHtml(request)) return new Response(null, { status: 302, headers: { location: `${SIGN_IN}?returnTo=${encodeURIComponent(url.origin + "/pricing/")}`, "cache-control": "no-store" } });
       return jsonReply({ error: "sign_in_required" }, 401);
@@ -412,4 +412,92 @@ export async function handlePayRoute(request, env, url) {
   }
 
   return jsonReply({ error: "not_found" }, 404);
+}
+
+// Stripe-shaped fulfillment shared with the platform relay mount (worker.mjs
+// passes this as the relay's fulfill callback). It receives an ALREADY
+// VERIFIED event: no Stripe-Signature or relay-secret check happens here.
+// This site's own checkout runs on Waffo (the /api/pay/webhook handler
+// above), so a Stripe delivery is only ever mapped onto an order this site
+// itself saved, and every binding — project, tier, amount, currency, buyer,
+// livemode — is checked before the same atomic grant runs. Dedupe is by
+// Stripe event id and by the order's business effect (pending -> granted,
+// granted -> refunded), across webhook and relay alike.
+export async function fulfillStripeEvent(event, env) {
+  const db = env.DB;
+  if (!db || !event || typeof event !== "object" || !event.type) return false;
+  const type = String(event.type);
+  const object = event.data && typeof event.data.object === "object" ? event.data.object : null;
+  const mode = payMode(env);
+  try {
+    if (mode !== "test" && mode !== "live") return false;
+    if (/refund/.test(type)) {
+      const meta = object?.metadata && typeof object.metadata === "object" ? object.metadata : {};
+      const orderId = String(meta.shipsite_order_id ?? "");
+      let order = orderId ? await loadOrder(db, orderId) : null;
+      if (!order) {
+        const intent = String(object?.payment_intent ?? "");
+        if (intent) order = await db.prepare("SELECT * FROM orders WHERE provider_order = ?1 AND mode = ?2").bind(intent, mode).first();
+      }
+      if (!order) return { received: true, unknown_order: true };
+      if (String(meta.shipsite_project_id ?? "") && String(meta.shipsite_project_id) !== String(env.SHIPSITE_PROJECT_ID ?? "")) {
+        return { received: true, ignored: "project_mismatch" };
+      }
+      // A refund names its own ticket: retries of one refund are one event.
+      const refundId = String(object?.refunds?.data?.[0]?.id ?? event.id ?? "refund");
+      const seen = await db
+        .prepare("INSERT INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO NOTHING")
+        .bind(`stripe-${refundId}`, order.store_id, mode, order.provider_order ?? order.provider_session ?? order.id, "refund")
+        .run();
+      if (!seen.meta.changes) return { received: true, duplicate: true };
+      if (order.status !== "granted") return { received: true, ignored: `status_${order.status}` };
+      await refundOrder(db, order);
+      return { received: true, refunded: true };
+    }
+    if (type !== "checkout.session.completed" && type !== "checkout.session.async_payment_succeeded") {
+      return { received: true, unhandled: type };
+    }
+    if (!object) return false;
+    // An unpaid session stays pending; its own settled delivery grants later.
+    if (object.payment_status && object.payment_status !== "paid") return { received: true, pending: true };
+    const meta = object.metadata && typeof object.metadata === "object" ? object.metadata : {};
+    const project = String(meta.shipsite_project_id ?? "");
+    if (project && project !== String(env.SHIPSITE_PROJECT_ID ?? "")) return { received: true, ignored: "project_mismatch" };
+    if ((mode === "live") !== (object.livemode === true)) return { received: true, ignored: "mode_mismatch" };
+    // Find the saved order: metadata first, then the checkout session binding.
+    const orderId = String(meta.shipsite_order_id ?? meta.order_id ?? "");
+    let order = orderId ? await loadOrder(db, orderId) : null;
+    if (!order) {
+      order = await db.prepare("SELECT * FROM orders WHERE provider_session = ?1 AND mode = ?2").bind(String(object.id ?? ""), mode).first();
+    }
+    if (!order) return { received: true, unknown_order: true };
+    if (order.status !== "pending") return { received: true, duplicate: true };
+    if (String(meta.shipsite_tier_id ?? "") && String(meta.shipsite_tier_id) !== String(order.plan)) {
+      return { received: true, ignored: "tier_mismatch" };
+    }
+    if (object.amount_total != null && typeof order.amount_usd === "number" && Math.abs(object.amount_total / 100 - order.amount_usd) > 0.005) {
+      return { received: true, ignored: "amount_mismatch" };
+    }
+    if (typeof object.currency === "string" && typeof order.currency === "string" && object.currency.toLowerCase() !== order.currency.toLowerCase()) {
+      return { received: true, ignored: "currency_mismatch" };
+    }
+    const buyerEmail = String(object.customer_details?.email ?? object.customer_email ?? "");
+    if (buyerEmail && order.user_id) {
+      const buyer = await db.prepare("SELECT email FROM users WHERE id = ?1").bind(order.user_id).first();
+      if (buyer?.email && String(buyer.email).toLowerCase() !== buyerEmail.toLowerCase()) {
+        return { received: true, ignored: "buyer_mismatch" };
+      }
+    }
+    const seen = await db
+      .prepare("INSERT INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO NOTHING")
+      .bind(`stripe-${event.id}`, order.store_id, mode, String(object.id ?? ""), "purchase")
+      .run();
+    if (!seen.meta.changes) return { received: true, duplicate: true };
+    const granted = await grantOrder(db, order);
+    if (!granted) return false;
+    return { received: true, granted: true };
+  } catch (error) {
+    console.error("stripe_fulfill_error", String(error?.message ?? error).slice(0, 160));
+    return false;
+  }
 }

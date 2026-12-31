@@ -6,7 +6,9 @@
 import {
   createSession,
   clearedCookies,
+  currentSession,
   destroySession,
+  destroyPlatformSession,
   jsonReply,
   randomId,
   randomToken,
@@ -152,7 +154,10 @@ export async function handleAuthRoute(request, env, url) {
   }
 
   if (path === "/api/auth/me" && request.method === "GET") {
-    const session = db ? await readSession(db, request) : null;
+    // The platform broker session (shipsite_sessions) and the site's own
+    // legacy session both resolve here, so the account view never disagrees
+    // with the tool's plan reads.
+    const session = db ? await currentSession(db, request) : null;
     if (!session) {
       // 401 without a session; the body still says the signed-out state for
       // any probe that reads it (backend-contract.md).
@@ -170,6 +175,9 @@ export async function handleAuthRoute(request, env, url) {
   }
 
   if (path === "/api/auth/logout" && request.method === "POST") {
+    // Both session layers end: the platform broker row (shipsite_sessions)
+    // when one is bound, and always the site's own legacy session.
+    if (db) await destroyPlatformSession(db, request);
     if (db) await destroySession(db, request);
     if (wantsBrowserNavigation(request)) return redirectTo(`${origin}/`, 303, clearedCookies());
     return jsonReply({ ok: true }, 200, clearedCookies());
