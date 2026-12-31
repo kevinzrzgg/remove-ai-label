@@ -197,7 +197,9 @@ async function retainedStyle(request, response, env, ctx) {
 }
 
 import { handleAuthRoute } from "./backend/auth.mjs";
-import { handlePayRoute } from "./backend/pay.mjs";
+import { handlePayRoute, fulfillStripeEvent } from "./backend/pay.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { handleContactRoute } from "./backend/contact.mjs";
 import { handleEventsRoute } from "./backend/events.mjs";
 import { jsonReply } from "./backend/session.mjs";
@@ -228,6 +230,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // The platform's read-only auth and relay modules run first, before the
+    // site's own handlers. When the broker bindings are absent both return
+    // null and the site's own /api/auth/* and /api/pay/* routes take over.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) return handleApiRequest(request, env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);

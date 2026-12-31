@@ -60,15 +60,60 @@ export function clearedCookies() {
   return [cookieFor(SESSION_COOKIE, "", 0), cookieFor(HINT_COOKIE, "", 0)];
 }
 
+// SHA-256 hex of the cookie token — the key the platform's auth module writes
+// into shipsite_sessions (migrations/0007_shipsite_sessions.sql).
+async function tokenHashHex(token) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  let hex = "";
+  for (const b of new Uint8Array(digest)) hex += b.toString(16).padStart(2, "0");
+  return hex;
+}
+
+async function readBrokerSession(db, token) {
+  let row;
+  try {
+    row = await db
+      .prepare("SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?1")
+      .bind(await tokenHashHex(token))
+      .first();
+  } catch {
+    return null; // table absent: legacy sessions are the only store
+  }
+  if (!row) return null;
+  const expires = String(row.expires_at ?? "");
+  if (!expires || expires < new Date().toISOString()) return null;
+  // The platform module keys its rows by the Google subject; resolve the site's
+  // own user (plan comes from the site's users/plans tables) when it exists.
+  let user = null;
+  try {
+    user = await db
+      .prepare("SELECT id, email, plan FROM users WHERE google_sub = ?1 OR email = ?2 LIMIT 1")
+      .bind(row.user_sub, row.user_email)
+      .first();
+  } catch { /* users table optional: a plain broker session still signs in */ }
+  return {
+    session_id: row.id,
+    expires_at: row.expires_at,
+    user_id: user?.id ?? ("usr_" + String(row.user_sub ?? "")),
+    email: user?.email ?? row.user_email ?? "",
+    plan: user?.plan ?? "free",
+  };
+}
+
 export async function readSession(db, request) {
   const header = request.headers.get("Cookie") ?? "";
   const match = header.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([A-Za-z0-9_-]+)`));
   if (!match) return null;
+  const token = match[1];
+  // Platform broker sessions first (keep them valid even if the broker pair is
+  // later unbound), then the site's own legacy sessions table.
+  const broker = await readBrokerSession(db, token);
+  if (broker) return broker;
   const row = await db
     .prepare(
       "SELECT s.id AS session_id, s.expires_at, u.id AS user_id, u.email, u.plan FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?1",
     )
-    .bind(match[1])
+    .bind(token)
     .first();
   if (!row || row.expires_at < new Date().toISOString()) return null;
   return row;
@@ -81,6 +126,12 @@ export async function destroySession(db, request) {
   try {
     await db.prepare("DELETE FROM sessions WHERE id = ?1").bind(match[1]).run();
   } catch { /* a lost session row is not a sign-out failure */ }
+  try {
+    await db
+      .prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1")
+      .bind(await tokenHashHex(match[1]))
+      .run();
+  } catch { /* broker rows or the table itself may be absent */ }
 }
 
 /** True when the request is a browser navigation (form post or link) rather than a page fetch. */

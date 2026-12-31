@@ -192,6 +192,122 @@ async function verifyOrder(env, order) {
   return { ok: true, orderId: s.orderId };
 }
 
+// --- Stripe fulfillment (shared with the platform relay) ---------------------
+// The relay receiver (lib/shipsite-relay.mjs) verifies OWNER_RELAY_SECRET and
+// hands us an ALREADY VERIFIED Stripe event; the direct webhook stays Waffo.
+// This function never checks a secret itself. It matches the event to this
+// site's saved checkout (project metadata + order reference), checks tier,
+// period, currency and amount, and runs the same atomic grant/refund as the
+// Waffo webhook. Dedupe is by Stripe event id (pay_events) and by business
+// effect (the pending -> granted / granted -> refunded row moves). Unrelated
+// or mismatched notifications are acknowledged without side effects; a real
+// failure throws or returns false, never a receipt.
+
+function stripeReceipt(extra) {
+  return { received: true, ...extra };
+}
+
+function stripeMoney(data) {
+  const amount = Number(data?.amount_total ?? NaN);
+  return {
+    currency: String(data?.currency ?? "").toUpperCase(),
+    amountUsd: Number.isFinite(amount) ? amount / 100 : NaN,
+  };
+}
+
+async function recordStripeEvent(db, event, kind, providerOrder) {
+  try {
+    await db
+      .prepare("INSERT OR IGNORE INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(`stripe:${event.id}`, "stripe-relay", "relay", providerOrder ?? "", kind)
+      .run();
+  } catch { /* business-effect dedupe below still holds */ }
+}
+
+async function grantStripeCheckout(db, env, event, session) {
+  const meta = session?.metadata ?? {};
+  const projectId = String(meta.shipsite_project_id ?? "");
+  if (projectId !== String(env.SHIPSITE_PROJECT_ID ?? "")) return stripeReceipt({ reason: "project_mismatch" });
+  const reference = String(session.client_reference_id ?? meta.order_id ?? "");
+  if (!reference) return stripeReceipt({ reason: "missing_order_reference" });
+  const tier = String(meta.shipsite_tier_id ?? "");
+  const spec = CHECKOUT_TIERS[tier];
+  if (!spec) return stripeReceipt({ reason: "unknown_plan" });
+  const order = await db.prepare("SELECT * FROM orders WHERE merchant_reference = ?1").bind(reference).first();
+  if (!order) return stripeReceipt({ reason: "unknown_order" });
+  if (order.project_id && String(order.project_id) !== projectId) return stripeReceipt({ reason: "project_mismatch" });
+  if (order.plan !== tier) return stripeReceipt({ reason: "plan_mismatch" });
+  if (order.status !== "pending") return stripeReceipt({ duplicate: true });
+  // Wrong periods and missing prices never grant.
+  const period = String(meta.period ?? meta.shipsite_period ?? "");
+  if (period && period !== spec.period) return stripeReceipt({ reason: "period_mismatch" });
+  const money = stripeMoney(session);
+  if (!money.currency || money.currency !== String(order.currency ?? "").toUpperCase()) return stripeReceipt({ reason: "currency_mismatch" });
+  if (!Number.isFinite(money.amountUsd) || Math.abs(money.amountUsd - order.amount_usd) > 0.005) return stripeReceipt({ reason: "amount_mismatch" });
+  if (spec.kind === "subscription" && !session.subscription) return stripeReceipt({ reason: "missing_subscription" });
+  const providerOrder = String(session.id ?? "");
+  await db.prepare("UPDATE orders SET provider_order = ?2 WHERE id = ?1 AND (provider_order IS NULL OR provider_order = ?2)")
+    .bind(order.id, providerOrder).run();
+  const granted = await grantOrder(db, order);
+  if (!granted) return false;
+  await recordStripeEvent(db, event, "purchase", providerOrder);
+  return stripeReceipt({ granted: true, order_id: order.id });
+}
+
+function stripeRefundInfo(type, data) {
+  if (String(type).startsWith("charge.")) {
+    const refunds = Array.isArray(data?.refunds?.data) ? data.refunds.data : [];
+    const r = refunds[0] ?? {};
+    return {
+      id: String(r.id ?? ""),
+      charge: String(data?.id ?? ""),
+      metadata: r.metadata ?? data?.metadata ?? {},
+    };
+  }
+  return { id: String(data?.id ?? ""), charge: String(data?.charge ?? ""), metadata: data?.metadata ?? {} };
+}
+
+async function refundStripeCharge(db, env, event, data) {
+  const info = stripeRefundInfo(event?.type, data);
+  const meta = info.metadata ?? {};
+  const projectId = String(meta.shipsite_project_id ?? "");
+  if (projectId && projectId !== String(env.SHIPSITE_PROJECT_ID ?? "")) return stripeReceipt({ reason: "project_mismatch" });
+  let order = null;
+  if (info.charge) order = await db.prepare("SELECT * FROM orders WHERE provider_order = ?1").bind(info.charge).first();
+  if (!order) {
+    const reference = String(meta.order_id ?? meta.client_reference_id ?? "");
+    if (reference) order = await db.prepare("SELECT * FROM orders WHERE merchant_reference = ?1").bind(reference).first();
+  }
+  if (!order) return stripeReceipt({ reason: "unknown_order" });
+  if (order.status !== "granted" && order.status !== "pending") return stripeReceipt({ duplicate: true });
+  await refundOrder(db, order);
+  if (info.id) {
+    try {
+      await db.prepare("INSERT OR IGNORE INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5)")
+        .bind(`stripe:refund:${info.id}`, "stripe-relay", "relay", info.charge, "refund").run();
+    } catch { /* business-effect dedupe above still holds */ }
+  }
+  await recordStripeEvent(db, event, "refund", info.charge);
+  return stripeReceipt({ refunded: true, order_id: order.id });
+}
+
+export async function fulfillStripeEvent(event, env) {
+  const db = env.DB;
+  if (!db) return false;
+  const type = String(event?.type ?? "");
+  const data = event?.data?.object ?? {};
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+    // An unpaid session stays pending until async payment succeeds.
+    if (String(data?.payment_status ?? "unpaid") !== "paid") return stripeReceipt({ pending: true });
+    return grantStripeCheckout(db, env, event, data);
+  }
+  if (type === "charge.refunded" || type === "refund.created" || type === "refund.updated") {
+    return refundStripeCharge(db, env, event, data);
+  }
+  // Unrelated notification: acknowledge it, touch nothing.
+  return stripeReceipt({ unhandled: type || "unknown" });
+}
+
 export async function handlePayRoute(request, env, url) {
   const db = env.DB;
   const path = url.pathname;
