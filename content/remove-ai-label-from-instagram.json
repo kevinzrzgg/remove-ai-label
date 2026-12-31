@@ -102,7 +102,7 @@
       ]
     },
     {
-      "id": "if-the-label-still-appears",
+      "id": "what-cleaning-cannot-remove",
       "title": "What cleaning cannot remove, and what can still trigger the label",
       "body": "This cleaner exists for real photos that were labeled by mistake. Alongside the metadata, Meta runs its own image classifier on the picture itself, so a photo stripped of every triggering field can still be labeled without any metadata to point at. We will not tell you the label can't come back, because that would not be true — what cleaning removes is the file-based reason for the label. Facebook applies the same kind of label by the same rules: its walkthrough is [how to remove the AI info label from a Facebook post](/remove-ai-label-from-facebook-post/).",
       "items": [
