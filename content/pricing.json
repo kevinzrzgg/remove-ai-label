@@ -1,8 +1,8 @@
 {
   "title": "Remove AI Label Pricing: Batch AI Label Remover Plans",
-  "description": "Pricing for the batch AI label remover. Start free today; Pro, Studio and a one-off 100-file pack open for purchase later at the prices shown.",
+  "description": "Pricing for the batch AI label remover. Start free today; Pro, Studio and a one-off 100-file pack add batches, large videos and reports at the prices shown.",
   "h1": "Pricing for the batch AI label remover",
-  "heroText": "These plans are for people who clean real photos and videos before posting and want to do a whole set at once. One file at a time stays free on the [home page](/); the plans below add batches, large videos and reports once they open.",
+  "heroText": "These plans are for people who clean real photos and videos before posting and want to do a whole set at once. One file at a time stays free on the [home page](/); the plans below add batches, large videos and reports.",
   "ctas": [
     {
       "label": "Start free — no sign-in",
@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "body": "Pick monthly or yearly; yearly is shown as its monthly price. The one-off pack sits beside the subscriptions, and every plan cleans with nothing uploaded. None of the paid plans is on sale yet — the site launches free first, so each paid plan below is marked Coming soon at the price it will open at.",
+      "body": "Pro and Studio each come in monthly or yearly billing: the Monthly/Yearly switch on a card swaps that card between its monthly price and what the yearly plan works out at per month. A yearly plan is billed once a year and renews at the same yearly price. The one-off pack sits beside the subscriptions, and every plan cleans with nothing uploaded.",
       "id": "plans",
       "items": [
         {
@@ -20,15 +20,15 @@
           "title": "Free"
         },
         {
-          "body": "Coming soon: $7 a month — the first month $1 for new customers — or $70 a year, billed yearly, which works out at $5.83 a month (save 17%). Made for a wedding album or a client's folder: drop the whole set at once, clean it in one pass, download the batch when it finishes. Cancel whenever the job is done.",
+          "body": "Made for a wedding album or a client's folder: drop the whole set at once, clean it in one pass, download the batch when it finishes. Cancel whenever the job is done; a yearly plan renews at $70 a year unless you cancel first.",
           "title": "Pro"
         },
         {
-          "body": "Coming soon: $14 a month, and one payment of $140 covers a whole year. Made for a studio's daily output: every file from a full shoot or a long video, cleaned in one pass while you start the next job.",
+          "body": "Made for a studio's daily output: every file from a full shoot or a long video, cleaned in one pass while you start the next job. A yearly plan renews at $140 a year unless you cancel first.",
           "title": "Studio"
         },
         {
-          "body": "Coming soon: $5 once, and it never renews. Buy it for one album of up to 100 files, and the credits wait until your next set comes up.",
+          "body": "Buy it for one album of up to 100 files, and the credits wait until your next set comes up. It is charged once and never renews.",
           "title": "100 Files"
         }
       ],
@@ -115,10 +115,10 @@
   "faq": [
     {
       "answer": "New customers only. It applies to the Pro monthly plan and renews at $7 a month afterwards. It is not offered again after a cancellation, so a returning customer pays $7 from their first month.",
-      "question": "Who gets the $1 first month?"
+      "question": "Who gets the $2 first month?"
     },
     {
-      "answer": "Not yet. The site launches free first, and the paid plans open for purchase later at exactly the prices shown above. Until then nothing can be bought here: the tool runs with no sign-up and no card.",
+      "answer": "Yes. Choose a plan above and follow its checkout: it signs you in first so the plan attaches to your account, and the paid features unlock as soon as the payment clears. The free tool keeps running with no sign-up and no card.",
       "question": "Can I buy a plan today?"
     },
     {

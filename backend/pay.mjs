@@ -260,7 +260,7 @@ export async function handlePayRoute(request, env, url) {
       return unavailable(request, origin, "unavailable");
     }
     const mode = payMode(env);
-    // The pro intro offer ($1 first month) is the platform's own trial price on
+    // The pro intro offer ($2 first month) is the platform's own trial price on
     // the live pro product, for a first-time buyer only: a visitor who has an
     // order that was ever paid or refunded does not get it again.
     let intro = false;
@@ -273,7 +273,7 @@ export async function handlePayRoute(request, env, url) {
     // Persist the opaque order before any redirect.
     await db
       .prepare("INSERT INTO orders (id, user_id, project_id, store_id, mode, plan, period, product_id, amount_usd, currency, merchant_reference, status, provider_session) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, 'pending', NULL)")
-      .bind(orderId, session.user_id, env.SHIPSITE_PROJECT_ID ?? "", env.WAFFO_STORE_ID, mode, tier, spec.period, productId, intro ? 1 : spec.amount_usd, spec.currency, reference)
+      .bind(orderId, session.user_id, env.SHIPSITE_PROJECT_ID ?? "", env.WAFFO_STORE_ID, mode, tier, spec.period, productId, intro ? 2 : spec.amount_usd, spec.currency, reference)
       .run();
     try {
       const data = await withKey(env, (creds) =>
