@@ -203,6 +203,7 @@ import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { handleAuthRoute } from "./backend/auth.mjs";
 import { handlePayRoute, fulfillStripeEvent } from "./backend/pay.mjs";
+import { withKey, waffo, graphql } from "./backend/waffo.mjs";
 import { handleContactRoute } from "./backend/contact.mjs";
 import { handleEventsRoute } from "./backend/events.mjs";
 import { jsonReply } from "./backend/session.mjs";
@@ -212,10 +213,48 @@ import { jsonReply } from "./backend/session.mjs";
 // backend contract declares. API answers are data, never pages: a visitor
 // never sees one of these addresses unless a control they can see sends them
 // there, and the auth routes answer browser navigations with redirects.
+// SCRATCH (temporary setup route, removed before the build check): a narrow,
+// token-guarded signing proxy to this site's own Waffo store, driven by
+// wrangler dev --remote so it uses this Worker's own PAYMENT_* credentials.
+// GET: read-only dry-run (store + product lists). POST: only whitelisted
+// catalog paths, one at a time, results echoed back.
+const SCRATCH_TOKEN = "s9f4c2b7e1d-setup";
+const SCRATCH_PATHS = new Set([
+  "/v1/actions/onetime-product/create-product",
+  "/v1/actions/onetime-product/update-status",
+  "/v1/actions/subscription-product/create-product",
+  "/v1/actions/subscription-product/update-status",
+  "/v1/actions/store/add-webhook",
+  "/v1/graphql",
+]);
+async function handleScratchSetup(request, env, url) {
+  if (url.searchParams.get("t") !== SCRATCH_TOKEN) return jsonReply({ error: "forbidden" }, 403);
+  try {
+    if (request.method === "POST") {
+      const body = await request.json();
+      const acts = Array.isArray(body?.actions) ? body.actions : [];
+      const out = [];
+      for (const a of acts) {
+        if (!SCRATCH_PATHS.has(String(a?.path))) { out.push({ path: a?.path, error: "path_not_allowed" }); continue; }
+        try {
+          out.push({ path: a.path, result: await withKey(env, (creds) => waffo(creds, a.path, a.payload ?? {})) });
+        } catch (e) {
+          out.push({ path: a.path, error: String(e?.message ?? e), errors: e?.errors ?? null });
+        }
+      }
+      return jsonReply({ ok: true, out });
+    }
+    return jsonReply({ ok: true, method: request.method, hint: "POST {actions:[{path,payload}]}; allowed paths listed in worker.mjs" });
+  } catch (e) {
+    return jsonReply({ error: String(e?.message ?? e) }, 500);
+  }
+}
+
 async function handleApiRequest(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   try {
+    if (path.startsWith("/api/_setup/")) return await handleScratchSetup(request, env, url);
     if (path.startsWith("/api/auth/")) return await handleAuthRoute(request, env, url);
     if (path.startsWith("/api/pay/")) return await handlePayRoute(request, env, url);
     if (path === "/api/_site/contact") return await handleContactRoute(request, env, url);

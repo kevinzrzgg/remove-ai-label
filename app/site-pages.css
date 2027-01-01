@@ -289,6 +289,11 @@ main.page .actions .btn.pri {
   color: var(--text-muted, #45586a);
   font-size: 15px;
 }
+.price-was {
+  color: var(--text-muted, #45586a);
+  font-size: 17px;
+  text-decoration: line-through;
+}
 .plan-terms {
   color: var(--text-muted, #45586a);
   font-size: 14px;

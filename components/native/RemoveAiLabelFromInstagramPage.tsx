@@ -42,6 +42,9 @@ export function RemoveAiLabelFromInstagramPage({
   const t = uiStringsFor(config.language);
   const cta = content.ctas[0];
   const ready = content.sections.find((s) => s.id === "ready");
+  const updated = config.routes?.find(
+    (r) => r.path === "/remove-ai-label-from-instagram/",
+  )?.lastModified;
 
   const cardsSection = (s: PageSection) => (
     <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
@@ -148,6 +151,9 @@ export function RemoveAiLabelFromInstagramPage({
       <main id="main" className="wrap page">
         <header className="doc-head">
           <h1>{content.h1}</h1>
+          {updated ? (
+            <p className="doc-updated">Last updated {updated}</p>
+          ) : null}
         </header>
 
         <CleanMetadataTool strings={t} />

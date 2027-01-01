@@ -78,6 +78,11 @@
       ]
     },
     {
+      "id": "if-the-label-still-appears",
+      "title": "If the label still appears afterwards",
+      "body": "If the label comes back on the repost, check the file first: Instagram labels the copy sitting on its servers, so uploading the original from the camera roll by mistake keeps the label — repost the cleaned file from the steps above, not the one you scanned. If the cleaned copy itself is still labeled, the trigger was the picture, not the metadata: Meta runs its own image classifier on the photo alongside the metadata check, and what this clean removes is the file-based reason for the label, nothing more."
+    },
+    {
       "id": "repost",
       "title": "Already posted? Delete the post, then republish the clean copy",
       "body": "Cleaning the file cannot reach a post that is already live: the label was attached to the upload sitting on Instagram's servers. So the honest answer to how to remove AI content from Instagram starts with the file you still have: delete the labeled post, upload the cleaned file from step three, and check the repost before you move on. Copy the caption and save any comment you want to keep first: a republished post starts fresh."
