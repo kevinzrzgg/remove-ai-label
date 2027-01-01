@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import { BuyClick } from "@/components/BuyClick";
 import { SiteEvents } from "@/components/SiteEvents";
 import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
@@ -55,6 +56,7 @@ export function SiteHeader({
 
   return (
     <header className="site-header">
+      <BuyClick />
       <SiteEvents />
       <a className="skip" href="#main">
         {t.skipToContent}

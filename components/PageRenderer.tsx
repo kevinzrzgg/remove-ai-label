@@ -18,11 +18,6 @@ import { nativeRoutes } from "./native/registry";
 // on a tool action includes keyboard activation and taps on a nested icon.
 const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;var edited=false;function edit(){edited=true}["input","change","drop","paste"].forEach(function(type){addEventListener(type,edit,true)});addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest('[data-operation] button,[data-operation] [role="button"],[data-tool-action],[data-export]'))edit()},true);function once(){if(edited)return;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
 
-// First-party "clicked buy" moment. The platform funnel navigates a trusted
-// checkout click inside its own capture listener, so a later listener never
-// runs. This script is in the head and registers first.
-const CLICKED_BUY_SCRIPT = `(function(){try{var NAME=/^[a-z][a-z0-9_]{1,39}$/;var VAL=/^[\\x20-\\x7e]{1,120}$/;function field(value){var text=String(value==null?"":value).trim();return VAL.test(text)?text:""}addEventListener("click",function(event){var target=event.target;if(!target||!target.closest)return;var control=target.closest("[data-shipsite-checkout]");if(!control||control.closest("[disabled], [aria-disabled='true']"))return;var plan=field(control.getAttribute("data-product"));if(!plan)return;var period=field(control.getAttribute("data-billing-period"));var label=field(control.getAttribute("aria-label")||control.textContent);var props={plan_id:plan,label:label||plan};if(period)props.billing_period=period;var payload=JSON.stringify({name:"clicked_buy",path:location.pathname,props:props});try{if(navigator.sendBeacon&&navigator.sendBeacon("/api/_site/events",new Blob([payload],{type:"application/json"})))return}catch(e){}try{fetch("/api/_site/events",{method:"POST",body:payload,keepalive:true,headers:{"content-type":"application/json"}})}catch(e){}},true)}catch(e){}})();`;
-
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
 }
@@ -388,7 +383,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     <html lang={pageLanguage}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: CLICKED_BUY_SCRIPT }} />
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
