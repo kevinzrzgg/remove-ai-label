@@ -222,8 +222,10 @@ const SCRATCH_TOKEN = "s9f4c2b7e1d-setup";
 const SCRATCH_PATHS = new Set([
   "/v1/actions/onetime-product/create-product",
   "/v1/actions/onetime-product/update-status",
+  "/v1/actions/onetime-product/publish-product",
   "/v1/actions/subscription-product/create-product",
   "/v1/actions/subscription-product/update-status",
+  "/v1/actions/subscription-product/publish-product",
   "/v1/actions/store/add-webhook",
   "/v1/graphql",
 ]);
