@@ -392,6 +392,11 @@ export async function handlePayRoute(request, env, url) {
       if (buyer && String(buyer.email).toLowerCase() !== email.toLowerCase()) return jsonReply({ ok: true, ignored: "buyer_mismatch" });
     }
     const refunded = /refund/i.test(kind);
+    // A purchase delivery for an order this site already granted is a retry
+    // of a delivery whose grant already happened (e.g. the return page
+    // settled first): acknowledged as a duplicate, no side effects, no
+    // second grant.
+    if (!refunded && order.status === "granted") return jsonReply({ ok: true, duplicate: true });
     if (refunded) {
       // A refund names its own ticket: retries of one refund are one event.
       const seen = await db.prepare("INSERT INTO pay_events (id, store_id, mode, provider_order, kind) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO NOTHING").bind(`ev-${order.id}-refund-${refundId || "refund"}`, env.WAFFO_STORE_ID, mode, providerOrder || order.provider_session, "refund").run();
