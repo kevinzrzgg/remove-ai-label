@@ -44,7 +44,7 @@ const primary = {
   planBillingToggle: "Billing period",
   planPerMonth: "a month",
   planOnce: "once",
-  planIntroTag: "First-month offer",
+  planIntroTag: "First month $2",
   planIntroPro: "$2 for your first month, new customers only, then $7 a month. Cancel anytime.",
   planProYearly: "$5.83 a month, save 17%",
   planProYearlyTerms: "Billed $70 yearly",

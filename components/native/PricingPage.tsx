@@ -128,7 +128,8 @@ export function PricingPage({
                 </div>
               ) : (
                 <div className="plan-price">
-                  <span className="price-big">$7</span>
+                  <span className="price-big">$2</span>
+                  <s className="price-was">$7</s>
                   <span className="price-unit">{t.planPerMonth}</span>
                   <span className="trial-tag">{t.planIntroTag}</span>
                 </div>
