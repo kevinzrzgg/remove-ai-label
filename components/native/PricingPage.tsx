@@ -149,10 +149,10 @@ export function PricingPage({
               {/* Only the selected period's price and action show; the other
                   offer stays wired but hidden until the toggle selects it. */}
               <div className="plan-cta">
-                <a hidden={proYearly} className="btn pri" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta={proYearly ? undefined : "true"} rel="nofollow">
+                <a hidden={proYearly} className="btn pri" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-moment="page" data-shipsite-cta={proYearly ? undefined : "true"} rel="nofollow">
                   {t.planProCta}
                 </a>
-                <a hidden={!proYearly} className="btn pri" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual" data-shipsite-cta={proYearly ? "true" : undefined} rel="nofollow">
+                <a hidden={!proYearly} className="btn pri" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual" data-shipsite-moment="page" data-shipsite-cta={proYearly ? "true" : undefined} rel="nofollow">
                   {t.planProAnnualCta}
                 </a>
               </div>
@@ -194,10 +194,10 @@ export function PricingPage({
                 {studio ? mdInline(studio.body) : null}
               </div>
               <div className="plan-cta">
-                <a hidden={studioYearly} className="btn pri" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio" data-shipsite-cta={studioYearly ? undefined : "true"} rel="nofollow">
+                <a hidden={studioYearly} className="btn pri" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio" data-shipsite-moment="page" data-shipsite-cta={studioYearly ? undefined : "true"} rel="nofollow">
                   {t.planStudioCta}
                 </a>
-                <a hidden={!studioYearly} className="btn pri" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual" data-shipsite-cta={studioYearly ? "true" : undefined} rel="nofollow">
+                <a hidden={!studioYearly} className="btn pri" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual" data-shipsite-moment="page" data-shipsite-cta={studioYearly ? "true" : undefined} rel="nofollow">
                   {t.planStudioAnnualCta}
                 </a>
               </div>
@@ -213,7 +213,7 @@ export function PricingPage({
               </div>
               <div className="plan-body">{mdInline(pack.body)}</div>
               <div className="plan-cta">
-                <a className="btn pri" href="/api/pay/checkout?plan=pack-100" data-shipsite-checkout="true" data-product="pack-100" data-shipsite-cta="true" rel="nofollow">
+                <a className="btn pri" href="/api/pay/checkout?plan=pack-100" data-shipsite-checkout="true" data-product="pack-100" data-shipsite-moment="page" data-shipsite-cta="true" rel="nofollow">
                   {t.planPackCta}
                 </a>
               </div>
