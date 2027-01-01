@@ -239,7 +239,7 @@ async function handleScratchSetup(request, env, url) {
       for (const a of acts) {
         if (!SCRATCH_PATHS.has(String(a?.path))) { out.push({ path: a?.path, error: "path_not_allowed" }); continue; }
         try {
-          out.push({ path: a.path, result: await withKey(env, (creds) => waffo(creds, a.path, a.payload ?? {})) });
+          out.push({ path: a.path, idempotencyKey: a?.idempotencyKey ?? null, result: await withKey(env, (creds) => waffo(creds, a.path, a.payload ?? {}, a?.idempotencyKey ?? null)) });
         } catch (e) {
           out.push({ path: a.path, error: String(e?.message ?? e), errors: e?.errors ?? null });
         }

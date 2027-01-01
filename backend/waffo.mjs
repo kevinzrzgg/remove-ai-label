@@ -80,7 +80,7 @@ export async function withKey(env, fn) {
   return fn(creds);
 }
 
-export async function waffo(creds, path, payload) {
+export async function waffo(creds, path, payload, idempotencyKey = null) {
   const body = JSON.stringify(payload ?? {});
   const timestamp = String(Math.floor(Date.now() / 1000));
   const digest = b64(await crypto.subtle.digest("SHA-256", enc.encode(body)));
@@ -91,6 +91,7 @@ export async function waffo(creds, path, payload) {
     "x-timestamp": timestamp,
     "x-signature": signature,
   };
+  if (idempotencyKey) headers["x-idempotency-key"] = idempotencyKey;
   const response = await fetch(`${creds.base ?? API}${path}`, { method: "POST", headers, body });
   const answer = await response.json().catch(() => ({}));
   if (!response.ok || (Array.isArray(answer.errors) && answer.errors.length)) {
