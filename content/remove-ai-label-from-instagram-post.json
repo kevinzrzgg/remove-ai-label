@@ -1,0 +1,122 @@
+{
+  "title": "How to Remove AI Content Label from an Instagram Post",
+  "description": "The AI content label on your Instagram post can be removed from the post's three-dot menu, or by cleaning the file's metadata and re-uploading the clean copy. Real steps, no app install.",
+  "h1": "How to Remove AI Content Label from an Instagram Post",
+  "heroText": "Two routes that actually work: take the label off through Instagram's own menu when it offers the option, or clean the metadata the label was read from and re-upload a clean copy — free, in your browser.",
+  "ctas": [
+    {
+      "label": "Clean your photo in the browser tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-two-routes",
+      "title": "The two routes to a post without the AI content label",
+      "body": "Instagram writes the label onto the post after it checks your file, so the fix starts either inside the app or inside the file. Route one is the post's own three-dot menu, where Meta explains the label and sometimes lets you remove it on the spot. Route two is the file itself: the label is driven by what Instagram reads in the photo's metadata, so cleaning those fields and re-uploading a clean copy removes the reason the label appeared. Start with route one — it takes a minute — and fall back to route two when the app offers nothing."
+    },
+    {
+      "id": "three-dot-menu",
+      "title": "First try: remove the label from the post's three-dot menu",
+      "body": "Meta documents the [AI info label and its 'Why am I seeing this?' path](https://help.instagram.com/) in the Help Center. If you are the one who posted, this is where a removal option can appear:",
+      "steps": [
+        {
+          "title": "Open your post and tap the three-dot menu",
+          "body": "On your own post, the three dots above the photo or video open the post's action menu. On someone else's post you only get report and share options — the label controls belong to the account that published it."
+        },
+        {
+          "title": "Choose “Why am I seeing this?” or the AI info explanation",
+          "body": "Meta attaches this entry to labeled posts to say what triggered the label — its own detection of AI markers in the content, per [Meta's announcement of the label](https://about.fb.com/news/2024/04/metas-ai-generated-labels/)."
+        },
+        {
+          "title": "Use the remove option if the menu offers one",
+          "body": "When Meta's check was a false positive on your real photo, the flow can let you remove or edit the AI info label right there. If it does, confirm and re-check the post after a few minutes."
+        },
+        {
+          "title": "If no option appears, the reason is in the file",
+          "body": "When the label came from what the upload itself carries — a content-credentials manifest or an AI source tag in the metadata — the app gives you nothing to tap. That is the fallback below."
+        }
+      ]
+    },
+    {
+      "id": "why-no-option",
+      "title": "Why editing the post cannot swap the file",
+      "body": "Instagram's Edit changes the caption, alt text and tags — it never replaces the photo or video itself, and there is no re-upload-in-place. So once the label sits on a published post, the only honest swap is delete the post, prepare a clean file, and publish the clean copy. Save the caption and note any comments you want to keep first: a republished post starts fresh, without its likes, comments or reach."
+    },
+    {
+      "id": "clean-and-reupload",
+      "title": "The fallback: clean the metadata, then re-upload",
+      "body": "The [browser tool on the home page](/) does the file half of the job without installing anything and without uploading your photo to a server:",
+      "steps": [
+        {
+          "title": "Drop the original file into the tool",
+          "body": "The scan lists every AI and provenance field it finds — the C2PA manifest, an IPTC DigitalSourceType tag, XMP AI edit history or EXIF software entries — before it changes anything."
+        },
+        {
+          "title": "Run the clean and download the copy",
+          "body": "The tool strips those triggering fields from your copy and leaves the pixels byte-for-byte untouched, then the receipt and re-scan show you exactly what was removed and what is left."
+        },
+        {
+          "title": "Delete the labeled post",
+          "body": "The label is attached to the upload sitting on Instagram's servers, so the old post keeps it no matter what you do to your local file."
+        },
+        {
+          "title": "Upload the cleaned copy as a new post",
+          "body": "Publish the file you downloaded, not the original from the camera roll — re-uploading the same original hands Instagram the same metadata and the label comes straight back."
+        }
+      ]
+    },
+    {
+      "id": "what-triggers-the-label",
+      "title": "What puts the AI content label on a post",
+      "body": "Meta applies the label when its checks find AI markers, and [its Help Center](https://help.instagram.com/) describes the label as tied to AI-generated or AI-edited content. In practice the triggers it reads in a file are:",
+      "items": [
+        {
+          "title": "A C2PA manifest",
+          "body": "A content-credentials block that AI tools and some editors attach to record a file's origin and edit history."
+        },
+        {
+          "title": "An IPTC DigitalSourceType tag",
+          "body": "The value trainedAlgorithmicMedia marks the file as descending from generated content."
+        },
+        {
+          "title": "XMP AI edit history",
+          "body": "Edit records naming an AI feature that touched the file on its way to the upload."
+        },
+        {
+          "title": "EXIF software fields",
+          "body": "A software entry naming an AI editor is enough on its own for the label."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What cleaning cannot promise",
+      "body": "Cleaning removes the file-based reason for the label; it does not overrule Instagram's own judgement of the picture. Meta also runs detection on the image itself, so a photo stripped of every triggering field can still be labeled without any metadata left to point at. Watermarks baked into the pixels — SynthID and visible overlays — stay, because the cleaner never touches image data. This tool is for real photos that were labeled by mistake, not for passing generated images off as genuine ones."
+    },
+    {
+      "id": "ready",
+      "title": "Clean your Instagram photo now",
+      "body": "The [tool on the home page](/) reads and cleans the file in your browser in one pass, with nothing uploaded and no sign-up for the first files each month. Drop the labeled photo in, download the clean copy, and republish it on Instagram — that is the whole of route two."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I remove the AI content label from an Instagram post?",
+      "answer": "Open your post, tap the three-dot menu and choose “Why am I seeing this?” — if Meta offers a remove option there, use it. If not, the trigger is in the file's metadata: clean the photo with the [browser tool](/), delete the labeled post, and upload the cleaned copy as a new post."
+    },
+    {
+      "question": "Can I edit an Instagram post to replace the photo with a clean version?",
+      "answer": "No. Instagram's edit options change the caption, alt text and tags, never the file itself. There is no replace-in-place, so swapping a labeled upload for a cleaned copy means deleting the post and publishing the clean file as a new one."
+    },
+    {
+      "question": "Why is there no “Remove AI label” option on my post?",
+      "answer": "The removal flow appears to the account that published the post, and only when Meta's own check — not the file's metadata — was the reason for the label. When the label was read from a C2PA manifest or an AI source tag inside the upload, the app offers nothing; cleaning the metadata and re-uploading is what changes the outcome."
+    },
+    {
+      "question": "Will the label come back after I re-upload the cleaned file?",
+      "answer": "Usually not, because the metadata the label was read from is gone. It can still return: Instagram also checks the picture itself, and a cleaned file is not a promise — that is stated plainly on the sister guide and on the [tool's home page](/)."
+    }
+  ]
+}
