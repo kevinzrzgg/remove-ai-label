@@ -75,7 +75,7 @@
     {
       "id": "how-to-remove-ai-label",
       "title": "How do you remove the AI label from a photo or video?",
-      "body": "The tool above does it in one pass: drop the photo, image or video in and you get the same file back without its AI label fields, with nothing uploaded. The platform-specific walkthroughs are on the [Instagram](/remove-ai-label-from-instagram/) and [Facebook post](/remove-ai-label-from-facebook-post/) pages, and the field-by-field detail of what is cleared is on the [C2PA metadata remover](/c2pa-metadata-remover/) page."
+      "body": "The tool above does it in one pass: drop the photo, image or video in and you get the same file back without its AI label fields, with nothing uploaded. The platform-specific walkthroughs are on the [Instagram](/remove-ai-label-from-instagram/) and [Facebook post](/remove-ai-label-from-facebook-post/) pages, and the field-by-field detail of what is cleared is on the [C2PA metadata remover](/c2pa-metadata-remover/) page. If the label is already on a live Instagram post, the guide [how to remove the AI content label from an Instagram post](/remove-ai-label-from-instagram-post/) covers the delete-and-repost."
     },
     {
       "id": "how-it-works",
