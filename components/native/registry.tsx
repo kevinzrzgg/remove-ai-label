@@ -10,6 +10,7 @@ import { CookiesPage } from "./CookiesPage";
 import { PricingPage } from "./PricingPage";
 import { C2paMetadataRemoverPage } from "./C2paMetadataRemoverPage";
 import { RemoveAiLabelFromInstagramPage } from "./RemoveAiLabelFromInstagramPage";
+import { RemoveAiLabelFromInstagramPostPage } from "./RemoveAiLabelFromInstagramPostPage";
 import { RemoveAiLabelFromFacebookPostPage } from "./RemoveAiLabelFromFacebookPostPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundPage } from "./RefundPage";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/c2pa-metadata-remover/": C2paMetadataRemoverPage,
   "/remove-ai-label-from-instagram/": RemoveAiLabelFromInstagramPage,
+  "/remove-ai-label-from-instagram-post/": RemoveAiLabelFromInstagramPostPage,
   "/remove-ai-label-from-facebook-post/": RemoveAiLabelFromFacebookPostPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
